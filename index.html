@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeadLine — Карточки для Ozon и Wildberries (@DeadlineNik)</title>
+  <!-- Editorial Serif (Newsreader) + UI & Specs Sans (Inter, Manrope, Montserrat, Unbounded) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Montserrat:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Unbounded:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure warm Claude-inspired parchment & stone tokens + studio font families
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F9F8F6',
+            stone: '#F4F2ED',
+            surfaceMuted: '#EFECE6',
+            hairline: '#E5E0D8',
+            ink: '#1F2421',
+            slateMuted: '#5C5A55',
+            terracotta: '#C86D51',
+            terracottaHover: '#B55D42',
+            emeraldStatus: '#109E74',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            manrope: ['Manrope', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+            unbounded: ['Unbounded', 'sans-serif'],
+          },
+          boxShadow: {
+            claude: '0 1px 2px rgba(31, 36, 33, 0.04), 0 8px 24px -12px rgba(31, 36, 33, 0.08)',
+            claudeHover: '0 4px 12px rgba(31, 36, 33, 0.06), 0 16px 32px -12px rgba(31, 36, 33, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base editorial canvas and smooth typography */
+    body {
+      background-color: #F9F8F6;
+      color: #1F2421;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    /* Outlined display title for Kubokot showcase card */
+    .text-outline-dark {
+      color: #FFFFFF;
+      -webkit-text-stroke: 1.5px #1E2530;
+      text-shadow: 0 2px 0 #1E2530;
+    }
+    /* Subtle scrollbar matching warm parchment theme */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F8F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D7D1C7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9B958B;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-ink">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-parchment/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Monogram + Studio Name -->
+      <a href="#" class="flex items-center gap-3 group min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-ink text-parchment flex items-center justify-center font-unbounded font-bold text-sm transition-colors group-hover:bg-terracotta shrink-0">
+          D
+        </div>
+        <div class="flex flex-col truncate">
+          <span class="font-editorial font-medium text-base sm:text-lg text-ink leading-none tracking-tight truncate">
+            DeadLine • Карточки Ozon и WB
+          </span>
+          <span class="text-[11px] text-slateMuted mt-0.5 font-medium truncate">
+            @DeadlineNik • 1–3 рабочих дня
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Jump Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slateMuted">
+        <a href="#workflow-choice" class="hover:text-ink transition-colors">Формат работы</a>
+        <a href="#gallery" class="hover:text-ink transition-colors">Работы и кейсы</a>
+        <a href="#configurator" class="hover:text-ink transition-colors">Расчёт и бриф</a>
+        <a href="#publish-guide" class="hover:text-ink transition-colors">Публикация</a>
+      </nav>
+
+      <!-- Status & Direct Telegram CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-hairline text-xs text-ink font-medium">
+          <span class="w-2 h-2 rounded-full bg-emeraldStatus"></span>
+          <span>Самозанятый • Чеки для ИП и ООО</span>
+        </div>
+        <a
+          href="https://t.me/DeadlineNik"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl bg-ink text-parchment hover:bg-terracotta text-xs sm:text-sm font-medium transition-colors"
+        >
+          Написать @DeadlineNik
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section -->
+  <section class="pt-12 pb-10 sm:pt-20 sm:pb-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Compact Mobile Badges -->
+      <div class="flex lg:hidden flex-wrap items-center justify-center gap-2 mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-hairline text-[11px] text-ink font-medium">
+          <span class="w-2 h-2 rounded-full bg-emeraldStatus"></span>
+          Самозанятый • Чек
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-hairline text-[11px] text-slateMuted font-medium">
+          Сроки: 1–3 рабочих дня
+        </span>
+      </div>
+
+      <p class="text-xs sm:text-sm uppercase tracking-[0.14em] text-terracotta font-semibold mb-4">
+        Ozon • Wildberries • Серии 3–6 слайдов за 1–3 рабочих дня
+      </p>
+
+      <h1 class="font-editorial font-normal text-3xl sm:text-5xl lg:text-[54px] text-ink leading-[1.12] tracking-tight mb-6">
+        Карточки товаров, в которых характеристики читаются с первого экрана
+      </h1>
+
+      <p class="text-base sm:text-lg text-slateMuted leading-relaxed max-w-2xl mx-auto mb-8">
+        Собираю обложки и серии карточек для маркетплейсов с крупной типографикой, понятными таблицами и точной проверкой данных. Выберите мой табличный стиль с адаптацией цветов под товар или предложите свой дизайн и референс.
+      </p>
+
+      <!-- Dual Mode CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button
+          type="button"
+          onclick="switchPath('my-style', true)"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-medium transition-all shadow-claude cursor-pointer"
+        >
+          Мой табличный стиль
+        </button>
+        <button
+          type="button"
+          onclick="switchPath('client-style', true)"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-surfaceMuted text-ink border border-hairline text-sm font-medium transition-all cursor-pointer"
+        >
+          Ваш дизайн / референс
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Working Modes Split Section -->
+  <section id="workflow-choice" class="py-10 sm:py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Mode Switcher Tabs -->
+      <div class="flex justify-center mb-8">
+        <div class="inline-flex p-1.5 rounded-2xl bg-surfaceMuted border border-hairline w-full sm:w-auto">
+          <button
+            type="button"
+            id="tabBtnMyStyle"
+            onclick="switchPath('my-style', false)"
+            class="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-ink shadow-2xs cursor-pointer"
+          >
+            1. Мой табличный стиль
+          </button>
+          <button
+            type="button"
+            id="tabBtnClientStyle"
+            onclick="switchPath('client-style', false)"
+            class="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-slateMuted hover:text-ink cursor-pointer"
+          >
+            2. Ваш дизайн / референс
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE 1: Мой табличный стиль -->
+      <div id="panelMyStyle" class="bg-white rounded-3xl border border-hairline p-6 sm:p-10 shadow-claude transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left Explanation -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-stone border border-hairline text-xs font-medium text-terracotta">
+              Фирменная логика • Цвета под товар
+            </div>
+            <h2 class="font-editorial text-2xl sm:text-3xl text-ink leading-snug">
+              Таблицы характеристик и крупный текст для мобильного экрана
+            </h2>
+            <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
+              Покупатель листает карточки со смартфона. Вместо мелких абзацев и случайного декора я оформляю ключевые параметры в чёткие таблицы, крупно выделяю важные цифры и подбираю цветовую палитру под сам товар.
+            </p>
+
+            <ul class="space-y-3 text-sm text-ink pt-1">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emeraldStatus/15 text-emeraldStatus flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span><strong>Читаемые таблицы:</strong> объём, мощность, размеры, комплектация и режимы собраны так, чтобы ответ находился за 2 секунды.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emeraldStatus/15 text-emeraldStatus flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span><strong>Палитра под ваш продукт:</strong> не загоняю все товары в один цвет — подбираю оттенки под упаковку, корпус и нишу.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emeraldStatus/15 text-emeraldStatus flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span><strong>Сроки 1–3 рабочих дня:</strong> спокойная работа с проверкой цифр, орфографии и соответствия фото.</span>
+              </li>
+            </ul>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="applyPresetAndScroll('my-style')"
+                class="px-5 py-3 rounded-xl bg-ink hover:bg-terracotta text-parchment text-sm font-medium transition-colors cursor-pointer"
+              >
+                Выбрать «Мой табличный стиль» →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Table Slide Preview -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-stone border border-hairline p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-medium text-slateMuted">Пример слайда с таблицей (смени акцент)</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="setPreviewAccent('emerald')"
+                    title="Изумрудно-терракотовый акцент"
+                    class="w-4 h-4 rounded-full bg-[#109E74] ring-2 ring-offset-1 ring-ink/30 cursor-pointer"
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="setPreviewAccent('terracotta')"
+                    title="Терракотовый акцент"
+                    class="w-4 h-4 rounded-full bg-[#C86D51] cursor-pointer"
+                  ></button>
+                  <button
+                    type="button"
+                    onclick="setPreviewAccent('slate')"
+                    title="Графитовый акцент"
+                    class="w-4 h-4 rounded-full bg-[#1F2421] cursor-pointer"
+                  ></button>
+                </div>
+              </div>
+
+              <div class="bg-parchment rounded-2xl border border-hairline p-4 sm:p-5">
+                <div id="previewSubTag" class="text-[11px] font-unbounded font-bold uppercase tracking-wider text-emeraldStatus mb-1">
+                  ЭЛЕКТРОЧАЙНИК EVOLUTION
+                </div>
+                <div class="font-montserrat font-extrabold text-lg sm:text-xl text-ink leading-tight mb-3">
+                  ХАРАКТЕРИСТИКИ И РЕЖИМЫ
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2.5 py-1 rounded-lg bg-terracotta text-white font-manrope font-bold text-[11px]">
+                    4 РЕЖИМА НАГРЕВА
+                  </span>
+                  <span id="previewMainBadge" class="px-2.5 py-1 rounded-lg bg-emeraldStatus text-white font-manrope font-bold text-[11px]">
+                    СЕНСОРНОЕ УПРАВЛЕНИЕ
+                  </span>
+                </div>
+
+                <div class="bg-white rounded-xl border border-hairline divide-y divide-hairline overflow-hidden">
+                  <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <span class="font-manrope font-bold text-xs sm:text-sm text-ink">💧 Объём колбы</span>
+                    <span class="font-manrope font-extrabold text-xs sm:text-sm text-ink">1.7 л (7–8 чашек)</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <span class="font-manrope font-bold text-xs sm:text-sm text-ink">⚡ Мощность</span>
+                    <span class="font-manrope font-extrabold text-xs sm:text-sm text-ink">2200 Вт</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <span class="font-manrope font-bold text-xs sm:text-sm text-ink">🌡 Режимы</span>
+                    <span id="previewHighlightText" class="font-manrope font-extrabold text-xs sm:text-sm text-emeraldStatus">40° • 80° • 90° • 100°C</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <span class="font-manrope font-bold text-xs sm:text-sm text-ink">🛡 Корпус</span>
+                    <span class="font-manrope font-extrabold text-xs sm:text-sm text-ink">Двойные стенки</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MODE 2: Ваш дизайн / референс -->
+      <div id="panelClientStyle" class="hidden bg-white rounded-3xl border border-hairline p-6 sm:p-10 shadow-claude transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- Left Explanation -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-stone border border-hairline text-xs font-medium text-ink">
+              По вашему ТЗ или примеру
+            </div>
+            <h2 class="font-editorial text-2xl sm:text-3xl text-ink leading-snug">
+              Соберу серию по вашему референсу, макету или стилю магазина
+            </h2>
+            <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
+              Если у бренда уже задан визуальный стиль, есть фирменные шрифты/цвета или понравился пример из выдачи — присылайте. Я сохраню вашу концепцию, приведу сетку и иерархию текста в порядок и подготовлю слайды за 1–3 рабочих дня.
+            </p>
+
+            <ul class="space-y-3 text-sm text-ink pt-1">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                <span><strong>Единый стиль линейки:</strong> оформлю новые товары так, чтобы они смотрелись рядом с текущими карточками магазина.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                <span><strong>Адаптация референса:</strong> возьму логику или настроение понравившегося примера и адаптирую под ваш товар.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                <span><strong>Аккуратный редизайн:</strong> освежу устаревшие слайды, сохранив узнаваемость продукта.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Quick Reference Builder -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-stone border border-hairline p-5 sm:p-6 space-y-4">
+              <h3 class="font-editorial text-xl text-ink">
+                Отметьте задачу для брифа
+              </h3>
+
+              <div>
+                <label class="block text-xs font-medium text-slateMuted mb-1.5">
+                  С чем вы приходите?
+                </label>
+                <div class="flex flex-wrap gap-2" id="refTypeChips">
+                  <button type="button" onclick="toggleRefChip(this, 'Есть референс / пример оформления')" class="ref-chip px-3 py-1.5 rounded-lg bg-white border border-hairline text-xs font-medium text-ink hover:border-terracotta transition-colors cursor-pointer">
+                    Есть референс
+                  </button>
+                  <button type="button" onclick="toggleRefChip(this, 'Под стиль текущего магазина')" class="ref-chip px-3 py-1.5 rounded-lg bg-white border border-hairline text-xs font-medium text-ink hover:border-terracotta transition-colors cursor-pointer">
+                    Стиль магазина
+                  </button>
+                  <button type="button" onclick="toggleRefChip(this, 'Есть свои цвета и шрифты')" class="ref-chip px-3 py-1.5 rounded-lg bg-white border border-hairline text-xs font-medium text-ink hover:border-terracotta transition-colors cursor-pointer">
+                    Свои цвета и шрифты
+                  </button>
+                  <button type="button" onclick="toggleRefChip(this, 'Редизайн текущей карточки')" class="ref-chip px-3 py-1.5 rounded-lg bg-white border border-hairline text-xs font-medium text-ink hover:border-terracotta transition-colors cursor-pointer">
+                    Редизайн карточки
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="quickRefNotes" class="block text-xs font-medium text-slateMuted mb-1.5">
+                  Ссылка на референс или пожелания по цветам и подаче:
+                </label>
+                <textarea
+                  id="quickRefNotes"
+                  rows="3"
+                  placeholder="Например: нужен светлый студийный фон, крупный заголовок с бейджем размера и 2–3 плашки преимуществ..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline focus:border-terracotta focus:outline-none text-sm text-ink"
+                ></textarea>
+              </div>
+
+              <button
+                type="button"
+                onclick="transferClientStyleToBrief()"
+                class="w-full py-3 px-5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-medium transition-colors cursor-pointer"
+              >
+                Перенести в калькулятор и бриф ↓
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Portfolio Showcase Section -->
+  <section id="gallery" class="py-12 sm:py-20 border-t border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header + Local Image Preview Uploader -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-terracotta font-semibold mb-2">
+            Портфолио • 6 проектов
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-ink tracking-tight">
+            Работы и кейсы
+          </h2>
+          <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-xl">
+            Нажмите «Разбор 6 слайдов», чтобы посмотреть логику серии под карточку, или загрузите свои JPEG/PNG-файлы для локального просмотра прямо в браузере.
+          </p>
+        </div>
+
+        <!-- Local JPEG/PNG Upload Control -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label
+            for="localFilesInput"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-surfaceMuted border border-hairline text-xs sm:text-sm font-medium text-ink cursor-pointer transition-colors shadow-2xs"
+          >
+            <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Загрузить свои JPEG/PNG</span>
+          </label>
+          <input
+            id="localFilesInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/*"
+            multiple
+            class="hidden"
+          />
+          <button
+            type="button"
+            id="resetLocalImagesBtn"
+            onclick="resetLocalImages()"
+            class="hidden px-3 py-2.5 rounded-xl bg-surfaceMuted hover:bg-hairline text-xs font-medium text-ink cursor-pointer"
+          >
+            Сбросить файлы
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="flex flex-wrap items-center gap-2 mb-10" id="portfolioFilters">
+        <button
+          type="button"
+          data-filter="all"
+          class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-ink text-parchment transition-colors cursor-pointer"
+        >
+          Все (6)
+        </button>
+        <button
+          type="button"
+          data-filter="toys"
+          class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-hairline text-slateMuted hover:text-ink transition-colors cursor-pointer"
+        >
+          Мягкие игрушки (3)
+        </button>
+        <button
+          type="button"
+          data-filter="electrical"
+          class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-hairline text-slateMuted hover:text-ink transition-colors cursor-pointer"
+        >
+          Электротехника (2)
+        </button>
+        <button
+          type="button"
+          data-filter="appliances"
+          class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-hairline text-slateMuted hover:text-ink transition-colors cursor-pointer"
+        >
+          Бытовая техника (1)
+        </button>
+      </div>
+
+      <!-- 6 Real Projects Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolioGrid">
+
+        <!-- 1. Глазастый кубокот 20 см -->
+        <article
+          data-category="toys"
+          data-work-id="kubokot"
+          class="portfolio-item group bg-white rounded-3xl border border-hairline overflow-hidden shadow-claude hover:shadow-claudeHover transition-all flex flex-col"
+        >
+          <div class="relative aspect-[3/4] w-full overflow-hidden border-b border-hairline bg-gradient-to-b from-[#CBE5F6] via-[#BBDDF3] to-[#A9D2EE] p-5 flex flex-col justify-between select-none">
+            <img id="custom-img-kubokot" alt="Глазастый кубокот 20 см" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+
+            <div class="relative z-10">
+              <div class="font-montserrat font-bold text-[11px] tracking-wide uppercase text-[#1E2530]">
+                МЯГКАЯ ИГРУШКА
+              </div>
+              <div class="font-montserrat font-black text-2xl sm:text-[26px] leading-[1.02] text-[#1E2530] mt-0.5">
+                ГЛАЗАСТЫЙ
+              </div>
+              <div class="font-montserrat font-black text-3xl sm:text-[34px] leading-[1.02] text-outline-dark tracking-tight">
+                КУБОКОТ
+              </div>
+              <div class="inline-block mt-2.5 px-3.5 py-1 rounded-full bg-[#1E2530] text-white font-montserrat font-extrabold text-xs">
+                20 СМ
+              </div>
+            </div>
+
+            <div class="relative z-10 my-auto flex items-center justify-center py-1">
+              <svg viewBox="0 0 220 175" class="w-44 sm:w-48 h-auto drop-shadow-md" aria-label="Глазастый кубокот 20 см">
+                <rect x="52" y="136" width="24" height="22" rx="10" fill="#F3F4F6" />
+                <rect x="144" y="136" width="24" height="22" rx="10" fill="#E5E7EB" />
+                <polygon points="48,46 62,14 86,38" fill="#9CA3AF" stroke="#6B7280" stroke-width="2" />
+                <polygon points="56,43 64,22 80,38" fill="#F9A8D4" />
+                <polygon points="172,46 158,14 134,38" fill="#9CA3AF" stroke="#6B7280" stroke-width="2" />
+                <polygon points="164,43 156,22 140,38" fill="#F9A8D4" />
+                <rect x="42" y="36" width="136" height="112" rx="28" fill="url(#kubokotFur)" />
+                <path d="M58 122 Q110 112 162 122 L156 146 Q110 148 64 146 Z" fill="#F9FAFB" />
+                <line x1="98" y1="44" x2="98" y2="62" stroke="#4B5563" stroke-width="4" stroke-linecap="round" />
+                <line x1="110" y1="42" x2="110" y2="64" stroke="#4B5563" stroke-width="4" stroke-linecap="round" />
+                <line x1="122" y1="44" x2="122" y2="62" stroke="#4B5563" stroke-width="4" stroke-linecap="round" />
+                <circle cx="80" cy="92" r="19" fill="#FACC15" stroke="#374151" stroke-width="2" />
+                <circle cx="82" cy="92" r="12" fill="#111827" />
+                <circle cx="77" cy="87" r="3" fill="#FFFFFF" />
+                <circle cx="140" cy="92" r="19" fill="#FACC15" stroke="#374151" stroke-width="2" />
+                <circle cx="138" cy="92" r="12" fill="#111827" />
+                <circle cx="133" cy="87" r="3" fill="#FFFFFF" />
+                <polygon points="105,103 115,103 110,110" fill="#F472B6" />
+                <path d="M104 114 Q110 118 116 114" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="kubokotFur" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#B4BBC4" />
+                    <stop offset="100%" stop-color="#8D95A0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-2 gap-2">
+              <div class="bg-white/95 rounded-xl px-2.5 py-2 shadow-2xs flex items-center gap-1.5">
+                <span class="text-xs">🪶</span>
+                <div class="leading-tight">
+                  <div class="font-manrope font-bold text-[9px] text-[#1E2530]">Гипоаллергенный</div>
+                  <div class="text-[8px] text-slateMuted">Супермягкий плюш</div>
+                </div>
+              </div>
+              <div class="bg-white/95 rounded-xl px-2.5 py-2 shadow-2xs flex items-center gap-1.5">
+                <span class="text-xs">☆</span>
+                <div class="leading-tight">
+                  <div class="font-manrope font-bold text-[9px] text-[#1E2530]">Оригинальный</div>
+                  <div class="text-[8px] text-slateMuted">Идеально в подарок</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-terracotta">Мягкие игрушки</span>
+                <span class="text-[11px] text-slateMuted">Обложка WB / Ozon</span>
+              </div>
+              <h3 class="font-editorial text-xl text-ink leading-snug">
+                Глазастый кубокот 20 см
+              </h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1.5 leading-relaxed">
+                Светло-голубой фон, крупный заголовок с контуром, заметная плашка 20 СМ и аккуратные бейджи преимуществ.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openWorkModal('kubokot')"
+              class="w-full py-2.5 px-4 rounded-xl bg-stone hover:bg-ink hover:text-parchment border border-hairline text-xs font-medium text-ink transition-colors cursor-pointer"
+            >
+              Разбор 6 слайдов
+            </button>
+          </div>
+        </article>
+
+        <!-- 2. Плюшевый кот-акула 22 см -->
+        <article
+          data-category="toys"
+          data-work-id="sharkcat"
+          class="portfolio-item group bg-white rounded-3xl border border-hairline overflow-hidden shadow-claude hover:shadow-claudeHover transition-all flex flex-col"
+        >
+          <div class="relative aspect-[3/4] w-full overflow-hidden border-b border-hairline bg-gradient-to-b from-[#B9D6E6] via-[#CBE2EE] to-[#DCEBF3] p-5 flex flex-col justify-between select-none">
+            <img id="custom-img-sharkcat" alt="Плюшевый кот-акула 22 см" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+
+            <div class="relative z-10">
+              <div class="font-montserrat font-black text-2xl sm:text-[26px] leading-[1.02] text-white drop-shadow-2xs">
+                ПЛЮШЕВЫЙ
+              </div>
+              <div class="font-montserrat font-black text-2xl sm:text-[27px] leading-[1.04] text-[#1E2530]">
+                КОТ-АКУЛА
+              </div>
+              <div class="font-inter font-medium text-xs text-[#1E2530]/85 mt-1">
+                Мягкая игрушка
+              </div>
+              <div class="inline-block mt-2.5 px-3.5 py-1 rounded-xl bg-[#1E2530] text-white font-montserrat font-extrabold text-xs">
+                22 СМ
+              </div>
+            </div>
+
+            <div class="relative z-10 my-auto flex items-center justify-center py-1">
+              <svg viewBox="0 0 200 185" class="w-40 sm:w-44 h-auto drop-shadow-md" aria-label="Плюшевый кот-акула 22 см">
+                <path d="M52 108 L22 126 L48 138 Z" fill="#3B6E8C" />
+                <path d="M148 108 L178 126 L152 138 Z" fill="#3B6E8C" />
+                <path d="M46 95 C46 38 72 16 100 14 C128 16 154 38 154 95 L154 155 C154 166 46 166 46 155 Z" fill="#3B6E8C" />
+                <ellipse cx="100" cy="82" rx="42" ry="38" fill="#F9FAFB" />
+                <polygon points="68,54 78,68 88,52 100,68 112,52 122,68 132,54" fill="#FFFFFF" />
+                <ellipse cx="100" cy="88" rx="33" ry="27" fill="#F59E0B" />
+                <path d="M74 92 Q100 112 126 92 L120 108 Q100 116 80 108 Z" fill="#FFFFFF" />
+                <ellipse cx="86" cy="86" rx="7" ry="8" fill="#064E3B" />
+                <circle cx="84" cy="83" r="2.2" fill="#FFFFFF" />
+                <ellipse cx="114" cy="86" rx="7" ry="8" fill="#064E3B" />
+                <circle cx="112" cy="83" r="2.2" fill="#FFFFFF" />
+                <polygon points="97,94 103,94 100,98" fill="#F472B6" />
+                <ellipse cx="100" cy="134" rx="34" ry="26" fill="#FFFFFF" />
+                <ellipse cx="74" cy="158" rx="14" ry="11" fill="#F59E0B" />
+                <circle cx="74" cy="160" r="6" fill="#FBCFE8" />
+                <ellipse cx="126" cy="158" rx="14" ry="11" fill="#F59E0B" />
+                <circle cx="126" cy="160" r="6" fill="#FBCFE8" />
+              </svg>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-2 gap-2 text-[#1E2530]">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">🪶</span>
+                <div class="text-[10px] font-semibold leading-tight">Мягкий<br />и гипоаллергенный</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">✳</span>
+                <div class="text-[10px] font-semibold leading-tight">Супермягкий<br />плюш</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-terracotta">Мягкие игрушки</span>
+                <span class="text-[11px] text-slateMuted">Обложка WB / Ozon</span>
+              </div>
+              <h3 class="font-editorial text-xl text-ink leading-snug">
+                Плюшевый кот-акула 22 см
+              </h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1.5 leading-relaxed">
+                Двухцветный заголовок, чёткий бейдж размера 22 СМ и лёгкие акценты на фактуре плюша.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openWorkModal('sharkcat')"
+              class="w-full py-2.5 px-4 rounded-xl bg-stone hover:bg-ink hover:text-parchment border border-hairline text-xs font-medium text-ink transition-colors cursor-pointer"
+            >
+              Разбор 6 слайдов
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. Мягкая игрушка Банан 80 см -->
+        <article
+          data-category="toys"
+          data-work-id="banana"
+          class="portfolio-item group bg-white rounded-3xl border border-hairline overflow-hidden shadow-claude hover:shadow-claudeHover transition-all flex flex-col"
+        >
+          <div class="relative aspect-[3/4] w-full overflow-hidden border-b border-hairline bg-white p-4 flex items-stretch justify-between select-none">
+            <img id="custom-img-banana" alt="Мягкая игрушка Банан 80 см" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+
+            <div class="absolute -top-6 -left-4 w-36 h-14 rounded-full border-2 border-black pointer-events-none"></div>
+            <div class="absolute -bottom-8 -right-4 w-24 h-28 rounded-full border-2 border-black pointer-events-none"></div>
+
+            <div class="relative z-10 w-[54%] flex flex-col justify-center gap-3 pr-1">
+              <div class="-ml-5 pl-6 pr-4 py-3.5 rounded-r-full bg-[#FFF04B] border-2 border-black shadow-2xs">
+                <div class="font-montserrat font-black italic text-sm sm:text-base leading-tight text-black">
+                  МЯГКАЯ<br />ИГРУШКА<br />БАНАН
+                </div>
+              </div>
+
+              <div class="-ml-5 pl-6 pr-4 py-3.5 rounded-r-[28px] bg-[#FFF04B] border-2 border-black shadow-2xs space-y-2">
+                <div class="font-editorial italic font-bold text-sm tracking-wide text-black">
+                  BANANA
+                </div>
+                <div class="text-[10px] text-black/80">• ‿ •</div>
+                <div class="flex items-center gap-1.5 pt-1">
+                  <span class="font-bold text-base text-black">↕</span>
+                  <span class="font-editorial font-extrabold italic text-lg text-black">80 см</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 w-[46%] flex items-center justify-center">
+              <svg viewBox="0 0 120 260" class="w-full h-auto max-h-[245px]" aria-label="Мягкая игрушка Банан 80 см">
+                <line x1="16" y1="24" x2="36" y2="32" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="12" y1="40" x2="34" y2="44" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="18" y1="56" x2="36" y2="54" stroke="#111" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M68 22 C88 22 102 68 98 140 C94 205 74 238 52 242 C34 244 26 226 32 195 C40 150 56 88 60 32 Z" fill="#FFF04B" />
+                <ellipse cx="68" cy="22" rx="11" ry="6" fill="#291D18" />
+                <path d="M34 234 Q46 244 58 238 L52 245 Q40 247 33 240 Z" fill="#291D18" />
+                <circle cx="64" cy="96" r="2.5" fill="#1F2421" />
+                <circle cx="84" cy="96" r="2.5" fill="#1F2421" />
+                <ellipse cx="60" cy="103" rx="3.5" ry="2" fill="#F472B6" opacity="0.7" />
+                <ellipse cx="88" cy="103" rx="3.5" ry="2" fill="#F472B6" opacity="0.7" />
+                <path d="M69 102 Q74 106 79 102" fill="none" stroke="#1F2421" stroke-width="1.8" stroke-linecap="round" />
+                <text x="64" y="216" transform="rotate(-65 64 216)" fill="#374151" font-family="Inter, sans-serif" font-size="8" font-weight="600">
+                  i love banana...
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-terracotta">Мягкие игрушки</span>
+                <span class="text-[11px] text-slateMuted">Яркий акцент</span>
+              </div>
+              <h3 class="font-editorial text-xl text-ink leading-snug">
+                Мягкая игрушка Банан 80 см
+              </h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1.5 leading-relaxed">
+                Контрастные жёлтые плашки с чёткой границей и наглядный акцент на росте игрушки — 80 см.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openWorkModal('banana')"
+              class="w-full py-2.5 px-4 rounded-xl bg-stone hover:bg-ink hover:text-parchment border border-hairline text-xs font-medium text-ink transition-colors cursor-pointer"
+            >
+              Разбор 6 слайдов
+            </button>
+          </div>
+        </article>
+
+        <!-- 4. Блок выключателя и розетки Blanca -->
+        <article
+          data-category="electrical"
+          data-work-id="blanca"
+          class="portfolio-item group bg-white rounded-3xl border border-hairline overflow-hidden shadow-claude hover:shadow-claudeHover transition-all flex flex-col"
+        >
+          <div class="relative aspect-[3/4] w-full overflow-hidden border-b border-hairline bg-[#DCD8D0] flex flex-col justify-between select-none">
+            <img id="custom-img-blanca" alt="Блок выключателя и розетки Blanca" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+
+            <div class="absolute inset-0 flex">
+              <div class="w-[68%] h-full bg-gradient-to-br from-[#E2DFD7] via-[#D4D0C7] to-[#C6C1B7]"></div>
+              <div class="w-[32%] h-full bg-gradient-to-b from-[#CFCAC0] via-[#B8B0A2] to-[#9E9484] opacity-85"></div>
+            </div>
+
+            <div class="relative z-10 p-5 h-full flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-montserrat font-black text-lg sm:text-xl leading-[1.06] text-ink">
+                    БЛОК<br />ВЫКЛЮЧАТЕЛЯ<br />И РОЗЕТКИ
+                  </div>
+                  <div class="font-montserrat font-bold text-xs text-terracotta mt-1">
+                    СЕРИЯ BLANCA
+                  </div>
+                </div>
+                <div class="text-right leading-none">
+                  <span class="block font-sans font-bold text-xs text-emeraldStatus">Système</span>
+                  <span class="block font-sans text-[10px] text-emeraldStatus">electric</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-2 items-center my-auto py-2">
+                <div class="col-span-6 flex justify-center">
+                  <div class="w-24 sm:w-28 bg-[#EFE8D8] rounded-xl border border-[#CFC6B2] p-2 shadow-md space-y-2">
+                    <div class="bg-[#E5DEC9] p-1 rounded-lg border border-[#D4CCB8] grid grid-cols-3 gap-0.5 h-12">
+                      <div class="bg-[#F6F1E3] rounded-xs shadow-2xs"></div>
+                      <div class="bg-[#F6F1E3] rounded-xs shadow-2xs"></div>
+                      <div class="bg-[#F6F1E3] rounded-xs shadow-2xs"></div>
+                    </div>
+                    <div class="bg-[#E5DEC9] p-1.5 rounded-lg border border-[#D4CCB8] h-14 flex items-center justify-center">
+                      <div class="w-10 h-10 rounded-full bg-[#DFD7C2] border border-[#C6BEA8] flex items-center justify-center relative">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#5C5A55] mr-2"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#5C5A55]"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-span-6 space-y-2">
+                  <div class="bg-white/95 rounded-xl p-2 shadow-2xs border border-hairline flex items-center gap-1.5">
+                    <span class="text-xs">⧉</span>
+                    <span class="font-manrope font-bold text-[9px] leading-tight text-ink">С ИЗОЛИРУЮЩЕЙ ПЛАСТИНОЙ</span>
+                  </div>
+                  <div class="bg-white/95 rounded-xl p-2 shadow-2xs border border-hairline">
+                    <span class="font-manrope font-bold text-[9px] leading-tight text-ink block">БЕЖЕВЫЙ ГЛЯНЕЦ</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="inline-block px-3 py-1.5 rounded-xl bg-white/95 border border-hairline font-manrope font-bold text-[10px] text-ink shadow-2xs">
+                  ДЛЯ ДОМА И ОФИСА
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-emeraldStatus">Электротехника</span>
+                <span class="text-[11px] text-slateMuted">Серия Blanca</span>
+              </div>
+              <h3 class="font-editorial text-xl text-ink leading-snug">
+                Блок выключателя и розетки Blanca
+              </h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1.5 leading-relaxed">
+                Интерьерная подача бежевого глянца, логотип бренда и выверенные технические плашки.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openWorkModal('blanca')"
+              class="w-full py-2.5 px-4 rounded-xl bg-stone hover:bg-ink hover:text-parchment border border-hairline text-xs font-medium text-ink transition-colors cursor-pointer"
+            >
+              Разбор 6 слайдов
+            </button>
+          </div>
+        </article>
+
+        <!-- 5. Бокс навесной 36 модулей -->
+        <article
+          data-category="electrical"
+          data-work-id="box"
+          class="portfolio-item group bg-white rounded-3xl border border-hairline overflow-hidden shadow-claude hover:shadow-claudeHover transition-all flex flex-col"
+        >
+          <div class="relative aspect-[3/4] w-full overflow-hidden border-b border-hairline bg-gradient-to-br from-[#19B584] via-[#129E73] to-[#0D8761] p-5 flex flex-col justify-between select-none">
+            <img id="custom-img-box" alt="Бокс навесной 36 модулей" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+
+            <div class="relative z-10">
+              <div class="flex flex-col items-end gap-1.5 mb-2">
+                <span class="px-3.5 py-1 rounded-full bg-[#1D63ED] text-white font-montserrat font-extrabold text-xs tracking-wide shadow-2xs">
+                  3 РЯДА
+                </span>
+                <span class="px-3.5 py-1 rounded-full bg-[#1D63ED] text-white font-montserrat font-extrabold text-xs tracking-wide shadow-2xs">
+                  36 модулей
+                </span>
+              </div>
+              <div class="font-montserrat font-black text-2xl sm:text-[26px] leading-[1.04] text-white">
+                БОКС<br />НАВЕСНОЙ
+              </div>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-12 gap-2 items-center my-auto py-1">
+              <div class="col-span-7 flex justify-center">
+                <div class="w-28 sm:w-32 bg-white rounded-xl p-2 shadow-lg border border-white/80">
+                  <div class="bg-[#2B3035]/90 rounded-lg p-2 space-y-2 border border-gray-400">
+                    <div class="h-6 bg-gray-200/85 rounded-xs border-y-2 border-gray-400"></div>
+                    <div class="h-6 bg-gray-200/85 rounded-xs border-y-2 border-gray-400"></div>
+                    <div class="h-6 bg-gray-200/85 rounded-xs border-y-2 border-gray-400"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-5 text-white">
+                <div class="flex items-start gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#1F2421] shrink-0 mt-1"></span>
+                  <div class="font-montserrat font-extrabold text-xs leading-tight">
+                    ПРОЗ -<br />РАЧНАЯ<br />ДВЕРЦА
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex justify-end">
+              <div class="text-right leading-none text-white">
+                <span class="block font-sans font-bold text-sm">Système</span>
+                <span class="block font-sans text-xs opacity-90">electric</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-emeraldStatus">Электротехника</span>
+                <span class="text-[11px] text-slateMuted">3 ряда • 36 модулей</span>
+              </div>
+              <h3 class="font-editorial text-xl text-ink leading-snug">
+                Бокс навесной 36 модулей
+              </h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1.5 leading-relaxed">
+                Яркие синие плашки вместимости, аккуратная сетка и акцент на прозрачной дверце.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openWorkModal('box')"
+              class="w-full py-2.5 px-4 rounded-xl bg-stone hover:bg-ink hover:text-parchment border border-hairline text-xs font-medium text-ink transition-colors cursor-pointer"
+            >
+              Разбор 6 слайдов
+            </button>
+          </div>
+        </article>
+
+        <!-- 6. Электрочайник EVOLUTION -->
+        <article
+          data-category="appliances"
+          data-work-id="kettle"
+          class="portfolio-item group bg-white rounded-3xl border border-hairline overflow-hidden shadow-claude hover:shadow-claudeHover transition-all flex flex-col"
+        >
+          <div class="relative aspect-[3/4] w-full overflow-hidden border-b border-hairline bg-gradient-to-b from-[#F4F2ED] via-[#EFECE6] to-[#E6E2D8] p-4 flex flex-col justify-between select-none">
+            <img id="custom-img-kettle" alt="Электрочайник EVOLUTION" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+
+            <div class="relative z-10">
+              <div class="font-unbounded font-bold text-[9px] tracking-wider uppercase text-emeraldStatus">
+                ЭЛЕКТРОЧАЙНИК EVOLUTION
+              </div>
+              <div class="font-montserrat font-black text-lg sm:text-xl leading-[1.06] text-ink mt-1">
+                ХАРАКТЕРИСТИКИ<br />И РЕЖИМЫ
+              </div>
+              <div class="flex flex-wrap gap-1 mt-2">
+                <span class="px-2 py-0.5 rounded bg-terracotta text-white font-manrope font-bold text-[9px]">
+                  4 РЕЖИМА НАГРЕВА
+                </span>
+                <span class="px-2 py-0.5 rounded bg-emeraldStatus text-white font-manrope font-bold text-[9px]">
+                  СЕНСОРНОЕ УПРАВЛЕНИЕ
+                </span>
+              </div>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-12 gap-2 items-center my-auto pt-2">
+              <div class="col-span-5 flex justify-center">
+                <svg viewBox="0 0 110 175" class="w-24 h-auto drop-shadow-md" aria-label="Электрочайник EVOLUTION">
+                  <ellipse cx="50" cy="18" rx="28" ry="6" fill="#232725" />
+                  <path d="M76 28 H94 C100 28 103 33 103 40 V118 C103 124 98 128 92 128 H76" fill="none" stroke="#181B19" stroke-width="9" stroke-linecap="round" />
+                  <path d="M22 26 L8 28 L20 54 Z" fill="#1F2421" />
+                  <path d="M22 24 H78 L81 148 H19 Z" fill="#1B1E1C" />
+                  <rect x="17" y="148" width="66" height="10" rx="3" fill="#121413" />
+                  <text x="50" y="90" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="18">100°</text>
+                  <text x="50" y="104" text-anchor="middle" fill="#109E74" font-size="6.5" font-weight="700">90° • 80° • 40°</text>
+                  <text x="50" y="140" text-anchor="middle" fill="#D1D5DB" font-size="5" font-weight="700">EVOLUTION</text>
+                </svg>
+              </div>
+
+              <div class="col-span-7 bg-white/95 rounded-xl border border-hairline divide-y divide-hairline shadow-2xs text-[9px]">
+                <div class="p-1.5">
+                  <div class="font-manrope font-extrabold text-ink">💧 Объём: 1.7 л</div>
+                  <div class="text-slateMuted text-[8px]">До 7–8 чашек</div>
+                </div>
+                <div class="p-1.5">
+                  <div class="font-manrope font-extrabold text-ink">⚡ Мощность: 2200 Вт</div>
+                  <div class="text-slateMuted text-[8px]">Нагрев за 5 минут</div>
+                </div>
+                <div class="p-1.5">
+                  <div class="font-manrope font-extrabold text-ink">🌡 40° • 80° • 90° • 100°C</div>
+                  <div class="text-slateMuted text-[8px]">Для чая, кофе, смеси</div>
+                </div>
+                <div class="p-1.5">
+                  <div class="font-manrope font-extrabold text-ink">🛡 Двойные стенки</div>
+                  <div class="text-slateMuted text-[8px]">Корпус не обжигает</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-emeraldStatus">Бытовая техника</span>
+                <span class="text-[11px] text-slateMuted">Табличный формат</span>
+              </div>
+              <h3 class="font-editorial text-xl text-ink leading-snug">
+                Электрочайник EVOLUTION
+              </h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1.5 leading-relaxed">
+                Эталонный слайд с крупной таблицей характеристик, температурными режимами и спокойным фоном.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="openWorkModal('kettle')"
+              class="w-full py-2.5 px-4 rounded-xl bg-stone hover:bg-ink hover:text-parchment border border-hairline text-xs font-medium text-ink transition-colors cursor-pointer"
+            >
+              Разбор 6 слайдов
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide Calculator & Brief Generator Section -->
+  <section id="configurator" class="py-14 sm:py-20 bg-stone border-t border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs uppercase tracking-[0.14em] text-terracotta font-semibold mb-2">
+          Калькулятор и бриф • @DeadlineNik
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-ink tracking-tight mb-3">
+          Расчёт стоимости и быстрая заявка
+        </h2>
+        <p class="text-sm sm:text-base text-slateMuted">
+          Укажите количество слайдов (от 1 обложки до полной серии из 6 слайдов), формат работы и товар — скопируйте готовый бриф или перейдите сразу в личку Telegram.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Calculator Controls (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-hairline p-6 sm:p-8 shadow-claude space-y-6">
+
+          <!-- Working Mode -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slateMuted mb-2.5">
+              1. Выберите формат работы
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="cfgApproach"
+                  value="Мой табличный стиль (адаптация цветов под товар)"
+                  checked
+                  onchange="updateBriefPreview()"
+                  class="peer sr-only"
+                />
+                <div class="p-3.5 rounded-2xl border border-hairline bg-parchment peer-checked:bg-white peer-checked:border-terracotta peer-checked:ring-1 peer-checked:ring-terracotta transition-all">
+                  <div class="font-medium text-sm text-ink">Мой табличный стиль</div>
+                  <div class="text-xs text-slateMuted mt-0.5">Таблицы, крупный шрифт, цвет под товар</div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="cfgApproach"
+                  value="Ваш дизайн / референс"
+                  onchange="updateBriefPreview()"
+                  class="peer sr-only"
+                />
+                <div class="p-3.5 rounded-2xl border border-hairline bg-parchment peer-checked:bg-white peer-checked:border-terracotta peer-checked:ring-1 peer-checked:ring-terracotta transition-all">
+                  <div class="font-medium text-sm text-ink">Ваш дизайн / референс</div>
+                  <div class="text-xs text-slateMuted mt-0.5">По вашему ТЗ, макету или примеру</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Slide Count Selector (1 to 6 slides) -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slateMuted">
+                2. Количество слайдов (1–6)
+              </label>
+              <span class="text-xs text-slateMuted">Серии 3–6 слайдов — 1–3 рабочих дня</span>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="slideCountButtons">
+              <button type="button" data-slides="1" onclick="selectSlideCount(1)" class="slide-cnt-btn py-2.5 px-2 rounded-xl border border-hairline bg-parchment text-ink text-xs font-semibold hover:border-ink transition-all cursor-pointer">
+                1 слайд
+              </button>
+              <button type="button" data-slides="2" onclick="selectSlideCount(2)" class="slide-cnt-btn py-2.5 px-2 rounded-xl border border-hairline bg-parchment text-ink text-xs font-semibold hover:border-ink transition-all cursor-pointer">
+                2 слайда
+              </button>
+              <button type="button" data-slides="3" onclick="selectSlideCount(3)" class="slide-cnt-btn py-2.5 px-2 rounded-xl border border-hairline bg-parchment text-ink text-xs font-semibold hover:border-ink transition-all cursor-pointer">
+                3 слайда
+              </button>
+              <button type="button" data-slides="4" onclick="selectSlideCount(4)" class="slide-cnt-btn py-2.5 px-2 rounded-xl border border-hairline bg-parchment text-ink text-xs font-semibold hover:border-ink transition-all cursor-pointer">
+                4 слайда
+              </button>
+              <button type="button" data-slides="5" onclick="selectSlideCount(5)" class="slide-cnt-btn py-2.5 px-2 rounded-xl border border-hairline bg-parchment text-ink text-xs font-semibold hover:border-ink transition-all cursor-pointer">
+                5 слайдов
+              </button>
+              <button type="button" data-slides="6" onclick="selectSlideCount(6)" class="slide-cnt-btn py-2.5 px-2 rounded-xl border-2 border-ink bg-ink text-parchment text-xs font-semibold transition-all cursor-pointer">
+                6 слайдов
+              </button>
+            </div>
+          </div>
+
+          <!-- Marketplace -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slateMuted mb-2.5">
+              3. Площадка размещения
+            </label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="cfgMarketplace" value="Ozon и Wildberries" checked onchange="updateBriefPreview()" class="peer sr-only" />
+                <span class="block text-center py-2.5 px-3 rounded-xl border border-hairline bg-parchment peer-checked:bg-ink peer-checked:text-parchment peer-checked:border-ink text-xs sm:text-sm font-medium transition-all">
+                  Ozon + WB
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="cfgMarketplace" value="Ozon" onchange="updateBriefPreview()" class="peer sr-only" />
+                <span class="block text-center py-2.5 px-3 rounded-xl border border-hairline bg-parchment peer-checked:bg-ink peer-checked:text-parchment peer-checked:border-ink text-xs sm:text-sm font-medium transition-all">
+                  Ozon
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="cfgMarketplace" value="Wildberries" onchange="updateBriefPreview()" class="peer sr-only" />
+                <span class="block text-center py-2.5 px-3 rounded-xl border border-hairline bg-parchment peer-checked:bg-ink peer-checked:text-parchment peer-checked:border-ink text-xs sm:text-sm font-medium transition-all">
+                  Wildberries
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Product & Reference -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cfgProduct" class="block text-xs font-semibold uppercase tracking-wider text-slateMuted mb-1.5">
+                4. Название или ссылка на товар
+              </label>
+              <input
+                id="cfgProduct"
+                type="text"
+                placeholder="Например: чайник EVOLUTION / бокс 36"
+                oninput="updateBriefPreview()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline focus:bg-white focus:border-terracotta focus:outline-none text-sm text-ink"
+              />
+            </div>
+
+            <div>
+              <label for="cfgRefLink" class="block text-xs font-semibold uppercase tracking-wider text-slateMuted mb-1.5">
+                Референс или пожелания
+              </label>
+              <input
+                id="cfgRefLink"
+                type="text"
+                placeholder="Ссылка или заметка по стилю"
+                oninput="updateBriefPreview()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-hairline focus:bg-white focus:border-terracotta focus:outline-none text-sm text-ink"
+              />
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Brief & Direct Telegram Link (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-hairline p-6 sm:p-8 shadow-claude space-y-5 lg:sticky lg:top-24">
+          <div class="flex items-start justify-between gap-4 pb-5 border-b border-hairline">
+            <div>
+              <span class="text-xs font-medium text-slateMuted">Ориентировочная стоимость</span>
+              <div id="cfgTotalPrice" class="font-editorial text-3xl sm:text-4xl text-ink mt-1">
+                2 550 ₽
+              </div>
+              <div id="cfgDuration" class="text-xs text-slateMuted mt-1">
+                Срок: 1–3 рабочих дня
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldStatus/12 text-emeraldStatus text-xs font-semibold shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldStatus"></span>
+              Чек самозанятого
+            </span>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="cfgGeneratedBrief" class="text-xs font-semibold uppercase tracking-wider text-slateMuted">
+                Живой бриф для отправки
+              </label>
+              <span class="text-[11px] font-medium text-terracotta">@DeadlineNik</span>
+            </div>
+            <textarea
+              id="cfgGeneratedBrief"
+              rows="7"
+              readonly
+              class="w-full p-3.5 rounded-2xl bg-parchment border border-hairline text-xs text-ink font-sans leading-relaxed focus:outline-none resize-none"
+            ></textarea>
+          </div>
+
+          <div class="space-y-2.5">
+            <button
+              type="button"
+              onclick="copyConfiguratorBrief()"
+              class="w-full py-3.5 px-5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-medium transition-colors shadow-claude cursor-pointer flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Скопировать бриф</span>
+            </button>
+
+            <a
+              href="https://t.me/DeadlineNik"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-5 rounded-xl bg-ink hover:bg-terracotta text-parchment text-sm font-medium transition-colors flex items-center justify-center gap-2"
+            >
+              <span>Открыть @DeadlineNik в Telegram</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Practical Guide: Publish Site Before First Post -->
+  <section id="publish-guide" class="py-14 sm:py-20 bg-parchment border-t border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-hairline p-6 sm:p-10 shadow-claude">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-hairline mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-terracotta font-semibold mb-2">
+              Чек-лист запуска перед первым постом
+            </p>
+            <h2 class="font-editorial text-2xl sm:text-3xl text-ink leading-snug">
+              Как опубликовать сайт и связать его с каналом DeadLine
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-stone border border-hairline text-xs font-medium text-ink shrink-0">
+            Сначала сайт → закреп → первый кейс
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-parchment border border-hairline space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta">Шаг 1 • Опубликовать файл</div>
+            <h3 class="font-editorial text-xl text-ink">Загрузить однофайловый HTML на хостинг</h3>
+            <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+              Сохраните код как <code class="px-1.5 py-0.5 rounded bg-white border border-hairline text-ink">index.html</code> и опубликуйте через <strong>GitHub Pages</strong>, <strong>Vercel</strong>, <strong>Netlify</strong> или быстрый статический хостинг вроде <strong>Tiiny</strong> — получите постоянную ссылку за пару минут.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-parchment border border-hairline space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta">Шаг 2 • Вставить ссылку в канал</div>
+            <h3 class="font-editorial text-xl text-ink">Обновить описание и закреплённый пост</h3>
+            <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+              Добавьте ссылку на сайт в описание канала и в закреплённый пост рядом с контактом <strong>@DeadlineNik</strong>, правилами «что скидывать», сроками <strong>1–3 рабочих дня</strong> и отметкой о чеке самозанятого.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-parchment border border-hairline space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-emeraldStatus">Шаг 3 • Проверить путь клиента</div>
+            <h3 class="font-editorial text-xl text-ink">Убедиться, что заявка копируется просто</h3>
+            <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+              Откройте опубликованную ссылку со смартфона и с компьютера: проверьте фильтры работ, калькулятор 1–6 слайдов, копирование брифа и переход на <strong>https://t.me/DeadlineNik</strong>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-parchment border border-hairline space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-emeraldStatus">Шаг 4 • Выложить первый кейс</div>
+            <h3 class="font-editorial text-xl text-ink">Опубликовать первый пост в ленте</h3>
+            <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+              Только после того как сайт открывается по ссылке и закреп на месте, выложите первый пост с разбором карточки (например, электрочайника EVOLUTION или серии Blanca) со ссылкой на сайт и <strong>@DeadlineNik</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone border-t border-hairline py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <div class="font-editorial text-lg text-ink">
+          DeadLine • Карточки для Ozon и Wildberries (@DeadlineNik)
+        </div>
+        <p class="text-xs sm:text-sm text-slateMuted">
+          Сроки 1–3 рабочих дня на серии 3–6 слайдов • Официальный статус самозанятого (чеки в «Мой налог» для ИП и ООО).
+        </p>
+      </div>
+
+      <a
+        href="https://t.me/DeadlineNik"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-parchment border border-hairline text-xs font-medium text-ink transition-colors shrink-0"
+      >
+        <span class="w-2 h-2 rounded-full bg-emeraldStatus"></span>
+        <span>Telegram: @DeadlineNik</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- 6-Slide Case Breakdown Modal -->
+  <div
+    id="workDetailModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-xs p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-parchment rounded-3xl max-w-2xl w-full border border-hairline shadow-claudeHover overflow-hidden my-auto">
+      <div class="bg-white px-6 py-5 border-b border-hairline flex items-center justify-between gap-4">
+        <div>
+          <span id="modalWorkCategory" class="text-xs font-semibold text-terracotta">
+            Категория
+          </span>
+          <h3 id="modalWorkTitle" class="font-editorial text-xl sm:text-2xl text-ink mt-0.5">
+            Название кейса
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeWorkModal()"
+          aria-label="Закрыть"
+          class="w-9 h-9 rounded-xl bg-stone hover:bg-ink hover:text-parchment flex items-center justify-center text-ink text-sm font-bold transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-hairline space-y-2 text-sm">
+          <p><strong class="text-ink">Задача:</strong> <span id="modalWorkTask" class="text-slateMuted"></span></p>
+          <p><strong class="text-emeraldStatus">Решение:</strong> <span id="modalWorkResult" class="text-slateMuted"></span></p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-hairline">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slateMuted mb-3">
+            Логика серии из 6 слайдов для покупателя:
+          </div>
+          <ol id="modalSlideSeries" class="space-y-2 text-xs sm:text-sm text-ink"></ol>
+        </div>
+      </div>
+
+      <div class="bg-white px-6 py-4 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-xs text-slateMuted">Срок серии 3–6 слайдов: 1–3 рабочих дня • Чек НПД</span>
+        <button
+          type="button"
+          onclick="orderLikeThisWork()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+        >
+          Заказать похожую серию →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-ink text-parchment text-xs sm:text-sm font-medium shadow-claudeHover border border-white/10"
+  >
+    Скопировано
+  </div>
+
+  <script>
+    // Switch between "Мой табличный стиль" and "Ваш дизайн / референс"
+    function switchPath(mode, shouldScroll) {
+      const btnMy = document.getElementById('tabBtnMyStyle');
+      const btnClient = document.getElementById('tabBtnClientStyle');
+      const panelMy = document.getElementById('panelMyStyle');
+      const panelClient = document.getElementById('panelClientStyle');
+
+      if (mode === 'my-style') {
+        btnMy.classList.add('bg-white', 'text-ink', 'shadow-2xs');
+        btnMy.classList.remove('text-slateMuted');
+        btnClient.classList.remove('bg-white', 'text-ink', 'shadow-2xs');
+        btnClient.classList.add('text-slateMuted');
+        panelMy.classList.remove('hidden');
+        panelClient.classList.add('hidden');
+      } else {
+        btnClient.classList.add('bg-white', 'text-ink', 'shadow-2xs');
+        btnClient.classList.remove('text-slateMuted');
+        btnMy.classList.remove('bg-white', 'text-ink', 'shadow-2xs');
+        btnMy.classList.add('text-slateMuted');
+        panelClient.classList.remove('hidden');
+        panelMy.classList.add('hidden');
+      }
+
+      if (shouldScroll) {
+        document.getElementById('workflow-choice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Live accent switcher inside the table card preview
+    function setPreviewAccent(theme) {
+      const subTag = document.getElementById('previewSubTag');
+      const mainBadge = document.getElementById('previewMainBadge');
+      const highlightText = document.getElementById('previewHighlightText');
+
+      subTag.className = 'text-[11px] font-unbounded font-bold uppercase tracking-wider mb-1';
+      mainBadge.className = 'px-2.5 py-1 rounded-lg text-white font-manrope font-bold text-[11px]';
+      highlightText.className = 'font-manrope font-extrabold text-xs sm:text-sm';
+
+      if (theme === 'emerald') {
+        subTag.classList.add('text-emeraldStatus');
+        mainBadge.classList.add('bg-emeraldStatus');
+        highlightText.classList.add('text-emeraldStatus');
+      } else if (theme === 'terracotta') {
+        subTag.classList.add('text-terracotta');
+        mainBadge.classList.add('bg-terracotta');
+        highlightText.classList.add('text-terracotta');
+      } else {
+        subTag.classList.add('text-ink');
+        mainBadge.classList.add('bg-ink');
+        highlightText.classList.add('text-ink');
+      }
+    }
+
+    // Reference mode chips
+    const selectedRefChips = new Set();
+
+    function toggleRefChip(btn, label) {
+      if (selectedRefChips.has(label)) {
+        selectedRefChips.delete(label);
+        btn.classList.remove('border-terracotta', 'bg-terracotta/10', 'text-terracotta');
+        btn.classList.add('border-hairline', 'bg-white', 'text-ink');
+      } else {
+        selectedRefChips.add(label);
+        btn.classList.remove('border-hairline', 'bg-white', 'text-ink');
+        btn.classList.add('border-terracotta', 'bg-terracotta/10', 'text-terracotta');
+      }
+    }
+
+    function applyPresetAndScroll(mode) {
+      const radioValue =
+        mode === 'my-style'
+          ? 'Мой табличный стиль (адаптация цветов под товар)'
+          : 'Ваш дизайн / референс';
+      const radioEl = document.querySelector(`input[name="cfgApproach"][value="${radioValue}"]`);
+      if (radioEl) radioEl.checked = true;
+      updateBriefPreview();
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function transferClientStyleToBrief() {
+      const notes = document.getElementById('quickRefNotes').value.trim();
+      const combined = [...Array.from(selectedRefChips), notes].filter(Boolean).join('; ');
+      if (combined) {
+        document.getElementById('cfgRefLink').value = combined;
+      }
+      applyPresetAndScroll('client-style');
+    }
+
+    // Category filtering for portfolio cards
+    const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    galleryFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        galleryFilterBtns.forEach((b) => {
+          b.classList.remove('bg-ink', 'text-parchment');
+          b.classList.add('bg-white', 'border', 'border-hairline', 'text-slateMuted');
+        });
+        btn.classList.remove('bg-white', 'border', 'border-hairline', 'text-slateMuted');
+        btn.classList.add('bg-ink', 'text-parchment');
+
+        portfolioItems.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          item.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+        });
+      });
+    });
+
+    // Local file loader for previewing user JPEG/PNG/WebP assets in-browser
+    const localFilesInput = document.getElementById('localFilesInput');
+    const resetLocalImagesBtn = document.getElementById('resetLocalImagesBtn');
+
+    localFilesInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const slotOrder = ['kubokot', 'sharkcat', 'banana', 'blanca', 'box', 'kettle'];
+
+      files.forEach((file, idx) => {
+        const name = file.name.toLowerCase();
+        let targetSlot = null;
+
+        if (name.includes('33y6x') || name.includes('кубокот')) targetSlot = 'kubokot';
+        else if (name.includes('pc8k7') || name.includes('акул')) targetSlot = 'sharkcat';
+        else if (name.includes('37dd1') || name.includes('банан')) targetSlot = 'banana';
+        else if (name.includes('8w3ru') || name.includes('blanca') || name.includes('розет')) targetSlot = 'blanca';
+        else if (name.includes('4lmmh') || name.includes('бокс') || name.includes('щит')) targetSlot = 'box';
+        else if (name.includes('eddcfe') || name.includes('чайник') || name.includes('evolution')) targetSlot = 'kettle';
+        else if (idx < slotOrder.length) targetSlot = slotOrder[idx];
+
+        if (targetSlot) {
+          const imgEl = document.getElementById(`custom-img-${targetSlot}`);
+          if (imgEl) {
+            imgEl.src = URL.createObjectURL(file);
+            imgEl.classList.remove('hidden');
+          }
+        }
+      });
+
+      resetLocalImagesBtn.classList.remove('hidden');
+      showToast(`Подставлено файлов в предпросмотр: ${files.length}`);
+    });
+
+    function resetLocalImages() {
+      const slotOrder = ['kubokot', 'sharkcat', 'banana', 'blanca', 'box', 'kettle'];
+      slotOrder.forEach((slot) => {
+        const imgEl = document.getElementById(`custom-img-${slot}`);
+        if (imgEl) {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+        }
+      });
+      localFilesInput.value = '';
+      resetLocalImagesBtn.classList.add('hidden');
+      showToast('Возвращены встроенные макеты');
+    }
+
+    // 6-Slide Breakdown Data for all 6 works
+    const worksDetails = {
+      kubokot: {
+        category: 'Мягкие игрушки • Разбор серии из 6 слайдов',
+        title: 'Глазастый кубокот 20 см',
+        task: 'Привлечь внимание в выдаче маркетплейса, показать размер 20 см и мягкий материал подарка.',
+        result: 'Собрали чистую обложку на голубом фоне с контурным заголовком и выстроили серию из 6 слайдов под выбор игрушки в подарок.',
+        slides: [
+          'Слайд 1 (Обложка): персонаж крупно, заголовок «Глазастый кубокот», размер 20 см и 2 ключевых бейджа.',
+          'Слайд 2 (Фактура и безопасность): крупный план плюша, гипоаллергенный наполнитель и аккуратные швы.',
+          'Слайд 3 (Габариты в таблице): точные размеры 20 см и вес — чтобы покупатель оценил масштаб в руке.',
+          'Слайд 4 (Идея подарка): сценарий вручения ребёнку, другу или на праздник.',
+          'Слайд 5 (Детали образа): выразительные глаза, ушки и мордочка крупным планом.',
+          'Слайд 6 (Комплектация и уход): как приходит товар и как бережно ухаживать за плюшем.',
+        ],
+      },
+      sharkcat: {
+        category: 'Мягкие игрушки • Разбор серии из 6 слайдов',
+        title: 'Плюшевый кот-акула 22 см',
+        task: 'Выделить гибрид кота и акулы среди других мягких игрушек и сразу зафиксировать размер 22 см.',
+        result: 'Сделали двухцветный заголовок, спокойный фон и логичную серию слайдов от обложки до размеров и ухода.',
+        slides: [
+          'Слайд 1 (Обложка): контрастный заголовок «Плюшевый кот-акула», размер 22 см и акценты на мягкости.',
+          'Слайд 2 (Образ и костюм акулы): детали капюшона, плавников и мордочки кота крупным планом.',
+          'Слайд 3 (Таблица размеров и свойств): высота 22 см, материал плюша и мягкость.',
+          'Слайд 4 (Эмоция и подарок): кому подойдёт игрушка и какое настроение создаёт.',
+          'Слайд 5 (Сравнение / линейка): если у селлера есть другие размеры или персонажи.',
+          'Слайд 6 (Упаковка и уход): подготовка к отправке и простые правила ухода.',
+        ],
+      },
+      banana: {
+        category: 'Мягкие игрушки • Разбор серии из 6 слайдов',
+        title: 'Мягкая игрушка Банан 80 см',
+        task: 'Сделать яркую карточку для игрушки длиной 80 см и сразу показать её крупный размер.',
+        result: 'Использовали контрастные жёлтые блоки с чёрным контуром и выстроили серию с акцентом на масштаб и сценарии использования.',
+        slides: [
+          'Слайд 1 (Обложка): яркие жёлтые плашки слева, банан справа и крупный акцент «80 см».',
+          'Слайд 2 (Масштаб 80 см): сравнение длины игрушки с человеком или диваном/кроватью.',
+          'Слайд 3 (Характеристики в таблице): длина, ширина, материал и наполнение.',
+          'Слайд 4 (Как подушка и антистресс): использование дома, в комнате или в поездке.',
+          'Слайд 5 (Детали вышивки и швов): мордочка, подпись и аккуратность исполнения.',
+          'Слайд 6 (Доставка и уход): как упакован заказ и как освежить игрушку.',
+        ],
+      },
+      blanca: {
+        category: 'Электротехника • Разбор серии из 6 слайдов',
+        title: 'Блок выключателя и розетки Blanca',
+        task: 'Показать блок выключателя и розетки серии Blanca в реальном интерьере и дать понятные технические данные.',
+        result: 'Разместили изделие на фактурной стене с интерьером, выверили бежевый глянец и собрали 6 слайдов для монтажника и покупателя.',
+        slides: [
+          'Слайд 1 (Обложка): блок выключателя и розетки серии Blanca, логотип бренда и бежевый глянец.',
+          'Слайд 2 (Таблица характеристик): номинал, количество клавиш/гнёзд, цвет и материал корпуса.',
+          'Слайд 3 (Конструкция и безопасность): изолирующая пластина, надёжная фиксация и контакты.',
+          'Слайд 4 (В интерьере): как бежевый глянец смотрится на стенах в комнате, кухне или офисе.',
+          'Слайд 5 (Монтаж и совместимость): подрозетники, рамки и удобство установки.',
+          'Слайд 6 (Комплектация и гарантия): что входит в поставку и официальные данные производителя.',
+        ],
+      },
+      box: {
+        category: 'Электротехника • Разбор серии из 6 слайдов',
+        title: 'Бокс навесной 36 модулей',
+        task: 'Быстро донести вместимость (3 ряда, 36 модулей) и тип дверцы для электриков и частных заказчиков.',
+        result: 'Сохранили узнаваемые синие плашки на изумрудном фоне и разложили технические детали по понятным слайдам.',
+        slides: [
+          'Слайд 1 (Обложка): «Бокс навесной», плашки «3 ряда» и «36 модулей», прозрачная дверца.',
+          'Слайд 2 (Таблица параметров): число модулей, рядов, тип монтажа и степень защиты.',
+          'Слайд 3 (Прозрачная дверца и доступ): удобный контроль автоматов и свободный ход дверцы.',
+          'Слайд 4 (Размещение внутри): DIN-рейки, пространство под кабельную разводку и автоматы.',
+          'Слайд 5 (Габариты корпуса): внешние размеры для подбора места на стене.',
+          'Слайд 6 (Применение и комплектация): щиток для квартиры, дома, мастерской или коммерческого объекта.',
+        ],
+      },
+      kettle: {
+        category: 'Бытовая техника • Разбор серии из 6 слайдов',
+        title: 'Электрочайник EVOLUTION',
+        task: 'Наглядно показать режимы нагрева и характеристики чайника в читаемой таблице.',
+        result: 'Построили слайд с крупной таблицей параметров и набором температур, дополнив его серией из 6 слайдов под выбор техники.',
+        slides: [
+          'Слайд 1 (Обложка / таблицы): название модели, режимы нагрева и ключевые характеристики.',
+          'Слайд 2 (Температурные режимы): 40° • 80° • 90° • 100°C — для разных напитков и задач.',
+          'Слайд 3 (Таблица характеристик): объём 1.7 л, мощность 2200 Вт, материал и управление.',
+          'Слайд 4 (Безопасность и корпус): двойные стенки, защита от включения без воды и автоотключение.',
+          'Слайд 5 (Удобство на кухне): подставка, поворот на 360°, эргономичная ручка и носик.',
+          'Слайд 6 (Комплектация и гарантия): всё, что нужно знать перед покупкой на Ozon или WB.',
+        ],
+      },
+    };
+
+    let activeModalTitle = '';
+
+    function openWorkModal(key) {
+      const item = worksDetails[key];
+      if (!item) return;
+
+      activeModalTitle = item.title;
+      document.getElementById('modalWorkCategory').textContent = item.category;
+      document.getElementById('modalWorkTitle').textContent = item.title;
+      document.getElementById('modalWorkTask').textContent = item.task;
+      document.getElementById('modalWorkResult').textContent = item.result;
+
+      const listEl = document.getElementById('modalSlideSeries');
+      listEl.innerHTML = item.slides
+        .map(
+          (step, index) =>
+            `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-md bg-stone border border-hairline text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${index + 1}</span><span>${step}</span></li>`
+        )
+        .join('');
+
+      const modal = document.getElementById('workDetailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWorkModal() {
+      const modal = document.getElementById('workDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function orderLikeThisWork() {
+      closeWorkModal();
+      document.getElementById('cfgRefLink').value = `Похоже на кейс: «${activeModalTitle}»`;
+      updateBriefPreview();
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Slide calculator (1-6 slides) + live Telegram brief for @DeadlineNik
+    let currentSlideCount = 6;
+
+    const slidePricing = {
+      1: { price: 600, duration: '1 рабочий день' },
+      2: { price: 1100, duration: '1 рабочий день' },
+      3: { price: 1500, duration: '1–2 рабочих дня' },
+      4: { price: 1900, duration: '1–2 рабочих дня' },
+      5: { price: 2250, duration: '1–3 рабочих дня' },
+      6: { price: 2550, duration: '1–3 рабочих дня' },
+    };
+
+    function selectSlideCount(count) {
+      currentSlideCount = count;
+      document.querySelectorAll('.slide-cnt-btn').forEach((btn) => {
+        const val = parseInt(btn.getAttribute('data-slides'), 10);
+        if (val === count) {
+          btn.classList.remove('border', 'border-hairline', 'bg-parchment', 'text-ink');
+          btn.classList.add('border-2', 'border-ink', 'bg-ink', 'text-parchment');
+        } else {
+          btn.classList.remove('border-2', 'border-ink', 'bg-ink', 'text-parchment');
+          btn.classList.add('border', 'border-hairline', 'bg-parchment', 'text-ink');
+        }
+      });
+      updateBriefPreview();
+    }
+
+    function formatSlideLabel(n) {
+      if (n === 1) return '1 слайд';
+      if (n >= 2 && n <= 4) return `${n} слайда`;
+      return `${n} слайдов`;
+    }
+
+    function updateBriefPreview() {
+      const approachEl = document.querySelector('input[name="cfgApproach"]:checked');
+      const marketplaceEl = document.querySelector('input[name="cfgMarketplace"]:checked');
+      const product = document.getElementById('cfgProduct').value.trim();
+      const refLink = document.getElementById('cfgRefLink').value.trim();
+
+      const approach = approachEl ? approachEl.value : 'Мой табличный стиль (адаптация цветов под товар)';
+      const marketplace = marketplaceEl ? marketplaceEl.value : 'Ozon и Wildberries';
+      const tier = slidePricing[currentSlideCount] || slidePricing[6];
+
+      document.getElementById('cfgTotalPrice').textContent = `${tier.price.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('cfgDuration').textContent = `Срок: ${tier.duration}`;
+
+      const lines = [
+        'Привет, @DeadlineNik! Хочу заказать карточки товара.',
+        `• Формат: ${approach}`,
+        `• Объём: ${formatSlideLabel(currentSlideCount)} (~${tier.price.toLocaleString('ru-RU')} ₽, срок ${tier.duration})`,
+        `• Площадка: ${marketplace}`,
+        `• Товар: ${product || 'укажу / скину фото в чате'}`,
+      ];
+
+      if (refLink) {
+        lines.push(`• Референс / пожелания: ${refLink}`);
+      }
+
+      lines.push('• Оплата через самозанятость с выдачей чека.');
+
+      document.getElementById('cfgGeneratedBrief').value = lines.join('\n');
+    }
+
+    function copyConfiguratorBrief() {
+      const textarea = document.getElementById('cfgGeneratedBrief');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Бриф скопирован — отправьте его @DeadlineNik');
+      } catch (e) {
+        showToast('Выделите текст брифа и скопируйте вручную');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('workDetailModal')) {
+        closeWorkModal();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeWorkModal();
+      }
+    });
+
+    updateBriefPreview();
+  </script>
+</body>
+</html>
