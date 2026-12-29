@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DeadLine • Дизайн, редизайн и разработка сайтов</title>
   <meta name="description" content="Создание сайтов с нуля и редизайн под ключ от DeadLine. Прозрачные этапы, чистый быстрый код без подписок, заявки в Telegram." />
+  <meta name="theme-color" content="#1d4ed8" />
+
+  <!-- Open Graph для превью в мессенджерах -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DeadLine • Дизайн, редизайн и разработка сайтов" />
+  <meta property="og:description" content="Сайты с нуля и редизайн под ключ на чистом коде без ежемесячных подписок. Адаптация под смартфоны, заявки в Telegram, чек самозанятого." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2314368a'/%3E%3Ccircle cx='48' cy='16' r='8' fill='%2316a34a'/%3E%3Ctext x='12' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EDL%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -60,6 +70,12 @@
     }
 
     h1, h2, h3, .font-display { font-family: 'Unbounded', 'Inter', sans-serif; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+
     .container { width: min(1480px, 92%); margin: 0 auto; }
 
     .scroll-progress {
@@ -132,6 +148,7 @@
       transition: background 0.25s var(--ease), color 0.25s var(--ease);
     }
     .nav-links a:hover, .nav-links a.active { background: rgba(15, 23, 42, 0.07); color: var(--text); }
+    .nav-links a.current-page { color: var(--blue); background: var(--blue-soft); }
     .nav-links a.switch-link { color: var(--green-dark); background: var(--green-soft); }
     .nav-links a.switch-link:hover { background: #bbf7d0; color: var(--green-dark); }
 
@@ -161,19 +178,20 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
       text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
-      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease), opacity 0.2s ease;
       white-space: nowrap; min-height: 44px;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
     .btn-sm { padding: 8px 16px; font-size: 13px; min-height: 36px; }
     .btn-dark { background: var(--text); color: #fff; }
-    .btn-dark:hover { background: #1e293b; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-dark:hover:not(:disabled) { background: #1e293b; transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .btn-green { background: var(--green); color: #fff; }
-    .btn-green:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28); }
+    .btn-green:hover:not(:disabled) { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28); }
     .btn-blue { background: var(--blue-bright); color: #fff; }
-    .btn-blue:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28); }
+    .btn-blue:hover:not(:disabled) { background: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28); }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--green); color: var(--green-dark); transform: translateY(-2px); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--green); color: var(--green-dark); transform: translateY(-2px); }
 
     /* Живые разделяющие линии */
     .section-divider { padding: 12px 0; display: flex; align-items: center; gap: 14px; }
@@ -266,7 +284,7 @@
     .spec-row span { font-size: 12px; color: var(--muted); display: block; }
 
     /* Секции */
-    section { padding: 44px 0; }
+    section { padding: 44px 0; scroll-margin-top: 76px; }
     .section-head {
       display: flex; align-items: flex-end; justify-content: space-between;
       gap: 18px; margin-bottom: 24px; flex-wrap: wrap;
@@ -284,12 +302,13 @@
       padding: 24px; box-shadow: var(--shadow-sm);
     }
     .ba-stage {
-      position: relative; width: 100%; height: 460px; border-radius: var(--radius-lg);
+      position: relative; width: 100%; min-height: 460px; border-radius: var(--radius-lg);
       overflow: hidden; user-select: none; touch-action: pan-y;
       border: 1.5px solid var(--border);
+      display: grid;
     }
     .ba-layer {
-      position: absolute; inset: 0; width: 100%; height: 100%; padding: 28px 32px;
+      grid-area: 1 / 1; width: 100%; height: 100%; padding: 28px 32px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .ba-after {
@@ -313,13 +332,13 @@
 
     .old-site-box {
       margin-top: 38px; background: #fef9c3; border: 3px double #991b1b; padding: 18px;
-      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
     .old-nav {
       background: #1e3a8a; color: #fde047; padding: 8px 12px; font-size: 12px;
       display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .old-text { font-size: 13px; line-height: 1.35; color: #374151; }
+    .old-text { font-size: 13px; line-height: 1.38; color: #374151; }
     .old-btn {
       display: inline-block; background: linear-gradient(#ef4444, #991b1b); color: #fff;
       padding: 7px 14px; border: 2px outset #fca5a5; font-size: 12px; font-weight: 700;
@@ -335,7 +354,7 @@
       display: inline-block; font-size: 11px; font-weight: 700; color: var(--green-dark);
       background: var(--green-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
     }
-    .new-site-box h4 { font-family: 'Unbounded', sans-serif; font-size: clamp(18px, 2vw, 24px); line-height: 1.2; margin-bottom: 10px; }
+    .new-site-box h4 { font-family: 'Unbounded', sans-serif; font-size: clamp(17px, 2vw, 24px); line-height: 1.2; margin-bottom: 10px; }
     .new-site-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .new-metrics { display: grid; gap: 10px; }
     .new-metric-card {
@@ -347,7 +366,10 @@
     .ba-divider {
       position: absolute; top: 0; bottom: 0; left: var(--pos, 50%);
       width: 3px; background: var(--text); z-index: 20; transform: translateX(-50%);
-      cursor: ew-resize;
+      cursor: ew-resize; touch-action: none;
+    }
+    .ba-divider::before {
+      content: ""; position: absolute; inset: 0 -16px;
     }
     .ba-handle {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -523,10 +545,11 @@
     .qty-btn {
       width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--surface);
       color: var(--text); font-size: 20px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); transition: background 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); transition: background 0.2s ease, opacity 0.2s ease;
     }
-    .qty-btn:hover { background: var(--green); color: #fff; }
-    .qty-display { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 800; min-width: 105px; text-align: center; }
+    .qty-btn:hover:not(:disabled) { background: var(--green); color: #fff; }
+    .qty-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .qty-display { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 800; min-width: 112px; text-align: center; }
 
     .quick-presets { display: flex; flex-wrap: wrap; gap: 6px; }
     .preset-chip {
@@ -648,13 +671,29 @@
     .summary-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .price-value { font-family: 'Unbounded', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.1; }
     .summary-note { font-size: 13px; color: var(--muted); padding-bottom: 12px; border-bottom: 1.5px solid var(--border); }
-    .brief-preview-wrap label {
+
+    .brief-header-row {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; font-weight: 700; margin-bottom: 6px;
+      gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
     }
-    .brief-preview-wrap span { font-size: 11px; font-weight: 500; color: var(--green-dark); }
+    .brief-header-row label { font-size: 12px; font-weight: 700; color: var(--text); }
+    .brief-status-group { display: inline-flex; align-items: center; gap: 6px; }
+    #brief-status { font-size: 11px; font-weight: 600; color: var(--green-dark); }
+    #brief-status.is-manual { color: var(--amber); }
+
+    .brief-sync-btn {
+      display: none; border: 1px solid rgba(217, 119, 6, 0.35);
+      background: #fef3c7; color: #92400e; font-family: inherit;
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      cursor: pointer; transition: background 0.2s ease;
+    }
+    .brief-sync-btn.visible { display: inline-block; }
+    .brief-sync-btn:hover { background: #fde68a; }
+
     #brief-preview {
-      width: 100%; min-height: 230px; font-family: 'Inter', monospace; font-size: 12px; line-height: 1.45;
+      width: 100%; min-height: 230px;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12px; line-height: 1.48;
       background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; color: var(--text); resize: vertical;
     }
     #brief-preview:focus { outline: none; border-color: var(--blue-bright); }
@@ -695,7 +734,14 @@
       .hero { padding-top: 86px; }
       .hero-card { padding: 24px 20px; }
       .hero-bars, .ba-benefits, .format-options-3, .style-6-grid, .addons-grid, .slide-meta-grid, .new-site-box { grid-template-columns: 1fr; }
-      .ba-stage { height: 500px; }
+      .ba-wrapper { padding: 14px; }
+      .ba-stage { min-height: 460px; }
+      .ba-layer { padding: 16px; }
+      .ba-tag { top: 10px; font-size: 10px; padding: 5px 10px; }
+      .ba-tag-before { left: 10px; }
+      .ba-tag-after { right: 10px; }
+      .old-site-box, .new-site-box { margin-top: 36px; padding: 14px; }
+      .old-text h4 { font-size: 15px !important; }
       .new-metrics { display: none; }
       .ref-links-row { flex-direction: column; }
       .step-box, .calc-summary { padding: 18px; }
@@ -731,33 +777,41 @@
         DeadLine
       </a>
       <span class="capsule-sep" aria-hidden="true"></span>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
+        <a href="web.html" class="current-page" aria-current="page">Сайты</a>
         <a href="cards.html" class="switch-link">Карточки Ozon/WB</a>
-        <a href="#compare">Было / Стало</a>
-        <a href="#tariffs">Тарифы</a>
-        <a href="#stages">Этапы</a>
-        <a href="#calc">Расчёт и бриф</a>
+        <a href="#compare" data-nav-section="compare">Было / Стало</a>
+        <a href="#tariffs" data-nav-section="tariffs">Тарифы</a>
+        <a href="#stages" data-nav-section="stages">Этапы</a>
+        <a href="#calc" data-nav-section="calc">Расчёт и бриф</a>
       </nav>
       <span class="capsule-sep" aria-hidden="true"></span>
       <div style="display:flex; align-items:center; gap:8px;">
         <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-green btn-sm">Написать DeadLine</a>
-        <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">☰</button>
+        <button
+          type="button"
+          class="burger-btn"
+          id="burger-btn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >☰</button>
       </div>
     </header>
   </div>
 
-  <div class="mobile-drawer" id="mobile-drawer">
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Мобильное меню">
     <a href="index.html">← Вернуться на главную</a>
     <a href="cards.html" style="background: var(--green-soft); color: var(--green-dark);">Перейти к карточкам Ozon / WB</a>
-    <a href="#compare" class="drawer-link">Пример «Было / Стало»</a>
-    <a href="#tariffs" class="drawer-link">Тарифы и что входит</a>
-    <a href="#client" class="drawer-link">Что требуется от вас</a>
-    <a href="#stages" class="drawer-link">Весь ход работы (6 этапов)</a>
-    <a href="#calc" class="drawer-link">Калькулятор и бриф</a>
+    <a href="#compare">Пример «Было / Стало»</a>
+    <a href="#tariffs">Тарифы и что входит</a>
+    <a href="#client">Что требуется от вас</a>
+    <a href="#stages">Весь ход работы (6 этапов)</a>
+    <a href="#calc">Калькулятор и бриф</a>
     <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener" style="background: var(--blue-soft); color: var(--blue);">Telegram-канал @DeadLineFL →</a>
     <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" style="background: var(--green-soft); color: var(--green-dark);">Написать в личку @DeadlineNik →</a>
-  </div>
+  </nav>
 
   <main class="container">
     <!-- БЛОК 1: Hero (всегда виден сразу, без задержки) -->
@@ -890,7 +944,16 @@
           </div>
 
           <div class="ba-divider" id="ba-divider">
-            <div class="ba-handle" id="ba-handle" aria-label="Перетяните для сравнения">⇄</div>
+            <div
+              class="ba-handle"
+              id="ba-handle"
+              role="slider"
+              tabindex="0"
+              aria-label="Сравнение старого и нового сайта"
+              aria-valuemin="8"
+              aria-valuemax="92"
+              aria-valuenow="50"
+            >⇄</div>
           </div>
         </div>
 
@@ -1171,16 +1234,16 @@
               <span style="font-size: 12px; color: var(--green-dark); font-weight: 600;">Можно заполнить только нужное</span>
             </div>
 
-            <div class="format-options-3">
-              <div class="format-card active" data-mode="redesign" data-base="5000" data-perblock="700" data-name="Редизайн текущего сайта">
+            <div class="format-options-3" role="group" aria-label="Выбор типа проекта">
+              <div class="format-card active" role="button" tabindex="0" aria-pressed="true" data-mode="redesign" data-base="3900" data-perblock="700" data-name="Редизайн текущего сайта">
                 <strong>Редизайн сайта</strong>
                 <span>От 6 000 ₽ • Освежаем дизайн, скорость и мобильную версию</span>
               </div>
-              <div class="format-card" data-mode="landing" data-base="7000" data-perblock="900" data-name="Лендинг с нуля под ключ">
+              <div class="format-card" role="button" tabindex="0" aria-pressed="false" data-mode="landing" data-base="7300" data-perblock="900" data-name="Лендинг с нуля под ключ">
                 <strong>Лендинг с нуля</strong>
                 <span>От 10 000 ₽ • Продающая одностраничная структура</span>
               </div>
-              <div class="format-card" data-mode="multi" data-base="13000" data-perblock="1300" data-name="Многостраничник / каталог">
+              <div class="format-card" role="button" tabindex="0" aria-pressed="false" data-mode="multi" data-base="14100" data-perblock="1300" data-name="Многостраничник / каталог">
                 <strong>Многостраничник</strong>
                 <span>От 18 000 ₽ • Несколько страниц, каталог и фильтры</span>
               </div>
@@ -1201,22 +1264,22 @@
 
             <div class="slider-controls">
               <div class="qty-stepper">
-                <button type="button" class="qty-btn" id="qty-minus" aria-label="Уменьшить">−</button>
-                <span class="qty-display"><span id="blocks-count">6</span> блоков</span>
-                <button type="button" class="qty-btn" id="qty-plus" aria-label="Увеличить">+</button>
+                <button type="button" class="qty-btn" id="qty-minus" aria-label="Уменьшить количество блоков">−</button>
+                <span class="qty-display"><span id="blocks-count">6</span> <span id="blocks-word">блоков</span></span>
+                <button type="button" class="qty-btn" id="qty-plus" aria-label="Увеличить количество блоков">+</button>
               </div>
 
-              <div class="quick-presets">
-                <button type="button" class="preset-chip" data-val="4">4</button>
-                <button type="button" class="preset-chip active" data-val="6">6</button>
-                <button type="button" class="preset-chip" data-val="8">8</button>
-                <button type="button" class="preset-chip" data-val="10">10</button>
-                <button type="button" class="preset-chip" data-val="12">12</button>
+              <div class="quick-presets" role="group" aria-label="Быстрый выбор количества блоков">
+                <button type="button" class="preset-chip" data-val="4" aria-pressed="false">4</button>
+                <button type="button" class="preset-chip active" data-val="6" aria-pressed="true">6</button>
+                <button type="button" class="preset-chip" data-val="8" aria-pressed="false">8</button>
+                <button type="button" class="preset-chip" data-val="10" aria-pressed="false">10</button>
+                <button type="button" class="preset-chip" data-val="12" aria-pressed="false">12</button>
               </div>
             </div>
 
             <div class="big-range-wrap">
-              <input type="range" class="big-range" id="blocks-range" min="3" max="12" value="6" />
+              <input type="range" class="big-range" id="blocks-range" min="3" max="12" value="6" aria-label="Количество блоков сайта" />
               <div class="range-scale" id="range-scale"></div>
             </div>
 
@@ -1277,7 +1340,7 @@
             </div>
 
             <input type="file" id="ref-file-input" accept="image/jpeg,image/png,image/webp" multiple hidden />
-            <div class="ref-dropzone" id="ref-dropzone">
+            <div class="ref-dropzone" id="ref-dropzone" role="button" tabindex="0" aria-label="Выбрать или перетащить скриншоты понравившихся сайтов">
               <strong>Перетащите сюда скриншоты понравившихся сайтов или нажмите для выбора</strong>
               <span>JPEG, PNG, WebP • Под каждым примером можно подписать, что именно нравится</span>
             </div>
@@ -1318,18 +1381,21 @@
             </span>
           </div>
 
-          <div class="price-value" id="total-price">10 700 ₽</div>
+          <div class="price-value" id="total-price">9 600 ₽</div>
 
           <p class="summary-note">
-            Ориентировочный срок: <strong id="deadline-text">3–5 рабочих дней</strong>.<br />
+            Ориентировочный срок: <strong id="deadline-text">2–4 рабочих дня</strong>.<br />
             Оплата по этапам (50% старт / 50% после проверки готового сайта).
           </p>
 
           <div class="brief-preview-wrap">
-            <label for="brief-preview">
-              Готовый бриф (можно править)
-              <span id="brief-status">Автообновление</span>
-            </label>
+            <div class="brief-header-row">
+              <label for="brief-preview">Готовый бриф (можно править)</label>
+              <div class="brief-status-group">
+                <span id="brief-status">Автообновление</span>
+                <button type="button" class="brief-sync-btn" id="brief-sync-btn">Обновить из формы</button>
+              </div>
+            </div>
             <textarea id="brief-preview" spellcheck="false"></textarea>
           </div>
 
@@ -1358,14 +1424,59 @@
   </footer>
 
   <script>
+    /* Утилиты экранирования и склонения */
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function pluralize(count, forms) {
+      const abs = Math.abs(count) % 100;
+      const last = abs % 10;
+      if (abs > 10 && abs < 20) return forms[2];
+      if (last > 1 && last < 5) return forms[1];
+      if (last === 1) return forms[0];
+      return forms[2];
+    }
+
     /* 1. Скролл, капсула, боковая навигация и мобильное меню */
     const progressBar = document.getElementById('scroll-progress');
     const capsuleWrap = document.getElementById('capsule-wrap');
     const burgerBtn = document.getElementById('burger-btn');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const railDots = document.querySelectorAll('.rail-dot');
+    const navSectionLinks = document.querySelectorAll('[data-nav-section]');
     const trackedSections = ['top', 'compare', 'tariffs', 'client', 'stages', 'calc'];
     let lastScrollY = window.scrollY;
+
+    function setMobileDrawerOpen(isOpen) {
+      mobileDrawer.classList.toggle('open', isOpen);
+      burgerBtn.textContent = isOpen ? '✕' : '☰';
+      burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      burgerBtn.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      if (isOpen) capsuleWrap.classList.remove('hidden-nav');
+    }
+
+    function updateActiveSection() {
+      let activeId = 'top';
+      trackedSections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) activeId = id;
+      });
+      railDots.forEach((dot) => dot.classList.toggle('active', dot.dataset.section === activeId));
+      navSectionLinks.forEach((link) => link.classList.toggle('active', link.dataset.navSection === activeId));
+    }
 
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
@@ -1379,23 +1490,39 @@
       }
       lastScrollY = scrollTop;
 
-      let activeId = 'top';
-      trackedSections.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) activeId = id;
-      });
-      railDots.forEach((dot) => dot.classList.toggle('active', dot.dataset.section === activeId));
+      updateActiveSection();
     }, { passive: true });
 
-    burgerBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('open');
-      burgerBtn.textContent = mobileDrawer.classList.contains('open') ? '✕' : '☰';
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1100 && mobileDrawer.classList.contains('open')) {
+        setMobileDrawerOpen(false);
+      }
+    }, { passive: true });
+
+    burgerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMobileDrawerOpen(!mobileDrawer.classList.contains('open'));
     });
-    document.querySelectorAll('.drawer-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        burgerBtn.textContent = '☰';
-      });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileDrawerOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        mobileDrawer.classList.contains('open') &&
+        !mobileDrawer.contains(e.target) &&
+        !burgerBtn.contains(e.target)
+      ) {
+        setMobileDrawerOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        setMobileDrawerOpen(false);
+        burgerBtn.focus();
+      }
     });
 
     /* 2. Безопасная анимация появления (только для блоков ниже экрана) */
@@ -1421,12 +1548,20 @@
     /* 3. Интерактивный слайдер «Было / Стало» */
     const baStage = document.getElementById('ba-stage');
     const baDivider = document.getElementById('ba-divider');
+    const baHandle = document.getElementById('ba-handle');
     let draggingBA = false;
+    let currentBAPct = 50;
+
+    function setBAPercent(pct) {
+      currentBAPct = Math.max(8, Math.min(92, pct));
+      baStage.style.setProperty('--pos', currentBAPct.toFixed(2) + '%');
+      baHandle.setAttribute('aria-valuenow', String(Math.round(currentBAPct)));
+    }
 
     function updateBAPosition(clientX) {
       const rect = baStage.getBoundingClientRect();
-      const pct = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
-      baStage.style.setProperty('--pos', pct.toFixed(2) + '%');
+      if (rect.width <= 0) return;
+      setBAPercent(((clientX - rect.left) / rect.width) * 100);
     }
 
     baDivider.addEventListener('pointerdown', (e) => {
@@ -1437,9 +1572,37 @@
     baDivider.addEventListener('pointermove', (e) => {
       if (draggingBA) updateBAPosition(e.clientX);
     });
-    baDivider.addEventListener('pointerup', () => { draggingBA = false; });
+    baDivider.addEventListener('pointerup', (e) => {
+      draggingBA = false;
+      if (baDivider.hasPointerCapture(e.pointerId)) {
+        baDivider.releasePointerCapture(e.pointerId);
+      }
+    });
+    baDivider.addEventListener('pointercancel', (e) => {
+      draggingBA = false;
+      if (baDivider.hasPointerCapture(e.pointerId)) {
+        baDivider.releasePointerCapture(e.pointerId);
+      }
+    });
     baStage.addEventListener('click', (e) => {
-      if (!draggingBA) updateBAPosition(e.clientX);
+      if (!draggingBA && !baDivider.contains(e.target)) {
+        updateBAPosition(e.clientX);
+      }
+    });
+    baHandle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setBAPercent(currentBAPct - 5);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setBAPercent(currentBAPct + 5);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        setBAPercent(8);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        setBAPercent(92);
+      }
     });
 
     /* 4. Точная линейка отрезков 3..12 */
@@ -1471,14 +1634,13 @@
     function updateRefsCounter() {
       const total = attachedRefFiles.length + attachedRefLinks.length;
       refsCounter.textContent = `Прикреплено: ${total}`;
-      manualBriefEdited = false;
       updateBriefPreview();
     }
 
     function renderRefFiles() {
       refUploadedGrid.innerHTML = attachedRefFiles.map((item) => `
         <div class="ref-upload-card">
-          <button type="button" class="ref-remove-btn" data-remove-file="${item.id}" aria-label="Удалить">×</button>
+          <button type="button" class="ref-remove-btn" data-remove-file="${item.id}" aria-label="Удалить пример ${escapeAttr(item.name)}">×</button>
           <div class="ref-upload-thumb"><img src="${item.url}" alt="${escapeAttr(item.name)}" /></div>
           <div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.name)}</div>
           <input type="text" class="field-input ref-note-input" data-note-id="${item.id}" value="${escapeAttr(item.note)}" placeholder="Что нравится? (шапка, цвета, сетка)" />
@@ -1500,13 +1662,18 @@
       refUploadedGrid.querySelectorAll('.ref-note-input').forEach((inp) => {
         inp.addEventListener('input', (e) => {
           const item = attachedRefFiles.find((f) => f.id === e.target.dataset.noteId);
-          if (item) { item.note = e.target.value; manualBriefEdited = false; updateBriefPreview(); }
+          if (item) {
+            item.note = e.target.value;
+            updateBriefPreview();
+          }
         });
       });
     }
 
     function addRefFiles(fileList) {
-      Array.from(fileList || []).filter((f) => f.type.startsWith('image/')).forEach((file) => {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+      files.forEach((file) => {
         attachedRefFiles.push({
           id: 'ref_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           name: file.name,
@@ -1519,6 +1686,12 @@
     }
 
     refDropzone.addEventListener('click', () => refFileInput.click());
+    refDropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        refFileInput.click();
+      }
+    });
     refFileInput.addEventListener('change', (e) => { addRefFiles(e.target.files); refFileInput.value = ''; });
     ['dragenter', 'dragover'].forEach((ev) => refDropzone.addEventListener(ev, (e) => { e.preventDefault(); refDropzone.classList.add('dragover'); }));
     ['dragleave', 'drop'].forEach((ev) => refDropzone.addEventListener(ev, (e) => { e.preventDefault(); refDropzone.classList.remove('dragover'); }));
@@ -1528,7 +1701,7 @@
       refLinksList.innerHTML = attachedRefLinks.map((url, idx) => `
         <span class="ref-link-chip">
           <span title="${escapeAttr(url)}">${escapeHtml(url)}</span>
-          <button type="button" data-remove-link="${idx}" aria-label="Удалить">×</button>
+          <button type="button" data-remove-link="${idx}" aria-label="Удалить ссылку">×</button>
         </span>
       `).join('');
       refLinksList.querySelectorAll('[data-remove-link]').forEach((btn) => {
@@ -1550,7 +1723,7 @@
     }
     addRefLinkBtn.addEventListener('click', pushRefLink);
     refLinkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pushRefLink(); } });
-    currentSiteInput.addEventListener('input', () => { manualBriefEdited = false; updateBriefPreview(); });
+    currentSiteInput.addEventListener('input', () => updateBriefPreview());
 
     /* 6. 6 параметров проекта, калькулятор и конструктор блоков */
     const projectParams = [
@@ -1582,7 +1755,7 @@
       return blocksState[idx];
     }
 
-    let basePrice = 5000;
+    let basePrice = 3900;
     let perBlockPrice = 700;
     let formatName = 'Редизайн текущего сайта';
     let currentMode = 'redesign';
@@ -1592,30 +1765,42 @@
     const styleGrid = document.getElementById('style-6-grid');
     const blocksRange = document.getElementById('blocks-range');
     const blocksCountEl = document.getElementById('blocks-count');
+    const blocksWordEl = document.getElementById('blocks-word');
+    const qtyMinusBtn = document.getElementById('qty-minus');
+    const qtyPlusBtn = document.getElementById('qty-plus');
+    const addBlockBtn = document.getElementById('add-block-btn');
     const totalPriceEl = document.getElementById('total-price');
     const deadlineTextEl = document.getElementById('deadline-text');
     const blocksBuilderList = document.getElementById('blocks-builder-list');
     const briefPreview = document.getElementById('brief-preview');
     const briefStatus = document.getElementById('brief-status');
+    const briefSyncBtn = document.getElementById('brief-sync-btn');
 
     function renderParams() {
       styleGrid.innerHTML = projectParams.map((p) => `
         <div class="dept-card">
           <div class="dept-head">
-            <span class="dept-title">${p.title}</span>
-            <span class="dept-hint">${p.hint}</span>
+            <span class="dept-title">${escapeHtml(p.title)}</span>
+            <span class="dept-hint">${escapeHtml(p.hint)}</span>
           </div>
-          <input type="text" class="field-input param-input" data-param="${p.id}" value="${escapeAttr(paramValues[p.id])}" placeholder="${p.placeholder}" />
+          <input type="text" class="field-input param-input" data-param="${p.id}" value="${escapeAttr(paramValues[p.id])}" placeholder="${escapeAttr(p.placeholder)}" />
         </div>
       `).join('');
 
       styleGrid.querySelectorAll('.param-input').forEach((inp) => {
         inp.addEventListener('input', (e) => {
           paramValues[e.target.dataset.param] = e.target.value;
-          manualBriefEdited = false;
           updateBriefPreview();
         });
       });
+    }
+
+    function toggleBlockCard(head) {
+      const card = head.closest('.slide-builder-card');
+      const idx = Number(card.dataset.block);
+      const isCollapsed = card.classList.toggle('collapsed');
+      blocksState[idx].collapsed = isCollapsed;
+      head.setAttribute('aria-expanded', String(!isCollapsed));
     }
 
     function renderBlocksBuilder() {
@@ -1624,14 +1809,14 @@
         const b = getBlockData(i);
         html += `
           <div class="slide-builder-card ${b.isTemplate ? 'is-template' : ''} ${b.collapsed ? 'collapsed' : ''}" data-block="${i}">
-            <div class="slide-card-head">
+            <div class="slide-card-head" role="button" tabindex="0" aria-expanded="${String(!b.collapsed)}">
               <div class="slide-card-title">
                 <span>Блок №${i}</span>
                 <span class="slide-tag ${b.isTemplate ? '' : 'custom-tag'}">
-                  ${b.isTemplate ? 'Базовый • ' + b.role : 'По желанию'}
+                  ${b.isTemplate ? 'Базовый • ' + escapeHtml(b.role) : 'По желанию'}
                 </span>
               </div>
-              <span class="slide-chevron">▼</span>
+              <span class="slide-chevron" aria-hidden="true">▼</span>
             </div>
             <div class="slide-card-body">
               <div class="slide-meta-grid">
@@ -1655,11 +1840,12 @@
       blocksBuilderList.innerHTML = html;
 
       blocksBuilderList.querySelectorAll('.slide-card-head').forEach((head) => {
-        head.addEventListener('click', () => {
-          const card = head.closest('.slide-builder-card');
-          const idx = Number(card.dataset.block);
-          card.classList.toggle('collapsed');
-          blocksState[idx].collapsed = card.classList.contains('collapsed');
+        head.addEventListener('click', () => toggleBlockCard(head));
+        head.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleBlockCard(head);
+          }
         });
       });
 
@@ -1667,7 +1853,6 @@
         field.addEventListener('input', (e) => {
           const idx = Number(e.target.dataset.block);
           blocksState[idx][e.target.dataset.key] = e.target.value;
-          manualBriefEdited = false;
           updateBriefPreview();
         });
       });
@@ -1691,7 +1876,7 @@
       const addons = getSelectedAddons();
       const lines = [
         'ЗАЯВКА НА САЙТ / РЕДИЗАЙН (DeadLine)',
-        '--------------------------------',
+        '------------------------------------',
         `Формат: ${formatName}`,
         `Количество блоков / экранов: ${blockCount} шт.`,
         `Ориентировочный бюджет: ${totalPriceEl.textContent}`,
@@ -1730,21 +1915,38 @@
       return lines.join('\n');
     }
 
-    function updateBriefPreview() {
+    function updateBriefPreview(force = false) {
+      if (force) manualBriefEdited = false;
+
       if (!manualBriefEdited) {
         briefPreview.value = buildStructuredBrief();
         briefStatus.textContent = 'Автообновление';
+        briefStatus.classList.remove('is-manual');
+        briefSyncBtn.classList.remove('visible');
+      } else {
+        briefStatus.textContent = 'Ручной режим';
+        briefStatus.classList.add('is-manual');
+        briefSyncBtn.classList.add('visible');
       }
     }
 
     function updateCalc(rebuildBlocks = true) {
       blocksRange.value = blockCount;
       blocksCountEl.textContent = blockCount;
+      blocksWordEl.textContent = pluralize(blockCount, ['блок', 'блока', 'блоков']);
 
       const ratio = (blockCount - 3) / 9;
       blocksRange.style.setProperty('--fill', `calc(14px + (100% - 28px) * ${ratio.toFixed(6)})`);
       rangeScale.querySelectorAll('.scale-tick').forEach((t) => t.classList.toggle('active', Number(t.dataset.val) === blockCount));
-      document.querySelectorAll('.preset-chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.val) === blockCount));
+      document.querySelectorAll('.preset-chip').forEach((c) => {
+        const active = Number(c.dataset.val) === blockCount;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+
+      qtyMinusBtn.disabled = blockCount <= 3;
+      qtyPlusBtn.disabled = blockCount >= 12;
+      addBlockBtn.disabled = blockCount >= 12;
 
       const addons = getSelectedAddons();
       const total = basePrice + blockCount * perBlockPrice + addons.sum;
@@ -1755,12 +1957,13 @@
       else deadlineTextEl.textContent = '7–12 рабочих дней';
 
       if (rebuildBlocks) renderBlocksBuilder();
-      manualBriefEdited = false;
       updateBriefPreview();
     }
 
     function setBlockCount(val) {
-      blockCount = Math.max(3, Math.min(12, Number(val) || 6));
+      const nextVal = Math.max(3, Math.min(12, Number(val) || 6));
+      if (nextVal === blockCount) return;
+      blockCount = nextVal;
       updateCalc(true);
     }
 
@@ -1768,6 +1971,7 @@
       document.querySelectorAll('.format-card').forEach((card) => {
         const match = card.dataset.mode === mode;
         card.classList.toggle('active', match);
+        card.setAttribute('aria-pressed', String(match));
         if (match) {
           currentMode = mode;
           basePrice = Number(card.dataset.base);
@@ -1780,6 +1984,12 @@
 
     document.querySelectorAll('.format-card').forEach((card) => {
       card.addEventListener('click', () => selectFormatByMode(card.dataset.mode));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectFormatByMode(card.dataset.mode);
+        }
+      });
     });
 
     document.querySelectorAll('.select-tariff').forEach((btn) => {
@@ -1790,53 +2000,60 @@
     });
 
     blocksRange.addEventListener('input', () => setBlockCount(blocksRange.value));
-    document.getElementById('qty-minus').addEventListener('click', () => setBlockCount(blockCount - 1));
-    document.getElementById('qty-plus').addEventListener('click', () => setBlockCount(blockCount + 1));
-    document.getElementById('add-block-btn').addEventListener('click', () => setBlockCount(blockCount + 1));
+    qtyMinusBtn.addEventListener('click', () => setBlockCount(blockCount - 1));
+    qtyPlusBtn.addEventListener('click', () => setBlockCount(blockCount + 1));
+    addBlockBtn.addEventListener('click', () => setBlockCount(blockCount + 1));
     document.querySelectorAll('.preset-chip').forEach((c) => c.addEventListener('click', () => setBlockCount(c.dataset.val)));
     document.querySelectorAll('.addon-cb').forEach((cb) => cb.addEventListener('change', () => updateCalc(false)));
 
     briefPreview.addEventListener('input', () => {
       manualBriefEdited = true;
       briefStatus.textContent = 'Изменено вручную';
+      briefStatus.classList.add('is-manual');
+      briefSyncBtn.classList.add('visible');
+    });
+
+    briefSyncBtn.addEventListener('click', () => {
+      updateBriefPreview(true);
     });
 
     const copyBtn = document.getElementById('copy-brief');
-    copyBtn.addEventListener('click', () => {
-      const done = () => {
-        const old = copyBtn.textContent;
-        copyBtn.textContent = 'Бриф скопирован! Вставьте в Telegram';
-        setTimeout(() => { copyBtn.textContent = old; }, 2400);
-      };
+    const copyBtnDefaultText = copyBtn.textContent.trim();
+    let copyResetTimer = null;
 
+    function showCopyFeedback(text) {
+      copyBtn.textContent = text;
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => { copyBtn.textContent = copyBtnDefaultText; }, 2400);
+    }
+
+    function fallbackCopyBrief() {
+      briefPreview.focus();
+      briefPreview.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      showCopyFeedback(ok ? 'Бриф скопирован! Вставьте в Telegram' : 'Выделите текст и скопируйте вручную');
+    }
+
+    copyBtn.addEventListener('click', () => {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(briefPreview.value).then(done).catch(() => {
-          briefPreview.select();
-          document.execCommand('copy');
-          done();
-        });
+        navigator.clipboard.writeText(briefPreview.value)
+          .then(() => showCopyFeedback('Бриф скопирован! Вставьте в Telegram'))
+          .catch(fallbackCopyBrief);
       } else {
-        briefPreview.select();
-        document.execCommand('copy');
-        done();
+        fallbackCopyBrief();
       }
     });
 
-    function escapeAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''')
-        .replace(/</g, '<')
-        .replace(/>/g, '>');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
-    }
-
     renderParams();
     updateCalc(true);
+    updateActiveSection();
   </script>
 </body>
 </html>
+
+web.html. На экране.
