@@ -76,7 +76,6 @@
       margin: 0 auto;
     }
 
-    /* Полоса прогресса скролла */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -336,49 +335,17 @@
       min-height: 44px;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; min-height: 36px; }
 
-    .btn-sm {
-      padding: 8px 16px;
-      font-size: 13px;
-      min-height: 36px;
-    }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-dark:hover { background: #1e293b; transform: translateY(-2px); box-shadow: var(--shadow-md); }
 
-    .btn-dark {
-      background: var(--text);
-      color: #fff;
-    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28); }
 
-    .btn-dark:hover {
-      background: #1e293b;
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #fff;
-    }
-
-    .btn-green:hover {
-      background: var(--green-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--green);
-      color: var(--green-dark);
-      transform: translateY(-2px);
-    }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--green); color: var(--green-dark); transform: translateY(-2px); }
 
     /* Живые разделяющие линии */
     .section-divider {
@@ -393,12 +360,16 @@
       flex: 1;
       border-radius: 99px;
       background: linear-gradient(90deg, transparent, var(--green), var(--blue-bright), transparent);
-      transform: scaleX(0);
+      transform: scaleX(1);
       transform-origin: center;
       transition: transform 0.9s var(--ease);
     }
 
-    .section-divider.visible .divider-line {
+    html.js-anim .section-divider.will-reveal .divider-line {
+      transform: scaleX(0);
+    }
+
+    html.js-anim .section-divider.will-reveal.visible .divider-line {
       transform: scaleX(1);
     }
 
@@ -416,22 +387,9 @@
     }
 
     /* HERO */
-    .hero {
-      padding: 98px 0 36px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .hero { padding: 98px 0 36px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: stretch; }
+    .hero-left { display: flex; flex-direction: column; gap: 14px; }
 
     .hero-card {
       background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
@@ -460,12 +418,7 @@
       pointer-events: none;
     }
 
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 
     .tag-pill {
       padding: 6px 14px;
@@ -484,9 +437,7 @@
       margin-bottom: 18px;
     }
 
-    .hero-title span {
-      color: var(--lime);
-    }
+    .hero-title span { color: var(--lime); }
 
     .hero-desc {
       font-size: 16px;
@@ -505,12 +456,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .hero-points li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
+    .hero-points li { display: flex; align-items: flex-start; gap: 10px; }
     .hero-points li::before {
       content: "";
       width: 8px;
@@ -521,11 +467,7 @@
       flex-shrink: 0;
     }
 
-    .hero-bars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .hero-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .hero-bar-btn {
       width: 100%;
@@ -538,20 +480,9 @@
       transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
 
-    .hero-bar-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .bar-green {
-      background: var(--green);
-      color: #fff;
-    }
-
-    .bar-lime {
-      background: var(--lime);
-      color: #14532d;
-    }
+    .hero-bar-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .bar-green { background: var(--green); color: #fff; }
+    .bar-lime { background: var(--lime); color: #14532d; }
 
     /* Правый блок Hero с Кубокотом целиком */
     .hero-preview {
@@ -589,9 +520,7 @@
       transition: transform 0.5s var(--ease);
     }
 
-    .hero-preview:hover .preview-box img {
-      transform: scale(1.02);
-    }
+    .hero-preview:hover .preview-box img { transform: scale(1.02); }
 
     .preview-caption {
       display: flex;
@@ -605,9 +534,7 @@
     }
 
     /* Секции */
-    section {
-      padding: 44px 0;
-    }
+    section { padding: 44px 0; }
 
     .section-head {
       display: flex;
@@ -634,11 +561,7 @@
       margin-bottom: 8px;
     }
 
-    .section-sub {
-      color: var(--muted);
-      max-width: 680px;
-      font-size: 15px;
-    }
+    .section-sub { color: var(--muted); max-width: 680px; font-size: 15px; }
 
     /* Фильтры */
     .filters-row {
@@ -652,11 +575,7 @@
       border-bottom: 1.5px solid var(--border);
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
       padding: 10px 18px;
@@ -671,11 +590,7 @@
     }
 
     .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
+    .filter-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
 
     /* Локальный предпросмотр */
     .local-preview-bar {
@@ -687,9 +602,7 @@
       border-radius: var(--radius-md);
     }
 
-    .local-preview-bar.has-items {
-      display: block;
-    }
+    .local-preview-bar.has-items { display: block; }
 
     .local-preview-head {
       display: flex;
@@ -760,13 +673,8 @@
       will-change: transform;
     }
 
-    .case-stack-item:hover {
-      border-color: var(--green);
-    }
-
-    .case-stack-item.is-hidden {
-      display: none;
-    }
+    .case-stack-item:hover { border-color: var(--green); }
+    .case-stack-item.is-hidden { display: none; }
 
     .case-media {
       border-radius: var(--radius-lg);
@@ -790,22 +698,10 @@
       transition: transform 0.5s var(--ease);
     }
 
-    .case-media:hover img {
-      transform: scale(1.02);
-    }
+    .case-media:hover img { transform: scale(1.02); }
 
-    .case-content {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .case-top-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .case-content { display: flex; flex-direction: column; gap: 16px; }
+    .case-top-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .case-num-pill {
       padding: 5px 12px;
@@ -835,21 +731,10 @@
       font-weight: 700;
     }
 
-    .case-title-lg {
-      font-size: clamp(20px, 2.1vw, 28px);
-      font-weight: 800;
-      line-height: 1.2;
-    }
+    .case-title-lg { font-size: clamp(20px, 2.1vw, 28px); font-weight: 800; line-height: 1.2; }
+    .case-summary { font-size: 15px; color: var(--muted); }
 
-    .case-summary {
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    .inline-breakdown {
-      border-top: 1.5px dashed var(--border);
-      padding-top: 14px;
-    }
+    .inline-breakdown { border-top: 1.5px dashed var(--border); padding-top: 14px; }
 
     .breakdown-label {
       font-size: 12px;
@@ -860,11 +745,7 @@
       margin-bottom: 10px;
     }
 
-    .mini-slides-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .mini-slides-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
     .mini-slide {
       background: var(--bg);
@@ -874,40 +755,13 @@
       padding: 10px 12px;
     }
 
-    .mini-slide strong {
-      display: block;
-      font-size: 12px;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .mini-slide span {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-      display: block;
-    }
-
-    .case-footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 4px;
-    }
+    .mini-slide strong { display: block; font-size: 12px; color: var(--text); margin-bottom: 2px; }
+    .mini-slide span { font-size: 12px; color: var(--muted); line-height: 1.35; display: block; }
+    .case-footer-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
 
     /* Калькулятор, референсы и конструктор брифа */
-    .calc-layout {
-      display: grid;
-      grid-template-columns: 1.42fr 0.58fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .calc-steps-col {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    .calc-layout { display: grid; grid-template-columns: 1.42fr 0.58fr; gap: 24px; align-items: start; }
+    .calc-steps-col { display: flex; flex-direction: column; gap: 20px; }
 
     .step-box {
       background: var(--surface);
@@ -933,11 +787,7 @@
       flex-wrap: wrap;
     }
 
-    .step-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .step-title-wrap { display: flex; align-items: center; gap: 10px; }
 
     .step-num {
       width: 30px;
@@ -956,18 +806,9 @@
     .accent-blue .step-num { background: var(--blue-bright); }
     .accent-indigo .step-num { background: var(--indigo); }
     .accent-teal .step-num { background: var(--teal); }
+    .step-heading { font-size: 16px; font-weight: 700; }
 
-    .step-heading {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .format-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
+    .format-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
 
     .format-card {
       border: 2px solid var(--border);
@@ -984,22 +825,10 @@
       box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
     }
 
-    .format-card strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
+    .format-card strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .format-card span { font-size: 12px; color: var(--muted); }
 
-    .format-card span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .style-6-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .style-6-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
     .dept-card {
       border-radius: 14px;
@@ -1018,23 +847,9 @@
     .dept-card:nth-child(5) { border-top-color: var(--amber); }
     .dept-card:nth-child(6) { border-top-color: var(--green-dark); }
 
-    .dept-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dept-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .dept-hint {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .dept-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .dept-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .dept-hint { font-size: 11px; color: var(--muted); }
 
     .dept-static {
       font-size: 13px;
@@ -1066,12 +881,9 @@
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
     }
 
-    .field-textarea {
-      resize: vertical;
-      min-height: 76px;
-    }
+    .field-textarea { resize: vertical; min-height: 76px; }
 
-    /* Ползунок 1..15 с точной линейкой */
+    /* Ползунок 1..15 */
     .slider-controls {
       display: flex;
       align-items: center;
@@ -1105,24 +917,10 @@
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .qty-btn:hover {
-      background: var(--green);
-      color: #fff;
-    }
+    .qty-btn:hover { background: var(--green); color: #fff; }
+    .qty-display { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 800; min-width: 74px; text-align: center; }
 
-    .qty-display {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      min-width: 74px;
-      text-align: center;
-    }
-
-    .quick-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .quick-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .preset-chip {
       padding: 8px 14px;
@@ -1136,15 +934,9 @@
     }
 
     .preset-chip.active,
-    .preset-chip:hover {
-      border-color: var(--blue-bright);
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
+    .preset-chip:hover { border-color: var(--blue-bright); background: var(--blue-soft); color: var(--blue); }
 
-    .big-range-wrap {
-      padding: 6px 0 4px;
-    }
+    .big-range-wrap { padding: 6px 0 4px; }
 
     input[type="range"].big-range {
       -webkit-appearance: none;
@@ -1171,10 +963,7 @@
       transition: transform 0.15s ease;
     }
 
-    input[type="range"].big-range::-webkit-slider-thumb:active {
-      transform: scale(1.12);
-      cursor: grabbing;
-    }
+    input[type="range"].big-range::-webkit-slider-thumb:active { transform: scale(1.12); cursor: grabbing; }
 
     input[type="range"].big-range::-moz-range-thumb {
       width: 28px;
@@ -1186,11 +975,7 @@
       cursor: grab;
     }
 
-    .range-scale {
-      position: relative;
-      height: 30px;
-      margin-top: 6px;
-    }
+    .range-scale { position: relative; height: 30px; margin-top: 6px; }
 
     .scale-tick {
       position: absolute;
@@ -1221,19 +1006,9 @@
       transition: background 0.15s ease, height 0.15s ease;
     }
 
-    .scale-tick.active {
-      color: var(--green-dark);
-      font-weight: 800;
-    }
-
-    .scale-tick.active::before {
-      background: var(--green);
-      height: 9px;
-    }
-
-    .scale-tick:hover {
-      color: var(--text);
-    }
+    .scale-tick.active { color: var(--green-dark); font-weight: 800; }
+    .scale-tick.active::before { background: var(--green); height: 9px; }
+    .scale-tick:hover { color: var(--text); }
 
     .mp-options {
       display: flex;
@@ -1255,11 +1030,7 @@
       transition: all 0.2s ease;
     }
 
-    .mp-pill.active {
-      border-color: var(--green);
-      background: var(--green-soft);
-      color: var(--green-dark);
-    }
+    .mp-pill.active { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
 
     /* Прикрепление примеров / шаблонов */
     .ref-dropzone {
@@ -1280,18 +1051,8 @@
       transform: translateY(-1px);
     }
 
-    .ref-dropzone strong {
-      display: block;
-      font-size: 15px;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .ref-dropzone span {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .ref-dropzone strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+    .ref-dropzone span { display: block; font-size: 13px; color: var(--muted); }
 
     .ref-uploaded-grid {
       display: grid;
@@ -1324,11 +1085,7 @@
       border: 1px solid var(--border);
     }
 
-    .ref-upload-thumb img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .ref-upload-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     .ref-remove-btn {
       position: absolute;
@@ -1356,18 +1113,8 @@
       text-overflow: ellipsis;
     }
 
-    .ref-links-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .ref-links-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .ref-links-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .ref-links-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
     .ref-link-chip {
       display: inline-flex;
@@ -1382,26 +1129,10 @@
       max-width: 100%;
     }
 
-    .ref-link-chip span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 260px;
-    }
+    .ref-link-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+    .ref-link-chip button { border: none; background: none; color: inherit; font-size: 15px; cursor: pointer; line-height: 1; }
 
-    .ref-link-chip button {
-      border: none;
-      background: none;
-      color: inherit;
-      font-size: 15px;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .ref-portfolio-picks {
-      padding-top: 14px;
-      border-top: 1.5px dashed var(--border);
-    }
+    .ref-portfolio-picks { padding-top: 14px; border-top: 1.5px dashed var(--border); }
 
     .ref-sub-label {
       display: block;
@@ -1413,11 +1144,7 @@
       margin-bottom: 10px;
     }
 
-    .portfolio-pick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .portfolio-pick-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pick-chip {
       padding: 8px 14px;
@@ -1431,18 +1158,10 @@
       transition: all 0.2s ease;
     }
 
-    .pick-chip.active {
-      border-color: var(--indigo);
-      background: rgba(79, 70, 229, 0.12);
-      color: var(--indigo);
-    }
+    .pick-chip.active { border-color: var(--indigo); background: rgba(79, 70, 229, 0.12); color: var(--indigo); }
 
     /* Конструктор отдельных слайдов */
-    .slides-builder-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .slides-builder-list { display: flex; flex-direction: column; gap: 14px; }
 
     .slide-builder-card {
       border: 1.5px solid rgba(13, 148, 136, 0.32);
@@ -1451,9 +1170,7 @@
       overflow: hidden;
     }
 
-    .slide-builder-card.is-template {
-      border-color: rgba(22, 163, 74, 0.42);
-    }
+    .slide-builder-card.is-template { border-color: rgba(22, 163, 74, 0.42); }
 
     .slide-card-head {
       display: flex;
@@ -1466,14 +1183,7 @@
       user-select: none;
     }
 
-    .slide-card-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      flex-wrap: wrap;
-    }
+    .slide-card-title { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; flex-wrap: wrap; }
 
     .slide-tag {
       font-size: 11px;
@@ -1484,20 +1194,9 @@
       color: var(--green-dark);
     }
 
-    .slide-tag.custom-tag {
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
-
-    .slide-chevron {
-      font-size: 13px;
-      color: var(--muted);
-      transition: transform 0.25s ease;
-    }
-
-    .slide-builder-card.collapsed .slide-chevron {
-      transform: rotate(-90deg);
-    }
+    .slide-tag.custom-tag { background: var(--blue-soft); color: var(--blue); }
+    .slide-chevron { font-size: 13px; color: var(--muted); transition: transform 0.25s ease; }
+    .slide-builder-card.collapsed .slide-chevron { transform: rotate(-90deg); }
 
     .slide-card-body {
       padding: 16px;
@@ -1507,15 +1206,8 @@
       gap: 12px;
     }
 
-    .slide-builder-card.collapsed .slide-card-body {
-      display: none;
-    }
-
-    .slide-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .slide-builder-card.collapsed .slide-card-body { display: none; }
+    .slide-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
     .mini-field label {
       display: block;
@@ -1527,13 +1219,7 @@
       margin-bottom: 5px;
     }
 
-    .slide-extra-box label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
+    .slide-extra-box label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
 
     /* Правая закреплённая карточка итога */
     .calc-summary {
@@ -1549,13 +1235,7 @@
       gap: 14px;
     }
 
-    .summary-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .summary-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .price-value {
       font-family: 'Unbounded', sans-serif;
@@ -1565,12 +1245,7 @@
       line-height: 1.1;
     }
 
-    .summary-note {
-      font-size: 13px;
-      color: var(--muted);
-      padding-bottom: 12px;
-      border-bottom: 1.5px solid var(--border);
-    }
+    .summary-note { font-size: 13px; color: var(--muted); padding-bottom: 12px; border-bottom: 1.5px solid var(--border); }
 
     .brief-preview-wrap label {
       display: flex;
@@ -1582,11 +1257,7 @@
       margin-bottom: 6px;
     }
 
-    .brief-preview-wrap span {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--green-dark);
-    }
+    .brief-preview-wrap span { font-size: 11px; font-weight: 500; color: var(--green-dark); }
 
     #brief-preview {
       width: 100%;
@@ -1602,10 +1273,7 @@
       resize: vertical;
     }
 
-    #brief-preview:focus {
-      outline: none;
-      border-color: var(--green);
-    }
+    #brief-preview:focus { outline: none; border-color: var(--green); }
 
     /* Лайтбокс */
     .lightbox {
@@ -1623,10 +1291,7 @@
       transition: opacity 0.25s ease;
     }
 
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
 
     .lightbox img {
       max-width: min(92vw, 720px);
@@ -1650,14 +1315,19 @@
       cursor: pointer;
     }
 
-    /* Обратимые анимации при скролле */
+    /* Безопасная анимация: всё видно по умолчанию, прячутся только блоки ниже экрана при активном JS */
     .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.65s ease, transform 0.65s var(--ease);
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s ease, transform 0.6s var(--ease);
     }
 
-    .reveal.visible {
+    html.js-anim .reveal.will-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    html.js-anim .reveal.will-reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -1678,83 +1348,26 @@
       margin-bottom: 10px;
     }
 
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--green-dark);
-    }
+    .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
+    .footer-links a:hover { color: var(--green-dark); }
 
     @media (max-width: 1024px) {
-      .hero-grid,
-      .calc-layout,
-      .case-stack-item {
-        grid-template-columns: 1fr;
-      }
-
-      .calc-summary {
-        position: static;
-      }
-
-      .case-stack-item {
-        position: relative;
-        top: 0 !important;
-        padding: 18px;
-        gap: 18px;
-      }
-
-      .nav-links,
-      .capsule-sep {
-        display: none;
-      }
-
-      .burger-btn {
-        display: inline-flex;
-      }
+      .hero-grid, .calc-layout, .case-stack-item { grid-template-columns: 1fr; }
+      .calc-summary { position: static; }
+      .case-stack-item { position: relative; top: 0 !important; padding: 18px; gap: 18px; }
+      .nav-links, .capsule-sep { display: none; }
+      .burger-btn { display: inline-flex; }
     }
 
     @media (max-width: 640px) {
-      .container {
-        width: 94%;
-      }
-
-      .hero {
-        padding-top: 86px;
-      }
-
-      .hero-card {
-        padding: 24px 20px;
-        border-radius: 22px;
-      }
-
-      .hero-bars,
-      .format-options,
-      .style-6-grid,
-      .mini-slides-grid,
-      .slide-meta-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .ref-links-row {
-        flex-direction: column;
-      }
-
-      .step-box,
-      .calc-summary {
-        padding: 18px;
-      }
-
-      .case-footer-actions .btn {
-        width: 100%;
-      }
-
-      .scale-tick[data-even="true"] {
-        display: none;
-      }
+      .container { width: 94%; }
+      .hero { padding-top: 86px; }
+      .hero-card { padding: 24px 20px; border-radius: 22px; }
+      .hero-bars, .format-options, .style-6-grid, .mini-slides-grid, .slide-meta-grid { grid-template-columns: 1fr; }
+      .ref-links-row { flex-direction: column; }
+      .step-box, .calc-summary { padding: 18px; }
+      .case-footer-actions .btn { width: 100%; }
+      .scale-tick[data-even="true"] { display: none; }
     }
   </style>
 </head>
@@ -1762,7 +1375,6 @@
 
   <div class="scroll-progress" id="scroll-progress"></div>
 
-  <!-- Боковые направляющие для широкоформатных экранов -->
   <div class="side-rail-left" aria-hidden="true">
     <div class="rail-line"></div>
     <span class="rail-text">DeadLine • Ozon & Wildberries</span>
@@ -1778,7 +1390,7 @@
     </nav>
   </div>
 
-  <!-- Компактная плавающая стеклянная капсула -->
+  <!-- Плавающая стеклянная капсула -->
   <div class="capsule-wrap" id="capsule-wrap">
     <header class="glass-capsule">
       <a href="index.html" class="brand-clean">
@@ -1816,14 +1428,17 @@
     <a href="#cases" class="drawer-link">Работы и кейсы</a>
     <a href="#refs" class="drawer-link">Примеры желаемого результата</a>
     <a href="#calc" class="drawer-link">Расчёт и бриф</a>
+    <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener" style="background: var(--blue-soft); color: var(--blue);">
+      Telegram-канал @DeadLineFL →
+    </a>
     <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" style="background: var(--green-soft); color: var(--green-dark);">
-      Открыть Telegram @DeadlineNik →
+      Написать в личку @DeadlineNik →
     </a>
   </div>
 
   <main class="container">
-    <!-- БЛОК 1: Главный экран -->
-    <section class="hero reveal" id="format">
+    <!-- БЛОК 1: Главный экран (всегда виден сразу, без задержки) -->
+    <section class="hero" id="format">
       <div class="hero-grid">
         <div class="hero-left">
           <div class="hero-card">
@@ -1853,7 +1468,6 @@
           </div>
         </div>
 
-        <!-- Правый блок с Кубокотом целиком -->
         <div class="hero-preview">
           <div class="preview-box" data-lightbox="Kubkot_Ser.jpeg">
             <img src="Kubkot_Ser.jpeg" alt="Глазастый кубокот 20 см — пример стиля DeadLine" />
@@ -2128,7 +1742,7 @@
     <section id="calc">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">Подробный бриф • @DeadlineNik</div>
+          <div class="section-kicker">Подробный бриф • Личка @DeadlineNik</div>
           <h2 class="section-title">Расчёт и бриф</h2>
           <p class="section-sub">Настройте параметры дизайна, выберите количество слайдов, прикрепите примеры желаемого результата и распишите слайды — структурированный бриф обновится автоматически.</p>
         </div>
@@ -2309,16 +1923,15 @@
       <div class="footer-links">
         <a href="index.html">Главная</a>
         <a href="web.html">Сайты и редизайн</a>
-        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener">Telegram @DeadlineNik</a>
+        <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener">Канал @DeadLineFL</a>
+        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener">Личка @DeadlineNik</a>
       </div>
-      © 2026 DeadLine • Карточки для Ozon и Wildberries • @DeadlineNik
+      © 2026 DeadLine • Карточки для Ozon и Wildberries • Канал @DeadLineFL
     </div>
   </footer>
 
   <script>
-    /* =================================================
-       1. ПРОГРЕСС СКРОЛЛА, КАПСУЛА, БОКОВОЙ НАВИГАТОР И МЕНЮ
-       ================================================= */
+    /* 1. Прогресс скролла, капсула, боковой навигатор и мобильное меню */
     const progressBar = document.getElementById('scroll-progress');
     const capsuleWrap = document.getElementById('capsule-wrap');
     const burgerBtn = document.getElementById('burger-btn');
@@ -2380,24 +1993,28 @@
       });
     });
 
-    /* =================================================
-       2. ОБРАТИМЫЕ АНИМАЦИИ ПРИ СКРОЛЛЕ
-       ================================================= */
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        } else if (entry.boundingClientRect.top > window.innerHeight * 0.9) {
-          entry.target.classList.remove('visible');
+    /* 2. Безопасные анимации появления (только для блоков ниже экрана) */
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-anim');
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01 });
+
+      revealEls.forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
+          el.classList.add('will-reveal');
+          revealObserver.observe(el);
         }
       });
-    }, { threshold: 0.02 });
-    revealEls.forEach((el) => revealObserver.observe(el));
+    }
 
-    /* =================================================
-       3. ЛАЙТБОКС
-       ================================================= */
+    /* 3. Лайтбокс */
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxClose = document.getElementById('lightbox-close');
@@ -2410,9 +2027,7 @@
 
     document.addEventListener('click', (e) => {
       const trigger = e.target.closest('[data-lightbox]');
-      if (trigger) {
-        openLightbox(trigger.dataset.lightbox);
-      }
+      if (trigger) openLightbox(trigger.dataset.lightbox);
     });
 
     function closeLightbox() {
@@ -2421,16 +2036,10 @@
     }
 
     lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-    /* =================================================
-       4. ФИЛЬТРЫ КЕЙСОВ И ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР
-       ================================================= */
+    /* 4. Фильтры кейсов и локальный предпросмотр */
     const filterBtns = document.querySelectorAll('.filter-btn');
     const caseItems = document.querySelectorAll('.case-stack-item');
     const visibleCountEl = document.getElementById('visible-count');
@@ -2446,6 +2055,7 @@
           const match = filter === 'all' || item.dataset.category === filter;
           item.classList.toggle('is-hidden', !match);
           if (match) {
+            item.classList.add('visible');
             item.style.setProperty('--stack-offset', (shown * 12) + 'px');
             item.style.transform = 'scale(1)';
             shown++;
@@ -2481,9 +2091,7 @@
       uploadInput.value = '';
     });
 
-    /* =================================================
-       5. ТОЧНАЯ ЛИНЕЙКА ОТРЕЗКОВ 1..15
-       ================================================= */
+    /* 5. Точная линейка отрезков 1..15 */
     const rangeScale = document.getElementById('range-scale');
     for (let n = 1; n <= 15; n++) {
       const btn = document.createElement('button');
@@ -2497,9 +2105,7 @@
       rangeScale.appendChild(btn);
     }
 
-    /* =================================================
-       6. ПРИКРЕПЛЕНИЕ ПРИМЕРОВ / ШАБЛОНОВ
-       ================================================= */
+    /* 6. Прикрепление примеров / шаблонов */
     const refDropzone = document.getElementById('ref-dropzone');
     const refFileInput = document.getElementById('ref-file-input');
     const refUploadedGrid = document.getElementById('ref-uploaded-grid');
@@ -2579,22 +2185,12 @@
     });
 
     ['dragenter', 'dragover'].forEach((evt) => {
-      refDropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        refDropzone.classList.add('dragover');
-      });
+      refDropzone.addEventListener(evt, (e) => { e.preventDefault(); refDropzone.classList.add('dragover'); });
     });
-
     ['dragleave', 'drop'].forEach((evt) => {
-      refDropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        refDropzone.classList.remove('dragover');
-      });
+      refDropzone.addEventListener(evt, (e) => { e.preventDefault(); refDropzone.classList.remove('dragover'); });
     });
-
-    refDropzone.addEventListener('drop', (e) => {
-      addRefFiles(e.dataTransfer.files);
-    });
+    refDropzone.addEventListener('drop', (e) => addRefFiles(e.dataTransfer.files));
 
     function renderRefLinks() {
       refLinksList.innerHTML = attachedRefLinks.map((url, idx) => `
@@ -2623,12 +2219,7 @@
     }
 
     addRefLinkBtn.addEventListener('click', pushRefLink);
-    refLinkInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        pushRefLink();
-      }
-    });
+    refLinkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pushRefLink(); } });
 
     pickChips.forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -2644,86 +2235,22 @@
       });
     });
 
-    /* =================================================
-       7. КАЛЬКУЛЯТОР, 6 ОТДЕЛОВ СТИЛЯ И КОНСТРУКТОР СЛАЙДОВ
-       ================================================= */
+    /* 7. Калькулятор, 6 отделов стиля и конструктор слайдов */
     const styleDepartments = [
-      {
-        id: 'font',
-        title: '1. Шрифт',
-        hint: 'Читаемость и характер',
-        preset: 'Крупный гротеск (Unbounded / Inter), выверенная иерархия под мобильный экран',
-        placeholder: 'Например: жирный без засечек, как у бренда X...'
-      },
-      {
-        id: 'palette',
-        title: '2. Цветовая палитра',
-        hint: 'Основные и акцентные цвета',
-        preset: 'Адаптация палитры под корпус/упаковку товара + 1–2 контрастных акцента',
-        placeholder: 'Например: глубокий зелёный, белый и графитовый...'
-      },
-      {
-        id: 'background',
-        title: '3. Фон',
-        hint: 'Светлый, градиент, интерьер',
-        preset: 'Чистый светлый или мягкий градиентный фон без перегруженного декора',
-        placeholder: 'Например: минималистичный бежевый интерьер или студийный фон...'
-      },
-      {
-        id: 'layout',
-        title: '4. Структура и сетка',
-        hint: 'Компоновка текста',
-        preset: 'Аккуратный табличный блок характеристик справа/снизу с равными отступами',
-        placeholder: 'Например: фото слева, характеристики списком справа или референс...'
-      },
-      {
-        id: 'badges',
-        title: '5. Бейджи и плашки',
-        hint: 'УТП, размеры, иконки',
-        preset: 'Контрастные плашки размеров, режимов работы и 2–3 ключевых УТП',
-        placeholder: 'Например: плашка «20 СМ», «Хит», «Гарантия 1 год»...'
-      },
-      {
-        id: 'wishes',
-        title: '6. Пожелания клиента',
-        hint: 'Особые требования',
-        preset: '',
-        placeholder: 'Напишите ссылку на ваш товар или особые пожелания...',
-        alwaysEditable: true
-      }
+      { id: 'font', title: '1. Шрифт', hint: 'Читаемость и характер', preset: 'Крупный гротеск (Unbounded / Inter), выверенная иерархия под мобильный экран', placeholder: 'Например: жирный без засечек, как у бренда X...' },
+      { id: 'palette', title: '2. Цветовая палитра', hint: 'Основные и акцентные цвета', preset: 'Адаптация палитры под корпус/упаковку товара + 1–2 контрастных акцента', placeholder: 'Например: глубокий зелёный, белый и графитовый...' },
+      { id: 'background', title: '3. Фон', hint: 'Светлый, градиент, интерьер', preset: 'Чистый светлый или мягкий градиентный фон без перегруженного декора', placeholder: 'Например: минималистичный бежевый интерьер или студийный фон...' },
+      { id: 'layout', title: '4. Структура и сетка', hint: 'Компоновка текста', preset: 'Аккуратный табличный блок характеристик справа/снизу с равными отступами', placeholder: 'Например: фото слева, характеристики списком справа или референс...' },
+      { id: 'badges', title: '5. Бейджи и плашки', hint: 'УТП, размеры, иконки', preset: 'Контрастные плашки размеров, режимов работы и 2–3 ключевых УТП', placeholder: 'Например: плашка «20 СМ», «Хит», «Гарантия 1 год»...' },
+      { id: 'wishes', title: '6. Пожелания клиента', hint: 'Особые требования', preset: '', placeholder: 'Напишите ссылку на ваш товар или особые пожелания...', alwaysEditable: true }
     ];
 
-    const customStyleValues = {
-      font: '',
-      palette: '',
-      background: '',
-      layout: '',
-      badges: '',
-      wishes: ''
-    };
+    const customStyleValues = { font: '', palette: '', background: '', layout: '', badges: '', wishes: '' };
 
     const defaultSlideTemplates = {
-      1: {
-        role: 'Обложка (главный слайд)',
-        font: 'Крупный заголовок + подзаголовок',
-        bg: 'Контрастный под товар',
-        sizes: 'Главный размер / 2–3 УТП',
-        extra: 'Товар крупно в центре, акцент на ключевое преимущество в поисковой выдаче.'
-      },
-      2: {
-        role: 'Характеристики и детали',
-        font: 'Чёткий табличный шрифт + цифры',
-        bg: 'Чистый светлый / мягкий тон',
-        sizes: 'Точные параметры (см, Вт, л, материал)',
-        extra: 'Список главных характеристик с иконками, чтобы закрыть вопросы покупателя.'
-      },
-      3: {
-        role: 'Преимущества / комплектация / уход',
-        font: 'Средний читаемый + бейджи',
-        bg: 'В едином стиле с обложкой',
-        sizes: 'Комплект, уход или сценарий использования',
-        extra: 'Показываем качество деталей, подарок/упаковку или рекомендации по уходу.'
-      }
+      1: { role: 'Обложка (главный слайд)', font: 'Крупный заголовок + подзаголовок', bg: 'Контрастный под товар', sizes: 'Главный размер / 2–3 УТП', extra: 'Товар крупно в центре, акцент на ключевое преимущество в поисковой выдаче.' },
+      2: { role: 'Характеристики и детали', font: 'Чёткий табличный шрифт + цифры', bg: 'Чистый светлый / мягкий тон', sizes: 'Точные параметры (см, Вт, л, материал)', extra: 'Список главных характеристик с иконками, чтобы закрыть вопросы покупателя.' },
+      3: { role: 'Преимущества / комплектация / уход', font: 'Средний читаемый + бейджи', bg: 'В едином стиле с обложкой', sizes: 'Комплект, уход или сценарий использования', extra: 'Показываем качество деталей, подарок/упаковку или рекомендации по уходу.' }
     };
 
     const slidesState = {};
@@ -2733,15 +2260,7 @@
         if (defaultSlideTemplates[index]) {
           slidesState[index] = { ...defaultSlideTemplates[index], isTemplate: true, collapsed: false };
         } else {
-          slidesState[index] = {
-            role: 'Дополнительный слайд',
-            font: '',
-            bg: '',
-            sizes: '',
-            extra: '',
-            isTemplate: false,
-            collapsed: index > 4
-          };
+          slidesState[index] = { role: 'Дополнительный слайд', font: '', bg: '', sizes: '', extra: '', isTemplate: false, collapsed: index > 4 };
         }
       }
       return slidesState[index];
@@ -2875,19 +2394,13 @@
 
       if (selectedPortfolioRefs.size || attachedRefLinks.length || attachedRefFiles.length) {
         lines.push('', 'ПРИМЕРЫ ЖЕЛАЕМОГО РЕЗУЛЬТАТА / ШАБЛОНЫ:');
-        if (selectedPortfolioRefs.size) {
-          lines.push(`• Из портфолио DeadLine: ${Array.from(selectedPortfolioRefs).join(', ')}`);
-        }
-        attachedRefLinks.forEach((link, idx) => {
-          lines.push(`• Ссылка №${idx + 1}: ${link}`);
-        });
+        if (selectedPortfolioRefs.size) lines.push(`• Из портфолио DeadLine: ${Array.from(selectedPortfolioRefs).join(', ')}`);
+        attachedRefLinks.forEach((link, idx) => lines.push(`• Ссылка №${idx + 1}: ${link}`));
         attachedRefFiles.forEach((file, idx) => {
           const note = file.note.trim() ? ` — ${file.note.trim()}` : '';
           lines.push(`• Файл-пример №${idx + 1}: ${file.name}${note}`);
         });
-        if (attachedRefFiles.length) {
-          lines.push('  (Изображения-примеры прикреплю следующим сообщением в Telegram)');
-        }
+        if (attachedRefFiles.length) lines.push('  (Изображения-примеры прикреплю следующим сообщением в Telegram)');
       }
 
       lines.push('', 'РАЗБИВКА ПО СЛАЙДАМ:');
@@ -2963,10 +2476,7 @@
     document.getElementById('qty-minus').addEventListener('click', () => setSlideCount(slideCount - 1));
     document.getElementById('qty-plus').addEventListener('click', () => setSlideCount(slideCount + 1));
     document.getElementById('add-slide-btn').addEventListener('click', () => setSlideCount(slideCount + 1));
-
-    document.querySelectorAll('.preset-chip').forEach((chip) => {
-      chip.addEventListener('click', () => setSlideCount(chip.dataset.val));
-    });
+    document.querySelectorAll('.preset-chip').forEach((chip) => chip.addEventListener('click', () => setSlideCount(chip.dataset.val)));
 
     document.querySelectorAll('.mp-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
@@ -3021,19 +2531,11 @@
     });
 
     function escapeAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''')
-        .replace(/</g, '<')
-        .replace(/>/g, '>');
+      return String(str || '').replace(/&/g, '&').replace(/"/g, '"').replace(/'/g, ''').replace(/</g, '<').replace(/>/g, '>');
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>');
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
     }
 
     renderStyle6();
