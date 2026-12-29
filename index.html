@@ -76,6 +76,7 @@
         writing-mode: vertical-rl; transform: rotate(180deg);
         font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 700;
         letter-spacing: 0.16em; color: rgba(15, 23, 42, 0.42); text-transform: uppercase;
+        user-select: none;
       }
     }
 
@@ -123,6 +124,7 @@
     .mobile-drawer {
       position: fixed; top: 72px; left: 14px; right: 14px; z-index: 190;
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 24px; padding: 14px;
       box-shadow: var(--shadow-md); display: grid; gap: 8px;
       opacity: 0; transform: translateY(-12px); pointer-events: none;
@@ -213,9 +215,12 @@
     .divider-line {
       height: 2px; flex: 1; border-radius: 99px;
       background: linear-gradient(90deg, transparent, var(--green), var(--blue-bright), transparent);
-      transform: scaleX(0); transition: transform 0.9s var(--ease);
+      transform: scaleX(1); transform-origin: center;
+      transition: transform 0.9s var(--ease);
     }
-    .section-divider.visible .divider-line { transform: scaleX(1); }
+    html.js-anim .section-divider.will-reveal .divider-line { transform: scaleX(0); }
+    html.js-anim .section-divider.will-reveal.visible .divider-line { transform: scaleX(1); }
+
     .divider-badge {
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
       color: var(--green-dark); background: var(--green-soft);
@@ -279,7 +284,7 @@
     }
     .dir-card:hover .dir-visual-cards img { transform: scale(1.03); }
 
-    /* Превью для веб-разработки (чистый CSS-макет современного сайта) */
+    /* Превью для веб-разработки */
     .dir-visual-web {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       border-radius: var(--radius-lg);
@@ -337,7 +342,7 @@
 
     .dir-actions { display: grid; gap: 10px; }
 
-    /* Блок «Почему удобно работать с DeadLine» и Telegram */
+    /* Блок преимуществ и Telegram-канал */
     .trust-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px;
     }
@@ -360,14 +365,28 @@
     }
     .tg-banner h3 { font-size: 20px; margin-bottom: 6px; }
     .tg-banner p { font-size: 14px; color: var(--muted); max-width: 640px; }
+    .tg-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s var(--ease); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Безопасная анимация появления */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s ease, transform 0.6s var(--ease);
+    }
+    html.js-anim .reveal.will-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    html.js-anim .reveal.will-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     footer {
       padding: 34px 0 50px; border-top: 1.5px solid var(--border);
       text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px;
     }
+    footer a { text-decoration: none; font-weight: 600; }
 
     @media (max-width: 1024px) {
       .profile-banner, .directions-grid, .trust-grid { grid-template-columns: 1fr; }
@@ -383,7 +402,7 @@
       .mock-body { grid-template-columns: 1fr; }
       .mock-side { display: none; }
       .tg-banner { padding: 22px 20px; }
-      .tg-banner .btn { width: 100%; }
+      .tg-actions, .tg-banner .btn { width: 100%; }
     }
   </style>
 </head>
@@ -432,8 +451,8 @@
   </div>
 
   <main class="container">
-    <!-- Краткая сводка о DeadLine -->
-    <section class="hub-hero reveal">
+    <!-- Краткая сводка о DeadLine (всегда видна сразу) -->
+    <section class="hub-hero">
       <div class="profile-banner">
         <div>
           <div class="profile-tags">
@@ -595,9 +614,9 @@
       <div class="tg-banner reveal">
         <div>
           <h3>Следите за разборами «Было / Стало» в Telegram</h3>
-          <p>В канале <strong>@DeadLineFL</strong> выкладываем свежие карточки, редизайны сайтов и советы по упаковке. А если хотите сразу обсудить задачу — пишите в личку <strong>@DeadlineNik</strong>.</p>
+          <p>В канале <strong>@DeadLineFL</strong> выкладываем свежие карточки, редизайны сайтов и полезные советы по упаковке. А если хотите сразу обсудить задачу — пишите в личку <strong>@DeadlineNik</strong>.</p>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="tg-actions">
           <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener" class="btn btn-dark">Канал @DeadLineFL →</a>
           <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-green">Написать в ЛС</a>
         </div>
@@ -606,7 +625,9 @@
   </main>
 
   <footer>
-    <div class="container">© 2026 DeadLine • Карточки Ozon/WB и разработка сайтов • @DeadlineNik</div>
+    <div class="container">
+      © 2026 DeadLine • Канал <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener" style="color:var(--green-dark);">@DeadLineFL</a> • Личка <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" style="color:var(--text);">@DeadlineNik</a>
+    </div>
   </footer>
 
   <script>
@@ -633,12 +654,24 @@
       burgerBtn.textContent = mobileDrawer.classList.contains('open') ? '✕' : '☰';
     });
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-anim');
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01 });
+
+      document.querySelectorAll('.reveal').forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
+          el.classList.add('will-reveal');
+          revealObserver.observe(el);
+        }
       });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    }
   </script>
 </body>
 </html>
