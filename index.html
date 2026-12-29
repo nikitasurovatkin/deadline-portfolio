@@ -3607,7 +3607,646 @@
           if (chip.dataset.ref === refTitle) chip.classList.add('active');
         });
         updateRefsCounter();
-        setSlideCount(refSlides);
+        setSlideCount(refSlides);<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DeadLine • Карточки Ozon/WB и разработка сайтов</title>
+  <meta name="description" content="DeadLine — студия упаковки для маркетплейсов и веб-разработки. Карточки Ozon/WB, редизайн и создание сайтов с нуля." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #eaf0ec;
+      --text: #0f172a;
+      --muted: #526071;
+      --border: #dce4df;
+
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-soft: #dcfce7;
+      --lime: #d9f99d;
+
+      --blue: #14368a;
+      --blue-bright: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --teal: #0d9488;
+
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-sm: 0 6px 22px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 18px 42px rgba(15, 23, 42, 0.1);
+      --shadow-glass: 0 12px 34px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(22, 163, 74, 0.11), transparent 34%),
+        radial-gradient(circle at 92% 16%, rgba(29, 78, 216, 0.10), transparent 36%),
+        linear-gradient(rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Unbounded', 'Inter', sans-serif; }
+    .container { width: min(1440px, 92%); margin: 0 auto; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--green), #84cc16);
+      z-index: 300; transition: width 0.08s linear;
+    }
+
+    /* Боковые направляющие для 21:9 и широких мониторов */
+    .side-rail-left, .side-rail-right { display: none; }
+    @media (min-width: 1640px) {
+      .side-rail-left, .side-rail-right {
+        position: fixed; top: 50%; transform: translateY(-50%);
+        z-index: 90; display: flex; flex-direction: column; align-items: center; gap: 14px;
+      }
+      .side-rail-left { left: 24px; }
+      .side-rail-right { right: 24px; }
+      .rail-line { width: 1.5px; height: 64px; background: linear-gradient(180deg, transparent, rgba(22, 163, 74, 0.45), transparent); }
+      .rail-text {
+        writing-mode: vertical-rl; transform: rotate(180deg);
+        font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 700;
+        letter-spacing: 0.16em; color: rgba(15, 23, 42, 0.42); text-transform: uppercase;
+      }
+    }
+
+    /* Компактная стеклянная капсула */
+    .capsule-wrap {
+      position: fixed; top: 14px; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
+      transition: transform 0.38s var(--ease), opacity 0.38s var(--ease);
+    }
+    .capsule-wrap.hidden-nav { transform: translateY(-115%); opacity: 0; }
+
+    .glass-capsule {
+      pointer-events: auto; width: fit-content; max-width: 100%;
+      display: inline-flex; align-items: center; gap: 16px;
+      padding: 7px 9px 7px 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.84); box-shadow: var(--shadow-glass);
+    }
+
+    .brand-clean {
+      display: inline-flex; align-items: center; gap: 9px;
+      text-decoration: none; color: var(--text);
+      font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -0.03em;
+    }
+    .brand-pulse {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
+    }
+    .capsule-sep { width: 1px; height: 18px; background: rgba(15, 23, 42, 0.14); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
+      padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(15, 23, 42, 0.07); color: var(--text); }
+
+    .burger-btn {
+      display: none; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.12); background: rgba(255, 255, 255, 0.8);
+      color: var(--text); cursor: pointer; align-items: center; justify-content: center; font-size: 18px;
+    }
+
+    .mobile-drawer {
+      position: fixed; top: 72px; left: 14px; right: 14px; z-index: 190;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 24px; padding: 14px;
+      box-shadow: var(--shadow-md); display: grid; gap: 8px;
+      opacity: 0; transform: translateY(-12px); pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease);
+    }
+    .mobile-drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-drawer a {
+      text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px;
+      padding: 12px 16px; border-radius: 14px; background: rgba(15, 23, 42, 0.04);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      white-space: nowrap; min-height: 44px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; min-height: 36px; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28); }
+    .btn-blue { background: var(--blue-bright); color: #fff; }
+    .btn-blue:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28); }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-dark:hover { background: #1e293b; transform: translateY(-2px); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--green); color: var(--green-dark); transform: translateY(-2px); }
+
+    /* Вводный блок-профиль */
+    .hub-hero { padding: 102px 0 28px; }
+
+    .profile-banner {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 40px 44px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .profile-banner::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 249, 157, 0.22) 0%, transparent 70%);
+      top: -140px; right: -80px; pointer-events: none;
+    }
+
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tag-pill {
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px; font-weight: 500;
+    }
+
+    .hub-title {
+      font-size: clamp(26px, 3.2vw, 44px); font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.02em; margin-bottom: 14px;
+    }
+    .hub-title span { color: var(--lime); }
+
+    .hub-desc {
+      font-size: 16px; color: rgba(255, 255, 255, 0.9); max-width: 680px;
+    }
+
+    .profile-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 2;
+    }
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px; padding: 16px;
+    }
+    .stat-tile strong {
+      display: block; font-family: 'Unbounded', sans-serif; font-size: 18px;
+      color: var(--lime); margin-bottom: 4px;
+    }
+    .stat-tile span { font-size: 12px; color: rgba(255, 255, 255, 0.88); line-height: 1.35; display: block; }
+
+    /* Разделительная линия */
+    .section-divider { padding: 18px 0; display: flex; align-items: center; gap: 14px; }
+    .divider-line {
+      height: 2px; flex: 1; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--green), var(--blue-bright), transparent);
+      transform: scaleX(0); transition: transform 0.9s var(--ease);
+    }
+    .section-divider.visible .divider-line { transform: scaleX(1); }
+    .divider-badge {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--green-dark); background: var(--green-soft);
+      border: 1px solid rgba(22, 163, 74, 0.25); padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* ДВЕ ГЛАВНЫЕ КАРТОЧКИ ВЫБОРА НАПРАВЛЕНИЯ */
+    .directions-section { padding: 14px 0 42px; }
+    .directions-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    .directions-head h2 { font-size: clamp(22px, 2.6vw, 32px); margin-bottom: 8px; }
+    .directions-head p { color: var(--muted); font-size: 15px; }
+
+    .directions-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch;
+    }
+
+    .dir-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .dir-card.cards-dir:hover { border-color: var(--green); transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .dir-card.web-dir:hover { border-color: var(--blue-bright); transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+    .dir-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dir-pill-green {
+      padding: 6px 13px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark);
+      font-size: 12px; font-weight: 700;
+    }
+    .dir-pill-blue {
+      padding: 6px 13px; border-radius: 999px; background: var(--blue-soft); color: var(--blue);
+      font-size: 12px; font-weight: 700;
+    }
+    .dir-price { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
+
+    .dir-title { font-size: clamp(20px, 2vw, 26px); font-weight: 800; line-height: 1.2; margin: 12px 0 8px; }
+    .dir-desc { font-size: 14px; color: var(--muted); }
+
+    /* Превью для карточек */
+    .dir-visual-cards {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      height: 270px;
+    }
+    .dir-visual-cards .mini-img {
+      background: #fff; border-radius: 14px; padding: 6px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .dir-visual-cards img {
+      max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px;
+      transition: transform 0.45s var(--ease);
+    }
+    .dir-card:hover .dir-visual-cards img { transform: scale(1.03); }
+
+    /* Превью для веб-разработки (чистый CSS-макет современного сайта) */
+    .dir-visual-web {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      height: 270px;
+      display: flex; flex-direction: column; gap: 12px;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(29, 78, 216, 0.3);
+    }
+    .mock-browser-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mock-dots { display: flex; gap: 6px; }
+    .mock-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); display: block; }
+    .mock-dots i:first-child { background: #ef4444; }
+    .mock-dots i:nth-child(2) { background: #f59e0b; }
+    .mock-dots i:nth-child(3) { background: #22c55e; }
+    .mock-url {
+      font-size: 11px; color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.08); padding: 3px 12px; border-radius: 999px;
+    }
+    .mock-body { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px; flex: 1; }
+    .mock-hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
+      border-radius: 14px; padding: 14px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mock-hero strong { font-family: 'Unbounded', sans-serif; font-size: 13px; line-height: 1.25; }
+    .mock-hero span { font-size: 11px; color: var(--lime); font-weight: 600; }
+    .mock-cta-row { display: flex; gap: 6px; }
+    .mock-pill-btn {
+      font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: var(--green); color: #fff;
+    }
+    .mock-side { display: flex; flex-direction: column; gap: 8px; }
+    .mock-widget {
+      flex: 1; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px; padding: 10px; color: #fff;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .mock-widget strong { font-size: 12px; color: var(--lime); }
+    .mock-widget span { font-size: 10px; color: rgba(255, 255, 255, 0.75); }
+
+    .dir-list {
+      list-style: none; display: grid; gap: 9px;
+      padding: 16px 0; border-top: 1.5px dashed var(--border); border-bottom: 1.5px dashed var(--border);
+      font-size: 14px;
+    }
+    .dir-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--text); }
+    .dir-list li::before {
+      content: "✓"; color: var(--green); font-weight: 800; flex-shrink: 0;
+    }
+    .web-dir .dir-list li::before { color: var(--blue-bright); }
+
+    .dir-actions { display: grid; gap: 10px; }
+
+    /* Блок «Почему удобно работать с DeadLine» и Telegram */
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px;
+    }
+    .trust-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .trust-num {
+      font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 800;
+      color: var(--green-dark); background: var(--green-soft); display: inline-block;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .trust-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .trust-card p { font-size: 13px; color: var(--muted); }
+
+    .tg-banner {
+      background: var(--surface); border: 2px solid var(--green); border-radius: var(--radius-xl);
+      padding: 28px 32px; display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; box-shadow: var(--shadow-sm);
+    }
+    .tg-banner h3 { font-size: 20px; margin-bottom: 6px; }
+    .tg-banner p { font-size: 14px; color: var(--muted); max-width: 640px; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      padding: 34px 0 50px; border-top: 1.5px solid var(--border);
+      text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .profile-banner, .directions-grid, .trust-grid { grid-template-columns: 1fr; }
+      .nav-links, .capsule-sep { display: none; }
+      .burger-btn { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .container { width: 94%; }
+      .hub-hero { padding-top: 88px; }
+      .profile-banner { padding: 26px 20px; }
+      .dir-card { padding: 20px; }
+      .dir-visual-cards { height: 220px; }
+      .mock-body { grid-template-columns: 1fr; }
+      .mock-side { display: none; }
+      .tg-banner { padding: 22px 20px; }
+      .tg-banner .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <div class="side-rail-left" aria-hidden="true">
+    <div class="rail-line"></div>
+    <span class="rail-text">DeadLine • Дизайн и Веб</span>
+    <div class="rail-line"></div>
+  </div>
+  <div class="side-rail-right" aria-hidden="true">
+    <div class="rail-line"></div>
+    <span class="rail-text">@DeadlineNik</span>
+    <div class="rail-line"></div>
+  </div>
+
+  <!-- Компактная стеклянная капсула -->
+  <div class="capsule-wrap" id="capsule-wrap">
+    <header class="glass-capsule">
+      <a href="index.html" class="brand-clean">
+        <span class="brand-pulse"></span>
+        DeadLine
+      </a>
+      <span class="capsule-sep" aria-hidden="true"></span>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Главная</a>
+        <a href="cards.html">Карточки Ozon / WB</a>
+        <a href="web.html">Сайты и редизайн</a>
+      </nav>
+      <span class="capsule-sep" aria-hidden="true"></span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-green btn-sm">Написать DeadLine</a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html">Главная — выбор направления</a>
+    <a href="cards.html">Карточки Ozon / Wildberries</a>
+    <a href="web.html">Сайты и редизайн под ключ</a>
+    <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" style="background: var(--green-soft); color: var(--green-dark);">Telegram @DeadlineNik →</a>
+  </div>
+
+  <main class="container">
+    <!-- Краткая сводка о DeadLine -->
+    <section class="hub-hero reveal">
+      <div class="profile-banner">
+        <div>
+          <div class="profile-tags">
+            <span class="tag-pill">Студия DeadLine</span>
+            <span class="tag-pill">Официально • Чеки для ИП и ООО</span>
+            <span class="tag-pill">Без воды и лишних переплат</span>
+          </div>
+          <h1 class="hub-title">
+            Упаковка, которая <span>продаёт</span>: карточки маркетплейсов и сайты под ключ
+          </h1>
+          <p class="hub-desc">
+            Привет! Я Никита, основатель <strong>DeadLine</strong>. Лично делаю инфографику и карточки товаров для Ozon и Wildberries, а вместе с напарником мы разрабатываем и обновляем сайты для бизнеса — быстро, понятно и с прозрачными этапами работы.
+          </p>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-tile">
+            <strong>2 ветки</strong>
+            <span>Отдельный подход для селлеров и для веб-клиентов</span>
+          </div>
+          <div class="stat-tile">
+            <strong>1–7 дней</strong>
+            <span>Чёткие сроки без пропаданий и срывов</span>
+          </div>
+          <div class="stat-tile">
+            <strong>0 ₽/мес</strong>
+            <span>Сайты на чистом коде без подписок на конструкторы</span>
+          </div>
+          <div class="stat-tile">
+            <strong>Чек НПД</strong>
+            <span>Работаем официально с физлицами, ИП и ООО</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider reveal">
+      <div class="divider-line"></div>
+      <span class="divider-badge">Выберите вашу задачу</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Главный выбор направления -->
+    <section class="directions-section">
+      <div class="directions-head reveal">
+        <h2>С чего начнём?</h2>
+        <p>У каждого направления — своё портфолио, понятный разбор процесса и интерактивный калькулятор брифа.</p>
+      </div>
+
+      <div class="directions-grid">
+        <!-- Направление 1: Карточки -->
+        <article class="dir-card cards-dir reveal">
+          <div>
+            <div class="dir-top">
+              <span class="dir-pill-green">Для селлеров Ozon и WB</span>
+              <span class="dir-price">от 425 ₽ / слайд</span>
+            </div>
+            <h3 class="dir-title">Дизайн карточек и инфографика</h3>
+            <p class="dir-desc">Крупный читаемый шрифт со смартфона, аккуратный табличный стиль и адаптация цветовой палитры под ваш товар.</p>
+          </div>
+
+          <div class="dir-visual-cards">
+            <div class="mini-img">
+              <img src="Kubkot_Ser.jpeg" alt="Глазастый кубокот 20 см" />
+            </div>
+            <div class="mini-img">
+              <img src="Can_ev.jpg" alt="Электрочайник EVOLUTION" />
+            </div>
+          </div>
+
+          <ul class="dir-list">
+            <li>6 реальных кейсов с разбором логики слайдов</li>
+            <li>Срок: 1–3 карточки за 1–2 дня, серии от 4 шт. за 1–3 дня</li>
+            <li>Конструктор брифа с расчётом от 1 до 15 слайдов и референсами</li>
+          </ul>
+
+          <div class="dir-actions">
+            <a href="cards.html" class="btn btn-green" style="width: 100%;">Перейти к карточкам Ozon / WB →</a>
+          </div>
+        </article>
+
+        <!-- Направление 2: Сайты и редизайн -->
+        <article class="dir-card web-dir reveal">
+          <div>
+            <div class="dir-top">
+              <span class="dir-pill-blue">Для бизнеса и экспертов</span>
+              <span class="dir-price">от 6 000 ₽</span>
+            </div>
+            <h3 class="dir-title">Дизайн и разработка сайтов</h3>
+            <p class="dir-desc">Создаём лендинги и многостраничные сайты с нуля или оживляем устаревший сайт — с адаптацией под телефоны и заявками в Telegram.</p>
+          </div>
+
+          <div class="dir-visual-web" aria-hidden="true">
+            <div class="mock-browser-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span class="mock-url">https://ваш-бизнес.ru</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-hero">
+                <div>
+                  <span>БЫСТРЫЙ СТАРТ • БЕЗ ПОДПИСОК</span>
+                  <strong style="display:block; margin-top:6px;">Современный сайт, который приносит заявки</strong>
+                </div>
+                <div class="mock-cta-row">
+                  <span class="mock-pill-btn">Оставить заявку →</span>
+                </div>
+              </div>
+              <div class="mock-side">
+                <div class="mock-widget">
+                  <strong>98 / 100</strong>
+                  <span>Скорость загрузки</span>
+                </div>
+                <div class="mock-widget">
+                  <strong>Telegram</strong>
+                  <span>Заявки за 1 сек</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="dir-list">
+            <li>Интерактивный пример «Было / Стало» и 3 прозрачных тарифа</li>
+            <li>Чёткие этапы работы: вы видите, что требуется и за что платите</li>
+            <li>Калькулятор сайта + конструктор брифа по блокам и функциям</li>
+          </ul>
+
+          <div class="dir-actions">
+            <a href="web.html" class="btn btn-blue" style="width: 100%;">Перейти к сайтам и редизайну →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-divider reveal">
+      <div class="divider-line"></div>
+      <span class="divider-badge">Как устроена работа</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <section style="padding: 16px 0 36px;">
+      <div class="trust-grid reveal">
+        <div class="trust-card">
+          <span class="trust-num">01 • Прозрачность</span>
+          <h3>Фиксируем объём до старта</h3>
+          <p>Сначала заполняем короткий бриф, согласовываем структуру, сроки и итоговую стоимость — без внезапных доплат в процессе.</p>
+        </div>
+        <div class="trust-card">
+          <span class="trust-num">02 • Скорость и связь</span>
+          <h3>Показываем промежуточные этапы</h3>
+          <p>Не пропадаем на неделю: показываем прототип и тестовую ссылку на каждом шаге, чтобы правки вносились быстро и без боли.</p>
+        </div>
+        <div class="trust-card">
+          <span class="trust-num">03 • Под ключ</span>
+          <h3>Доводим проект до реального запуска</h3>
+          <p>Готовые карточки сразу проходят требования Ozon/WB, а сайты передаём с подключённым доменом, HTTPS и приёмом заявок.</p>
+        </div>
+      </div>
+
+      <div class="tg-banner reveal">
+        <div>
+          <h3>Следите за разборами «Было / Стало» в Telegram</h3>
+          <p>В канале <strong>@DeadlineNik</strong> выкладываем свежие карточки, редизайны сайтов и полезные советы по упаковке. Если задача нестандартная — просто напишите туда напрямую.</p>
+        </div>
+        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-dark">Перейти в @DeadlineNik →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 DeadLine • Карточки Ozon/WB и разработка сайтов • @DeadlineNik</div>
+  </footer>
+
+  <script>
+    const progressBar = document.getElementById('scroll-progress');
+    const capsuleWrap = document.getElementById('capsule-wrap');
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+      if (scrollTop > 160 && scrollTop > lastScrollY && !mobileDrawer.classList.contains('open')) {
+        capsuleWrap.classList.add('hidden-nav');
+      } else {
+        capsuleWrap.classList.remove('hidden-nav');
+      }
+      lastScrollY = scrollTop;
+    }, { passive: true });
+
+    burgerBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+      burgerBtn.textContent = mobileDrawer.classList.contains('open') ? '✕' : '☰';
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
         document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
       });
     });
