@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DeadLine • Дизайн, редизайн и разработка сайтов</title>
+  <meta name="description" content="Создание сайтов с нуля и редизайн под ключ от DeadLine. Прозрачные этапы, чистый быстрый код без подписок, заявки в Telegram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #eaf0ec;
+      --text: #0f172a;
+      --muted: #526071;
+      --border: #dce4df;
+
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-soft: #dcfce7;
+      --lime: #d9f99d;
+
+      --blue: #14368a;
+      --blue-bright: #1d4ed8;
+      --blue-soft: #dbeafe;
+
+      --teal: #0d9488;
+      --amber: #d97706;
+      --indigo: #4f46e5;
+
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+
+      --shadow-sm: 0 6px 22px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 18px 42px rgba(15, 23, 42, 0.1);
+      --shadow-glass: 0 12px 34px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 6% 12%, rgba(22, 163, 74, 0.10), transparent 34%),
+        radial-gradient(circle at 94% 16%, rgba(29, 78, 216, 0.10), transparent 34%),
+        radial-gradient(circle at 92% 78%, rgba(13, 148, 136, 0.08), transparent 36%),
+        linear-gradient(rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Unbounded', 'Inter', sans-serif; }
+    .container { width: min(1480px, 92%); margin: 0 auto; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--green), #84cc16);
+      z-index: 300; transition: width 0.08s linear;
+    }
+
+    /* Боковые направляющие для широких мониторов */
+    .side-rail-left, .side-rail-right { display: none; }
+    @media (min-width: 1640px) {
+      .side-rail-left, .side-rail-right {
+        position: fixed; top: 50%; transform: translateY(-50%);
+        z-index: 90; display: flex; flex-direction: column; align-items: center; gap: 14px;
+      }
+      .side-rail-left { left: 24px; }
+      .side-rail-right { right: 24px; }
+      .rail-line { width: 1.5px; height: 64px; background: linear-gradient(180deg, transparent, rgba(29, 78, 216, 0.45), transparent); }
+      .rail-text {
+        writing-mode: vertical-rl; transform: rotate(180deg);
+        font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 700;
+        letter-spacing: 0.16em; color: rgba(15, 23, 42, 0.42); text-transform: uppercase;
+      }
+      .rail-nav {
+        display: flex; flex-direction: column; gap: 8px; padding: 10px 7px;
+        border-radius: 999px; background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.82); box-shadow: var(--shadow-sm);
+      }
+      .rail-dot {
+        width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+        text-decoration: none; font-family: 'Unbounded', sans-serif; font-size: 10px;
+        font-weight: 700; color: var(--muted); transition: all 0.25s var(--ease);
+      }
+      .rail-dot:hover, .rail-dot.active { background: var(--blue-bright); color: #fff; transform: scale(1.08); }
+    }
+
+    /* Компактная плавающая стеклянная капсула */
+    .capsule-wrap {
+      position: fixed; top: 14px; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
+      transition: transform 0.38s var(--ease), opacity 0.38s var(--ease);
+    }
+    .capsule-wrap.hidden-nav { transform: translateY(-115%); opacity: 0; }
+
+    .glass-capsule {
+      pointer-events: auto; width: fit-content; max-width: 100%;
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 7px 9px 7px 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.84); box-shadow: var(--shadow-glass);
+    }
+
+    .brand-clean {
+      display: inline-flex; align-items: center; gap: 9px;
+      text-decoration: none; color: var(--text);
+      font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -0.03em;
+    }
+    .brand-pulse {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--blue-bright);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.2);
+    }
+    .capsule-sep { width: 1px; height: 18px; background: rgba(15, 23, 42, 0.14); }
+    .nav-links { display: flex; align-items: center; gap: 3px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
+      padding: 7px 11px; border-radius: 999px; white-space: nowrap;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { background: rgba(15, 23, 42, 0.07); color: var(--text); }
+    .nav-links a.switch-link { color: var(--green-dark); background: var(--green-soft); }
+
+    .burger-btn {
+      display: none; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.12); background: rgba(255, 255, 255, 0.8);
+      color: var(--text); cursor: pointer; align-items: center; justify-content: center; font-size: 18px;
+    }
+
+    .mobile-drawer {
+      position: fixed; top: 72px; left: 14px; right: 14px; z-index: 190;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 24px; padding: 14px;
+      box-shadow: var(--shadow-md); display: grid; gap: 8px;
+      opacity: 0; transform: translateY(-12px); pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease);
+    }
+    .mobile-drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-drawer a {
+      text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px;
+      padding: 12px 16px; border-radius: 14px; background: rgba(15, 23, 42, 0.04);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      white-space: nowrap; min-height: 44px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; min-height: 36px; }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-dark:hover { background: #1e293b; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28); }
+    .btn-blue { background: var(--blue-bright); color: #fff; }
+    .btn-blue:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--green); color: var(--green-dark); transform: translateY(-2px); }
+
+    /* Разделители */
+    .section-divider { padding: 12px 0; display: flex; align-items: center; gap: 14px; }
+    .divider-line {
+      height: 2px; flex: 1; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--blue-bright), var(--green), transparent);
+      transform: scaleX(0); transition: transform 0.9s var(--ease);
+    }
+    .section-divider.visible .divider-line { transform: scaleX(1); }
+    .divider-badge {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--blue); background: var(--blue-soft);
+      border: 1px solid rgba(29, 78, 216, 0.22); padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* HERO */
+    .hero { padding: 98px 0 36px; }
+    .hero-grid { display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 22px; align-items: stretch; }
+    .hero-left { display: flex; flex-direction: column; gap: 14px; }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
+      color: #fff; border-radius: var(--radius-xl); padding: 40px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 249, 157, 0.22) 0%, transparent 70%);
+      top: -110px; right: -90px; pointer-events: none;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tag-pill {
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px; font-weight: 500;
+    }
+    .hero-title {
+      font-size: clamp(26px, 3vw, 44px); font-weight: 800; line-height: 1.13;
+      letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .hero-title span { color: var(--lime); }
+    .hero-desc { font-size: 16px; color: rgba(255, 255, 255, 0.9); max-width: 640px; margin-bottom: 22px; }
+
+    .hero-points {
+      list-style: none; display: grid; gap: 11px; font-size: 14px;
+      color: rgba(255, 255, 255, 0.94); padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .hero-points li { display: flex; align-items: flex-start; gap: 10px; }
+    .hero-points li::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--lime); margin-top: 7px; flex-shrink: 0;
+    }
+
+    .hero-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-bar-btn {
+      width: 100%; padding: 16px 20px; border-radius: 18px; font-size: 14px; font-weight: 700;
+      text-align: center; text-decoration: none;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .hero-bar-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .bar-green { background: var(--green); color: #fff; }
+    .bar-lime { background: var(--lime); color: #14532d; }
+
+    /* Правая карточка Hero: техническая витрина */
+    .hero-panel {
+      background: var(--surface); border: 2px solid rgba(29, 78, 216, 0.22);
+      border-radius: var(--radius-xl); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-kicker {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--green-dark); background: var(--green-soft); display: inline-block;
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .spec-stack { display: grid; gap: 10px; }
+    .spec-row {
+      background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--green);
+      border-radius: 14px; padding: 13px 14px;
+    }
+    .spec-row:nth-child(2) { border-left-color: var(--blue-bright); }
+    .spec-row:nth-child(3) { border-left-color: var(--teal); }
+    .spec-row:nth-child(4) { border-left-color: var(--indigo); }
+    .spec-row strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .spec-row span { font-size: 12px; color: var(--muted); display: block; }
+
+    /* Секции */
+    section { padding: 44px 0; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 18px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .section-kicker {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--green-dark); margin-bottom: 8px;
+    }
+    .section-title { font-size: clamp(22px, 2.8vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); max-width: 700px; font-size: 15px; }
+
+    /* =================================================
+       ИНТЕРАКТИВНОЕ «БЫЛО / СТАЛО»
+       ================================================= */
+    .ba-wrapper {
+      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl);
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .ba-stage {
+      position: relative; width: 100%; height: 460px; border-radius: var(--radius-lg);
+      overflow: hidden; user-select: none; touch-action: pan-y;
+      border: 1.5px solid var(--border);
+    }
+    .ba-layer {
+      position: absolute; inset: 0; width: 100%; height: 100%; padding: 28px 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    /* Нижний слой: ПОСЛЕ (редизайн DeadLine) */
+    .ba-after {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      color: var(--text);
+    }
+    /* Верхний слой: ДО (устаревший сайт) — обрезается по --pos */
+    .ba-before {
+      background: #e5e7eb;
+      clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #222;
+    }
+
+    .ba-tag {
+      position: absolute; top: 14px; z-index: 10; padding: 6px 14px; border-radius: 999px;
+      font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700;
+      pointer-events: none;
+    }
+    .ba-tag-before { left: 16px; background: #dc2626; color: #fff; }
+    .ba-tag-after { right: 16px; background: var(--green); color: #fff; }
+
+    /* Старый перегруженный макет (ДО) */
+    .old-site-box {
+      margin-top: 38px; background: #fef9c3; border: 3px double #991b1b; padding: 18px;
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .old-nav {
+      background: #1e3a8a; color: #fde047; padding: 8px 12px; font-size: 12px;
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .old-text { font-size: 13px; line-height: 1.35; color: #374151; }
+    .old-btn {
+      display: inline-block; background: linear-gradient(#ef4444, #991b1b); color: #fff;
+      padding: 7px 14px; border: 2px outset #fca5a5; font-size: 12px; font-weight: 700;
+    }
+
+    /* Современный редизайн (ПОСЛЕ) */
+    .new-site-box {
+      margin-top: 38px; background: #fff; border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 24px; flex: 1;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .new-kicker {
+      display: inline-block; font-size: 11px; font-weight: 700; color: var(--green-dark);
+      background: var(--green-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .new-site-box h4 { font-family: 'Unbounded', sans-serif; font-size: clamp(18px, 2vw, 24px); line-height: 1.2; margin-bottom: 10px; }
+    .new-site-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .new-metrics { display: grid; gap: 10px; }
+    .new-metric-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+    }
+    .new-metric-card strong { display: block; font-size: 14px; color: var(--blue); }
+    .new-metric-card span { font-size: 12px; color: var(--muted); }
+
+    /* Ручка-шторка */
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: var(--pos, 50%);
+      width: 3px; background: var(--text); z-index: 20; transform: translateX(-50%);
+      cursor: ew-resize;
+    }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--text); color: #fff; border: 3px solid #fff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+      display: grid; place-items: center; font-size: 16px; font-weight: 700;
+      cursor: ew-resize; touch-action: none;
+    }
+
+    .ba-benefits {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px;
+    }
+    .ba-benefit {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    }
+    .ba-benefit strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .ba-benefit span { font-size: 13px; color: var(--muted); }
+
+    /* =================================================
+       ТАРИФЫ И «ЗА ЧТО ВЫ ПЛАТИТЕ»
+       ================================================= */
+    .tariffs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 22px; }
+    .tariff-card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl);
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      box-shadow: var(--shadow-sm); transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .tariff-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--blue-bright); }
+    .tariff-card.featured { border-color: var(--green); background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 34%); }
+
+    .tariff-badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--blue-soft); color: var(--blue); margin-bottom: 10px;
+    }
+    .tariff-card.featured .tariff-badge { background: var(--green-soft); color: var(--green-dark); }
+    .tariff-card h3 { font-size: 19px; margin-bottom: 6px; }
+    .tariff-price { font-family: 'Unbounded', sans-serif; font-size: 26px; font-weight: 800; margin: 10px 0 4px; }
+    .tariff-term { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .tariff-list {
+      list-style: none; display: grid; gap: 9px; font-size: 13px;
+      padding: 16px 0; border-top: 1.5px dashed var(--border); border-bottom: 1.5px dashed var(--border);
+    }
+    .tariff-list li { display: flex; gap: 9px; align-items: flex-start; }
+    .tariff-list li::before { content: "✓"; color: var(--green); font-weight: 800; flex-shrink: 0; }
+
+    /* Расшифровка стоимости */
+    .value-bar {
+      background: var(--surface); border: 2px solid rgba(22, 163, 74, 0.35); border-radius: var(--radius-lg);
+      padding: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .value-item strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+    .value-item span { font-size: 13px; color: var(--muted); }
+    .value-pct {
+      font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 800;
+      color: var(--green-dark); margin-bottom: 6px; display: block;
+    }
+
+    /* =================================================
+       ЧТО ТРЕБУЕТСЯ ОТ КЛИЕНТА
+       ================================================= */
+    .client-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .client-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--blue-bright);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .client-card:nth-child(2) { border-top-color: var(--green); }
+    .client-card:nth-child(3) { border-top-color: var(--teal); }
+    .client-card:nth-child(4) { border-top-color: var(--indigo); }
+    .client-step {
+      font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700;
+      color: var(--muted); margin-bottom: 8px; display: block;
+    }
+    .client-card h3 { font-size: 15px; margin-bottom: 8px; }
+    .client-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .client-note {
+      font-size: 12px; font-weight: 600; color: var(--green-dark);
+      background: var(--green-soft); padding: 7px 10px; border-radius: 10px; display: block;
+    }
+
+    /* =================================================
+       ХОД РАБОТЫ: 6 ПРОЗРАЧНЫХ ЭТАПОВ
+       ================================================= */
+    .stages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .stage-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .stage-card:hover { transform: translateY(-4px); border-color: var(--green); }
+    .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .stage-num {
+      width: 34px; height: 34px; border-radius: 11px; background: var(--text); color: #fff;
+      font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700; display: grid; place-items: center;
+    }
+    .stage-day {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--muted);
+    }
+    .stage-card h3 { font-size: 16px; margin-top: 4px; }
+    .stage-card p { font-size: 13px; color: var(--muted); }
+    .stage-result {
+      padding-top: 10px; border-top: 1.5px dashed var(--border);
+      font-size: 12px; color: var(--text);
+    }
+    .stage-result strong { color: var(--green-dark); }
+
+    /* =================================================
+       КАЛЬКУЛЯТОР И КОНСТРУКТОР БРИФА ПОД САЙТЫ
+       ================================================= */
+    .calc-layout { display: grid; grid-template-columns: 1.42fr 0.58fr; gap: 24px; align-items: start; }
+    .calc-steps-col { display: flex; flex-direction: column; gap: 20px; }
+
+    .step-box {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 26px;
+      box-shadow: var(--shadow-sm); border: 2px solid var(--border);
+    }
+    .step-box.accent-green { border-color: rgba(22, 163, 74, 0.45); }
+    .step-box.accent-blue { border-color: rgba(29, 78, 216, 0.38); }
+    .step-box.accent-indigo { border-color: rgba(79, 70, 229, 0.42); }
+    .step-box.accent-teal { border-color: rgba(13, 148, 136, 0.42); }
+
+    .step-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1.5px solid var(--border); flex-wrap: wrap;
+    }
+    .step-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 10px; background: var(--green); color: #fff;
+      font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .accent-blue .step-num { background: var(--blue-bright); }
+    .accent-indigo .step-num { background: var(--indigo); }
+    .accent-teal .step-num { background: var(--teal); }
+    .step-heading { font-size: 16px; font-weight: 700; }
+
+    .format-options-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .format-card {
+      border: 2px solid var(--border); border-radius: var(--radius-md); padding: 15px;
+      cursor: pointer; transition: all 0.25s var(--ease); background: var(--bg);
+    }
+    .format-card.active {
+      border-color: var(--green); background: #f0fdf4;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
+    }
+    .format-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .format-card span { font-size: 12px; color: var(--muted); }
+
+    .style-6-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .dept-card {
+      border-radius: 14px; padding: 14px; background: var(--bg);
+      border: 1.5px solid var(--border); border-top: 3px solid var(--green);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .dept-card:nth-child(2) { border-top-color: var(--blue-bright); }
+    .dept-card:nth-child(3) { border-top-color: var(--teal); }
+    .dept-card:nth-child(4) { border-top-color: var(--indigo); }
+    .dept-card:nth-child(5) { border-top-color: var(--amber); }
+    .dept-card:nth-child(6) { border-top-color: var(--green-dark); }
+    .dept-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .dept-title { font-size: 13px; font-weight: 700; }
+    .dept-hint { font-size: 11px; color: var(--muted); }
+
+    .field-input, .field-textarea {
+      width: 100%; font-family: inherit; font-size: 13px; color: var(--text); background: #fff;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--green); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+    }
+    .field-textarea { resize: vertical; min-height: 72px; }
+
+    /* Ползунок блоков 3..12 с точной линейкой */
+    .slider-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .qty-stepper {
+      display: inline-flex; align-items: center; gap: 10px; background: var(--bg);
+      padding: 6px; border-radius: 999px; border: 1.5px solid var(--border);
+    }
+    .qty-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--surface);
+      color: var(--text); font-size: 20px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); transition: background 0.2s ease;
+    }
+    .qty-btn:hover { background: var(--green); color: #fff; }
+    .qty-display { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 800; min-width: 105px; text-align: center; }
+
+    .quick-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset-chip {
+      padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .preset-chip.active, .preset-chip:hover { border-color: var(--blue-bright); background: var(--blue-soft); color: var(--blue); }
+
+    .big-range-wrap { padding: 6px 0 4px; }
+    input[type="range"].big-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue-bright) var(--fill, 14px), #dce4df var(--fill, 14px));
+      outline: none; cursor: pointer; display: block;
+    }
+    input[type="range"].big-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 28px; height: 28px; border-radius: 50%;
+      background: #fff; border: 4px solid var(--blue-bright); box-shadow: 0 4px 14px rgba(29, 78, 216, 0.32); cursor: grab;
+    }
+    input[type="range"].big-range::-moz-range-thumb {
+      width: 28px; height: 28px; border-radius: 50%; background: #fff;
+      border: 4px solid var(--blue-bright); cursor: grab;
+    }
+
+    .range-scale { position: relative; height: 30px; margin-top: 6px; }
+    .scale-tick {
+      position: absolute; top: 0; left: calc(14px + (100% - 28px) * var(--pos));
+      transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: none; border: none; cursor: pointer; padding: 0 4px;
+      font-family: inherit; font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .scale-tick::before { content: ""; width: 2px; height: 6px; border-radius: 2px; background: #cbd5e1; }
+    .scale-tick.active { color: var(--blue); font-weight: 800; }
+    .scale-tick.active::before { background: var(--blue-bright); height: 9px; }
+
+    /* Доп. опции (чекбоксы) */
+    .addons-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      margin-top: 18px; padding-top: 18px; border-top: 1.5px dashed var(--border);
+    }
+    .addon-tile {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+      border: 1.5px solid var(--border); border-radius: 14px; background: var(--bg);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .addon-tile.active { border-color: var(--green); background: #f0fdf4; }
+    .addon-tile input { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+    .addon-info strong { display: block; font-size: 13px; }
+    .addon-info span { font-size: 12px; color: var(--muted); }
+    .addon-price { font-size: 12px; font-weight: 700; color: var(--green-dark); display: block; margin-top: 2px; }
+
+    /* Референсы и текущий сайт */
+    .ref-dropzone {
+      border: 2px dashed rgba(79, 70, 229, 0.45);
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.04), rgba(22, 163, 74, 0.04));
+      border-radius: var(--radius-md); padding: 22px 16px; text-align: center;
+      cursor: pointer; transition: all 0.2s ease; margin-bottom: 14px;
+    }
+    .ref-dropzone:hover, .ref-dropzone.dragover { border-color: var(--indigo); background: rgba(79, 70, 229, 0.08); }
+    .ref-dropzone strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .ref-dropzone span { font-size: 12px; color: var(--muted); }
+
+    .ref-uploaded-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .ref-upload-card {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px; position: relative;
+    }
+    .ref-upload-thumb {
+      width: 100%; height: 140px; background: #fff; border-radius: 10px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);
+    }
+    .ref-upload-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ref-remove-btn {
+      position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; border-radius: 50%;
+      border: none; background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 15px; cursor: pointer;
+    }
+
+    .ref-links-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .ref-links-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ref-link-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600;
+    }
+    .ref-link-chip button { border: none; background: none; color: inherit; font-size: 15px; cursor: pointer; }
+
+    /* Конструктор блоков сайта */
+    .slides-builder-list { display: flex; flex-direction: column; gap: 12px; }
+    .slide-builder-card {
+      border: 1.5px solid rgba(13, 148, 136, 0.32); border-radius: var(--radius-md); background: var(--bg); overflow: hidden;
+    }
+    .slide-builder-card.is-template { border-color: rgba(22, 163, 74, 0.42); }
+    .slide-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 16px; background: rgba(255, 255, 255, 0.8); cursor: pointer; user-select: none;
+    }
+    .slide-card-title { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; flex-wrap: wrap; }
+    .slide-tag {
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green-dark);
+    }
+    .slide-tag.custom-tag { background: var(--blue-soft); color: var(--blue); }
+    .slide-builder-card.collapsed .slide-card-body { display: none; }
+    .slide-builder-card.collapsed .slide-chevron { transform: rotate(-90deg); }
+    .slide-chevron { font-size: 13px; color: var(--muted); transition: transform 0.2s ease; }
+    .slide-card-body { padding: 15px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .slide-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-field label, .slide-extra-box label {
+      display: block; font-size: 11px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px;
+    }
+
+    /* Правая закреплённая карточка итога */
+    .calc-summary {
+      position: sticky; top: 86px; background: var(--surface); border: 2px solid var(--blue-bright);
+      border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .summary-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .price-value { font-family: 'Unbounded', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.1; }
+    .summary-note { font-size: 13px; color: var(--muted); padding-bottom: 12px; border-bottom: 1.5px solid var(--border); }
+    .brief-preview-wrap label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; margin-bottom: 6px;
+    }
+    .brief-preview-wrap span { font-size: 11px; font-weight: 500; color: var(--green-dark); }
+    #brief-preview {
+      width: 100%; min-height: 230px; font-family: 'Inter', monospace; font-size: 12px; line-height: 1.45;
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; color: var(--text); resize: vertical;
+    }
+    #brief-preview:focus { outline: none; border-color: var(--blue-bright); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      padding: 36px 0 54px; border-top: 1.5px solid var(--border);
+      text-align: center; font-size: 13px; color: var(--muted);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid, .tariffs-grid, .value-bar, .client-grid, .stages-grid, .calc-layout { grid-template-columns: 1fr; }
+      .calc-summary { position: static; }
+      .nav-links, .capsule-sep { display: none; }
+      .burger-btn { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      .container { width: 94%; }
+      .hero { padding-top: 86px; }
+      .hero-card { padding: 24px 20px; }
+      .hero-bars, .ba-benefits, .format-options-3, .style-6-grid, .addons-grid, .slide-meta-grid, .new-site-box { grid-template-columns: 1fr; }
+      .ba-stage { height: 500px; }
+      .new-metrics { display: none; }
+      .ref-links-row { flex-direction: column; }
+      .step-box, .calc-summary { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Боковые направляющие для широких экранов -->
+  <div class="side-rail-left" aria-hidden="true">
+    <div class="rail-line"></div>
+    <span class="rail-text">DeadLine • Web & Redesign</span>
+    <div class="rail-line"></div>
+  </div>
+  <div class="side-rail-right" aria-label="Навигация по разделам">
+    <nav class="rail-nav">
+      <a href="#top" class="rail-dot active" data-section="top" title="Главное">01</a>
+      <a href="#compare" class="rail-dot" data-section="compare" title="Было / Стало">02</a>
+      <a href="#tariffs" class="rail-dot" data-section="tariffs" title="Тарифы">03</a>
+      <a href="#client" class="rail-dot" data-section="client" title="От клиента">04</a>
+      <a href="#stages" class="rail-dot" data-section="stages" title="Этапы работы">05</a>
+      <a href="#calc" class="rail-dot" data-section="calc" title="Расчёт и бриф">06</a>
+    </nav>
+  </div>
+
+  <!-- Плавающая стеклянная капсула -->
+  <div class="capsule-wrap" id="capsule-wrap">
+    <header class="glass-capsule">
+      <a href="index.html" class="brand-clean">
+        <span class="brand-pulse"></span>
+        DeadLine
+      </a>
+      <span class="capsule-sep" aria-hidden="true"></span>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="cards.html" class="switch-link">Карточки Ozon/WB</a>
+        <a href="#compare">Было / Стало</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#stages">Этапы</a>
+        <a href="#calc">Расчёт и бриф</a>
+      </nav>
+      <span class="capsule-sep" aria-hidden="true"></span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-green btn-sm">Написать DeadLine</a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">☰</button>
+      </div>
+    </header>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html">← Вернуться на главную</a>
+    <a href="cards.html" style="background: var(--green-soft); color: var(--green-dark);">Перейти к карточкам Ozon / WB</a>
+    <a href="#compare" class="drawer-link">Пример «Было / Стало»</a>
+    <a href="#tariffs" class="drawer-link">Тарифы и что входит</a>
+    <a href="#client" class="drawer-link">Что требуется от вас</a>
+    <a href="#stages" class="drawer-link">Весь ход работы (6 этапов)</a>
+    <a href="#calc" class="drawer-link">Калькулятор и бриф</a>
+  </div>
+
+  <main class="container">
+    <!-- БЛОК 1: Hero -->
+    <section class="hero reveal" id="top">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-card">
+            <div>
+              <div class="hero-tags">
+                <span class="tag-pill">Сайты с нуля и редизайн</span>
+                <span class="tag-pill">Чистый код без подписок</span>
+                <span class="tag-pill">Заявки в Telegram</span>
+                <span class="tag-pill">Чеки ИП и ООО</span>
+              </div>
+              <h1 class="hero-title">
+                Сайты, которые <span>грузятся мгновенно</span> и приводят клиентов
+              </h1>
+              <p class="hero-desc">
+                Работаем вдвоём как мини-студия: собираем структуру, рисуем аккуратный дизайн без визуального шума, пишем быстрый код под смартфоны и доводим проект до живого запуска на вашем домене.
+              </p>
+              <ul class="hero-points">
+                <li><span><strong>Никаких ежемесячных подписок на конструкторы:</strong> код полностью принадлежит вам, платите только за обычный хостинг (~250 ₽/мес) или бесплатный статический деплой.</span></li>
+                <li><span><strong>Адаптация под телефоны в приоритете:</strong> 80% клиентов открывают сайт со смартфона — кнопки, формы и таблицы проверяем на реальных экранах.</span></li>
+                <li><span><strong>Полная прозрачность:</strong> вы заранее видите все 6 этапов, что нужно от вас и за какую работу платите.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hero-bars">
+            <a href="#calc" class="hero-bar-btn bar-green">Собрать бриф и рассчитать сайт →</a>
+            <a href="#stages" class="hero-bar-btn bar-lime">Посмотреть все 6 этапов работы</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div>
+            <span class="panel-kicker">Входит в каждый проект</span>
+            <h2 style="font-size: 20px; margin: 12px 0 6px;">Запускаем под ключ</h2>
+            <p style="font-size: 13px; color: var(--muted);">Не бросаем вас с «архивом файлов», с которым непонятно что делать.</p>
+          </div>
+
+          <div class="spec-stack">
+            <div class="spec-row">
+              <strong>Прототип до начала кода</strong>
+              <span>Сначала утверждаем блоки и тексты, чтобы не тратить время на переделки.</span>
+            </div>
+            <div class="spec-row">
+              <strong>Живые анимации и скорость</strong>
+              <span>Сжатые WebP-картинки, плавный скролл и мгновенное открытие на мобильном 4G.</span>
+            </div>
+            <div class="spec-row">
+              <strong>Приём заявок без потерь</strong>
+              <span>Заявки прилетают в ваш Telegram или на почту, плюс кнопки быстрой связи.</span>
+            </div>
+            <div class="spec-row">
+              <strong>SEO-база и безопасность</strong>
+              <span>HTTPS-замочек, превью ссылки для мессенджеров и согласие по 152-ФЗ.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider reveal">
+      <div class="divider-line"></div>
+      <span class="divider-badge">Наглядный редизайн • Потяните шторку</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- БЛОК 2: Интерактивное Было / Стало -->
+    <section id="compare">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Что даёт редизайн</div>
+          <h2 class="section-title">Сравнение «Было / Стало»</h2>
+          <p class="section-sub">Потяните ползунок влево или вправо — так меняется восприятие бизнеса, когда вместо устаревшей страницы появляется структурированный сайт.</p>
+        </div>
+      </div>
+
+      <div class="ba-wrapper reveal">
+        <div class="ba-stage" id="ba-stage" style="--pos: 50%;">
+          <span class="ba-tag ba-tag-before">БЫЛО • Старый сайт</span>
+          <span class="ba-tag ba-tag-after">СТАЛО • Редизайн DeadLine</span>
+
+          <!-- ПОСЛЕ -->
+          <div class="ba-layer ba-after">
+            <div class="new-site-box">
+              <div>
+                <span class="new-kicker">Ремонт и сервис • Липецк • Гарантия 1 год</span>
+                <h4>Честный автосервис с понятной ценой до начала работ</h4>
+                <p>Запишитесь на диагностику за 30 секунд: присылаем смету в Telegram и не навязываем лишний ремонт.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <span class="btn btn-green btn-sm" style="pointer-events:none;">Рассчитать стоимость →</span>
+                  <span class="btn btn-outline btn-sm" style="pointer-events:none;">Прайс-лист</span>
+                </div>
+              </div>
+              <div class="new-metrics">
+                <div class="new-metric-card">
+                  <strong>Загрузка 0.6 сек</strong>
+                  <span>Открывается мгновенно с мобильного</span>
+                </div>
+                <div class="new-metric-card">
+                  <strong>+100% ясности</strong>
+                  <span>Крупный заголовок, выгода и кнопка сразу на первом экране</span>
+                </div>
+                <div class="new-metric-card">
+                  <strong>Заявка в 2 клика</strong>
+                  <span>Клиент не ищет номер телефона в подвале</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ДО -->
+          <div class="ba-layer ba-before">
+            <div class="old-site-box">
+              <div class="old-nav">
+                <span>ГЛАВНАЯ | О КОМПАНИИ | ПРАЙС | ФОТОГАЛЕРЕЯ | КОНТАКТЫ</span>
+                <span>тел: 8 (900) 000-00-00</span>
+              </div>
+              <div class="old-text">
+                <h4 style="font-size:18px; color:#991b1b; margin-bottom:8px;">ДОБРО ПОЖАЛОВАТЬ НА ОФИЦИАЛЬНЫЙ САЙТ НАШЕЙ КОМПАНИИ!!!</h4>
+                <p style="margin-bottom:8px;">Наша организация успешно осуществляет широкий спектр высококачественных услуг по ремонту и обслуживанию с 2011 года. Индивидуальный подход к каждому клиенту и гибкая система скидок. Для уточнения цен скачайте прайс-лист в формате Excel или позвоните менеджеру по телефону в рабочее время...</p>
+                <p style="font-size:11px; color:#6b7280;">* Мелкий нечитаемый шрифт, нет мобильной версии, кнопка потеряна, клиент закрывает вкладку через 4 секунды.</p>
+              </div>
+              <div>
+                <span class="old-btn">СКАЧАТЬ ПРАЙС.XLS (4.8 МБ)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ba-divider" id="ba-divider">
+            <div class="ba-handle" id="ba-handle" aria-label="Перетяните для сравнения">⇄</div>
+          </div>
+        </div>
+
+        <div class="ba-benefits">
+          <div class="ba-benefit">
+            <strong>Понятный первый экран</strong>
+            <span>Посетитель за 3 секунды понимает, чем вы занимаетесь, сколько это стоит и куда нажать.</span>
+          </div>
+          <div class="ba-benefit">
+            <strong>Удобство со смартфона</strong>
+            <span>Никакого «зума пальцами» и съехавших таблиц — всё подстроено под палец и мобильный экран.</span>
+          </div>
+          <div class="ba-benefit">
+            <strong>Доверие вместо сомнений</strong>
+            <span>Аккуратный современный сайт сразу показывает уровень бизнеса и выделяет среди конкурентов.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider reveal">
+      <div class="divider-line"></div>
+      <span class="divider-badge">Форматы и прозрачная стоимость</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- БЛОК 3: Тарифы и за что платит клиент -->
+    <section id="tariffs">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Что мы можем сделать</div>
+          <h2 class="section-title">Форматы работы и за что вы платите</h2>
+          <p class="section-sub">Три понятных сценария — от обновления старого сайта до запуска нового проекта под ключ. Точную сумму можно прикинуть в калькуляторе ниже.</p>
+        </div>
+      </div>
+
+      <div class="tariffs-grid reveal">
+        <article class="tariff-card">
+          <div>
+            <span class="tariff-badge">Обновление существующего</span>
+            <h3>Редизайн сайта</h3>
+            <div class="tariff-price">от 6 000 ₽</div>
+            <span class="tariff-term">Срок: 2–4 рабочих дня</span>
+          </div>
+          <ul class="tariff-list">
+            <li>Разбор слабых мест текущего сайта</li>
+            <li>Новый современный дизайн и читаемая типографика</li>
+            <li>Полная мобильная адаптация под телефоны</li>
+            <li>Ускорение загрузки и сжатие изображений</li>
+            <li>Обновление форм связи и перенос на ваш домен</li>
+          </ul>
+          <button type="button" class="btn btn-outline select-tariff" data-mode="redesign" style="width:100%;">Выбрать редизайн →</button>
+        </article>
+
+        <article class="tariff-card featured">
+          <div>
+            <span class="tariff-badge">Самый частый выбор</span>
+            <h3>Лендинг с нуля под ключ</h3>
+            <div class="tariff-price">от 10 000 ₽</div>
+            <span class="tariff-term">Срок: 4–7 рабочих дней</span>
+          </div>
+          <ul class="tariff-list">
+            <li>Прототип и продающая структура (5–8 экранов)</li>
+            <li>Уникальный дизайн в фирменных цветах бизнеса</li>
+            <li>Чистый код HTML/CSS/JS с плавными анимациями</li>
+            <li>Интерактивный калькулятор или форма в Telegram</li>
+            <li>Подключение домена, HTTPS, SEO-мета и Яндекс.Метрики</li>
+          </ul>
+          <button type="button" class="btn btn-green select-tariff" data-mode="landing" style="width:100%;">Выбрать лендинг →</button>
+        </article>
+
+        <article class="tariff-card">
+          <div>
+            <span class="tariff-badge">Для широкого ассортимента</span>
+            <h3>Многостраничник / каталог</h3>
+            <div class="tariff-price">от 18 000 ₽</div>
+            <span class="tariff-term">Срок: 7–12 рабочих дней</span>
+          </div>
+          <ul class="tariff-list">
+            <li>Главная + отдельные страницы услуг, кейсов и контактов</li>
+            <li>Фильтры каталога, карточки товаров/услуг, модальные окна</li>
+            <li>Единая дизайн-система и быстрая навигация</li>
+            <li>Подробный бриф/заявка с отправкой в Telegram или почту</li>
+            <li>Тестирование на iOS/Android и передача всех доступов</li>
+          </ul>
+          <button type="button" class="btn btn-blue select-tariff" data-mode="multi" style="width:100%;">Выбрать многостраничник →</button>
+        </article>
+      </div>
+
+      <!-- Прозрачная расшифровка, из чего складывается оплата -->
+      <div class="value-bar reveal">
+        <div class="value-item">
+          <span class="value-pct">25% • Смыслы и прототип</span>
+          <strong>Структура, которая продаёт</strong>
+          <span>Продумываем порядок блоков, формулировки выгод и путь клиента до заявки.</span>
+        </div>
+        <div class="value-item">
+          <span class="value-pct">30% • Дизайн и адаптив</span>
+          <strong>Визуал под ваш бизнес</strong>
+          <span>Подбираем шрифты, цвета, иконки и выверяем отображение на смартфонах.</span>
+        </div>
+        <div class="value-item">
+          <span class="value-pct">30% • Вёрстка и интерактив</span>
+          <strong>Чистый быстрый код</strong>
+          <span>Пишем лёгкий код с анимациями, фильтрами и калькуляторами без тяжёлых шаблонов.</span>
+        </div>
+        <div class="value-item">
+          <span class="value-pct">15% • Запуск и техника</span>
+          <strong>Доводим до живого адреса</strong>
+          <span>Подключаем формы, HTTPS, базовое SEO, проверяем на телефонах и выдаём чек.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider reveal">
+      <div class="divider-line"></div>
+      <span class="divider-badge">Что требуется от клиента</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- БЛОК 4: Что требуется от клиента -->
+    <section id="client">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Просто и без лишней бюрократии</div>
+          <h2 class="section-title">Что потребуется от вас</h2>
+          <p class="section-sub">Вам не нужно разбираться в коде, хостингах и макетах — от вас нужны только вводные о вашем деле и 15 минут на согласование.</p>
+        </div>
+      </div>
+
+      <div class="client-grid reveal">
+        <div class="client-card">
+          <span class="client-step">ШАГ 01</span>
+          <h3>Заполнить бриф ниже</h3>
+          <p>Отметить тип сайта, нужные блоки, цвета и цель — например, заявки в Telegram или показ прайса.</p>
+          <span class="client-note">Занимает 5–7 минут прямо на этой странице</span>
+        </div>
+
+        <div class="client-card">
+          <span class="client-step">ШАГ 02</span>
+          <h3>Скинуть материалы</h3>
+          <p>Фото ваших работ/товаров, логотип (если есть), контакты, цены и 1–2 сайта, которые нравятся визуально.</p>
+          <span class="client-note">Нет готовых текстов? Напишем сами по вашим ответам</span>
+        </div>
+
+        <div class="client-card">
+          <span class="client-step">ШАГ 03</span>
+          <h3>Утвердить 2 точки</h3>
+          <p>Посмотреть прототип структуры до начала вёрстки и прокликать готовую тестовую ссылку перед запуском.</p>
+          <span class="client-note">Все правки вносим до финальной оплаты</span>
+        </div>
+
+        <div class="client-card">
+          <span class="client-step">ШАГ 04</span>
+          <h3>Оформить домен на себя</h3>
+          <p>Адрес вида «ваш-бизнес.ru» лучше регистрировать на ваши данные — чтобы права на сайт всегда принадлежали вам.</p>
+          <span class="client-note">Проведём за руку шаг за шагом и всё подключим</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider reveal">
+      <div class="divider-line"></div>
+      <span class="divider-badge">Весь ход работы • 6 этапов</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- БЛОК 5: Весь ход работы -->
+    <section id="stages">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Прозрачный процесс от заявки до запуска</div>
+          <h2 class="section-title">Как проходит работа</h2>
+          <p class="section-sub">На каждом этапе вы точно знаете, что происходит с проектом, и контролируете результат до перехода к следующему шагу.</p>
+        </div>
+      </div>
+
+      <div class="stages-grid reveal">
+        <article class="stage-card">
+          <div>
+            <div class="stage-top">
+              <span class="stage-num">1</span>
+              <span class="stage-day">День 1</span>
+            </div>
+            <h3>Бриф, разбор и фиксация цены</h3>
+            <p>Изучаем ваш бизнес, текущий сайт (если редизайн) и конкурентов. Фиксируем список блоков, точный срок и итоговую стоимость.</p>
+          </div>
+          <div class="stage-result"><strong>Вы получаете:</strong> понятный план работ и фиксированную смету.</div>
+        </article>
+
+        <article class="stage-card">
+          <div>
+            <div class="stage-top">
+              <span class="stage-num">2</span>
+              <span class="stage-day">День 1–2</span>
+            </div>
+            <h3>Прототип и тексты</h3>
+            <p>Собираем логику всех экранов: заголовки, выгоды, цены, кнопки и формы. На этом этапе любые правки занимают 5 минут.</p>
+          </div>
+          <div class="stage-result"><strong>Вы утверждаете:</strong> структуру сайта и тексты каждого блока.</div>
+        </article>
+
+        <article class="stage-card">
+          <div>
+            <div class="stage-top">
+              <span class="stage-num">3</span>
+              <span class="stage-day">День 2–3</span>
+            </div>
+            <h3>Дизайн и визуальная система</h3>
+            <p>Подбираем шрифты, цвета, сетку и стиль карточек под вашу нишу. Показываем первый экран и ключевые блоки на утверждение.</p>
+          </div>
+          <div class="stage-result"><strong>Вы видите:</strong> как именно будет выглядеть будущий сайт.</div>
+        </article>
+
+        <article class="stage-card">
+          <div>
+            <div class="stage-top">
+              <span class="stage-num">4</span>
+              <span class="stage-day">День 3–5</span>
+            </div>
+            <h3>Вёрстка, анимации и адаптив</h3>
+            <p>Собираем чистый быстрый код, добавляем плавные переходы, фильтры/калькуляторы и адаптируем сайт под смартфоны и широкие мониторы.</p>
+          </div>
+          <div class="stage-result"><strong>Вы получаете:</strong> живую тестовую ссылку, которую можно открыть с телефона.</div>
+        </article>
+
+        <article class="stage-card">
+          <div>
+            <div class="stage-top">
+              <span class="stage-num">5</span>
+              <span class="stage-day">День 5–6</span>
+            </div>
+            <h3>Формы заявок, SEO и проверка</h3>
+            <p>Настраиваем отправку заявок в Telegram/почту, сжимаем фото в WebP, прописываем мета-теги, превью ссылок и проверяем каждую кнопку вдвоём.</p>
+          </div>
+          <div class="stage-result"><strong>Вы проверяете:</strong> тестовую заявку, которая прилетает прямо к вам.</div>
+        </article>
+
+        <article class="stage-card">
+          <div>
+            <div class="stage-top">
+              <span class="stage-num">6</span>
+              <span class="stage-day">Финал</span>
+            </div>
+            <h3>Запуск, доступы и чек</h3>
+            <p>Выгружаем сайт на хостинг, привязываем ваш домен и SSL (HTTPS), подключаем Яндекс.Метрику, передаём все файлы/доступы и выдаём чек самозанятого.</p>
+          </div>
+          <div class="stage-result"><strong>Итог:</strong> полностью рабочий сайт на вашем домене + 7 дней бесплатной поддержки.</div>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-divider reveal">
+      <div class="divider-line"></div>
+      <span class="divider-badge">Калькулятор и конструктор брифа</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- БЛОК 6: Калькулятор и конструктор брифа -->
+    <section id="calc">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Расчёт проекта • @DeadlineNik</div>
+          <h2 class="section-title">Расчёт и бриф на сайт</h2>
+          <p class="section-sub">Выберите формат, количество экранов/блоков, нужные функции и прикрепите референсы — структурированный бриф и ориентировочная смета соберутся автоматически.</p>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-steps-col">
+
+          <!-- ШАГ 1: Формат и 6 параметров проекта -->
+          <div class="step-box accent-green reveal">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">1</span>
+                <h3 class="step-heading">Тип проекта и 6 вводных параметров</h3>
+              </div>
+              <span style="font-size: 12px; color: var(--green-dark); font-weight: 600;">Можно заполнить только нужное</span>
+            </div>
+
+            <div class="format-options-3">
+              <div class="format-card active" data-mode="redesign" data-base="5000" data-perblock="700" data-name="Редизайн текущего сайта">
+                <strong>Редизайн сайта</strong>
+                <span>От 6 000 ₽ • Освежаем дизайн, скорость и мобильную версию</span>
+              </div>
+              <div class="format-card" data-mode="landing" data-base="7000" data-perblock="900" data-name="Лендинг с нуля под ключ">
+                <strong>Лендинг с нуля</strong>
+                <span>От 10 000 ₽ • Продающая одностраничная структура</span>
+              </div>
+              <div class="format-card" data-mode="multi" data-base="13000" data-perblock="1300" data-name="Многостраничник / каталог">
+                <strong>Многостраничник</strong>
+                <span>От 18 000 ₽ • Несколько страниц, каталог и фильтры</span>
+              </div>
+            </div>
+
+            <div class="style-6-grid" id="style-6-grid"></div>
+          </div>
+
+          <!-- ШАГ 2: Объём (3–12 блоков) и доп. функции -->
+          <div class="step-box accent-blue reveal">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">2</span>
+                <h3 class="step-heading">Количество блоков и нужные функции</h3>
+              </div>
+              <span style="font-size: 12px; color: var(--blue); font-weight: 600;">От 3 до 12 экранов / разделов</span>
+            </div>
+
+            <div class="slider-controls">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" id="qty-minus" aria-label="Уменьшить">−</button>
+                <span class="qty-display"><span id="blocks-count">6</span> блоков</span>
+                <button type="button" class="qty-btn" id="qty-plus" aria-label="Увеличить">+</button>
+              </div>
+
+              <div class="quick-presets">
+                <button type="button" class="preset-chip" data-val="4">4</button>
+                <button type="button" class="preset-chip active" data-val="6">6</button>
+                <button type="button" class="preset-chip" data-val="8">8</button>
+                <button type="button" class="preset-chip" data-val="10">10</button>
+                <button type="button" class="preset-chip" data-val="12">12</button>
+              </div>
+            </div>
+
+            <div class="big-range-wrap">
+              <input type="range" class="big-range" id="blocks-range" min="3" max="12" value="6" />
+              <div class="range-scale" id="range-scale"></div>
+            </div>
+
+            <div class="addons-grid" id="addons-grid">
+              <label class="addon-tile active">
+                <input type="checkbox" class="addon-cb" data-name="Приём заявок в Telegram / почту" data-price="1500" checked />
+                <div class="addon-info">
+                  <strong>Заявки напрямую в Telegram</strong>
+                  <span>Клиент оставляет контакты — сообщение сразу у вас</span>
+                  <span class="addon-price">+ 1 500 ₽</span>
+                </div>
+              </label>
+
+              <label class="addon-tile">
+                <input type="checkbox" class="addon-cb" data-name="Написание текстов и офферов" data-price="2500" />
+                <div class="addon-info">
+                  <strong>Написание текстов с нуля</strong>
+                  <span>Если нет готовых текстов — сформулируем сами</span>
+                  <span class="addon-price">+ 2 500 ₽</span>
+                </div>
+              </label>
+
+              <label class="addon-tile">
+                <input type="checkbox" class="addon-cb" data-name="Подключение домена, хостинга и SSL" data-price="1500" />
+                <div class="addon-info">
+                  <strong>Домен, хостинг и HTTPS-замочек</strong>
+                  <span>Поможем купить на ваше имя и полностью настроим</span>
+                  <span class="addon-price">+ 1 500 ₽</span>
+                </div>
+              </label>
+
+              <label class="addon-tile">
+                <input type="checkbox" class="addon-cb" data-name="Яндекс.Метрика и базовое SEO" data-price="1000" />
+                <div class="addon-info">
+                  <strong>Яндекс.Метрика + базовое SEO</strong>
+                  <span>Счётчик посещений, цели на кнопки, превью ссылок</span>
+                  <span class="addon-price">+ 1 000 ₽</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- ШАГ 3: Текущий сайт и примеры желаемого результата -->
+          <div class="step-box accent-indigo reveal">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">3</span>
+                <h3 class="step-heading">Текущий сайт и примеры желаемого дизайна</h3>
+              </div>
+              <span style="font-size: 12px; color: var(--indigo); font-weight: 600;" id="refs-counter">Прикреплено: 0</span>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <label for="current-site-url" style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase;">
+                Ссылка на текущий сайт (если нужен редизайн)
+              </label>
+              <input type="url" id="current-site-url" class="field-input" placeholder="https://ваш-текущий-сайт.ru (оставьте пустым, если сайт с нуля)" />
+            </div>
+
+            <input type="file" id="ref-file-input" accept="image/jpeg,image/png,image/webp" multiple hidden />
+            <div class="ref-dropzone" id="ref-dropzone">
+              <strong>Перетащите сюда скриншоты понравившихся сайтов или нажмите для выбора</strong>
+              <span>JPEG, PNG, WebP • Под каждым примером можно подписать, что именно нравится</span>
+            </div>
+
+            <div class="ref-uploaded-grid" id="ref-uploaded-grid"></div>
+
+            <div class="ref-links-row">
+              <input type="url" class="field-input" id="ref-link-input" placeholder="Вставьте ссылку на сайт-референс, который нравится..." />
+              <button type="button" class="btn btn-outline btn-sm" id="add-ref-link">+ Добавить ссылку</button>
+            </div>
+            <div class="ref-links-list" id="ref-links-list"></div>
+          </div>
+
+          <!-- ШАГ 4: Детализация по блокам сайта -->
+          <div class="step-box accent-teal reveal">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">4</span>
+                <h3 class="step-heading">Структура блоков будущего сайта</h3>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="add-block-btn">+ Добавить блок</button>
+            </div>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
+              Первые 4 блока уже собраны по проверенной продающей структуре — вы можете поправить их под себя или добавить дополнительные разделы.
+            </p>
+            <div class="slides-builder-list" id="blocks-builder-list"></div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Итого и редактируемый бриф -->
+        <aside class="calc-summary reveal">
+          <div class="summary-top">
+            <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);">
+              Ориентировочно
+            </span>
+            <span style="padding:4px 10px; border-radius:999px; background:var(--green-soft); color:var(--green-dark); font-size:12px; font-weight:700;">
+              Чек самозанятого
+            </span>
+          </div>
+
+          <div class="price-value" id="total-price">10 700 ₽</div>
+
+          <p class="summary-note">
+            Ориентировочный срок: <strong id="deadline-text">3–5 рабочих дней</strong>.<br />
+            Оплата по этапам (50% старт / 50% после проверки готового сайта).
+          </p>
+
+          <div class="brief-preview-wrap">
+            <label for="brief-preview">
+              Готовый бриф (можно править)
+              <span id="brief-status">Автообновление</span>
+            </label>
+            <textarea id="brief-preview" spellcheck="false"></textarea>
+          </div>
+
+          <button type="button" class="btn btn-green" style="width: 100%;" id="copy-brief">
+            Скопировать бриф целиком
+          </button>
+
+          <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-dark" style="width: 100%;">
+            Отправить в @DeadlineNik
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 DeadLine • Дизайн, редизайн и разработка сайтов • @DeadlineNik</div>
+  </footer>
+
+  <script>
+    /* =================================================
+       1. СКРОЛЛ, КАПСУЛА, БОКОВАЯ НАВИГАЦИЯ И МЕНЮ
+       ================================================= */
+    const progressBar = document.getElementById('scroll-progress');
+    const capsuleWrap = document.getElementById('capsule-wrap');
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const railDots = document.querySelectorAll('.rail-dot');
+    const trackedSections = ['top', 'compare', 'tariffs', 'client', 'stages', 'calc'];
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+
+      if (scrollTop > 180 && scrollTop > lastScrollY && !mobileDrawer.classList.contains('open')) {
+        capsuleWrap.classList.add('hidden-nav');
+      } else {
+        capsuleWrap.classList.remove('hidden-nav');
+      }
+      lastScrollY = scrollTop;
+
+      let activeId = 'top';
+      trackedSections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) activeId = id;
+      });
+      railDots.forEach((dot) => dot.classList.toggle('active', dot.dataset.section === activeId));
+    }, { passive: true });
+
+    burgerBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+      burgerBtn.textContent = mobileDrawer.classList.contains('open') ? '✕' : '☰';
+    });
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        burgerBtn.textContent = '☰';
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+        else if (entry.boundingClientRect.top > window.innerHeight * 0.9) entry.target.classList.remove('visible');
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    /* =================================================
+       2. ИНТЕРАКТИВНЫЙ СЛАЙДЕР «БЫЛО / СТАЛО»
+       ================================================= */
+    const baStage = document.getElementById('ba-stage');
+    const baDivider = document.getElementById('ba-divider');
+    let draggingBA = false;
+
+    function updateBAPosition(clientX) {
+      const rect = baStage.getBoundingClientRect();
+      const pct = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
+      baStage.style.setProperty('--pos', pct.toFixed(2) + '%');
+    }
+
+    baDivider.addEventListener('pointerdown', (e) => {
+      draggingBA = true;
+      baDivider.setPointerCapture(e.pointerId);
+      updateBAPosition(e.clientX);
+    });
+    baDivider.addEventListener('pointermove', (e) => {
+      if (draggingBA) updateBAPosition(e.clientX);
+    });
+    baDivider.addEventListener('pointerup', () => { draggingBA = false; });
+    baStage.addEventListener('click', (e) => {
+      if (!draggingBA) updateBAPosition(e.clientX);
+    });
+
+    /* =================================================
+       3. ТОЧНАЯ ЛИНЕЙКА ОТРЕЗКОВ 3..12
+       ================================================= */
+    const rangeScale = document.getElementById('range-scale');
+    for (let n = 3; n <= 12; n++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'scale-tick';
+      btn.dataset.val = n;
+      btn.style.setProperty('--pos', ((n - 3) / 9).toFixed(6));
+      btn.textContent = n;
+      btn.addEventListener('click', () => setBlockCount(n));
+      rangeScale.appendChild(btn);
+    }
+
+    /* =================================================
+       4. РЕФЕРЕНСЫ И ТЕКУЩИЙ САЙТ
+       ================================================= */
+    const currentSiteInput = document.getElementById('current-site-url');
+    const refDropzone = document.getElementById('ref-dropzone');
+    const refFileInput = document.getElementById('ref-file-input');
+    const refUploadedGrid = document.getElementById('ref-uploaded-grid');
+    const refLinkInput = document.getElementById('ref-link-input');
+    const addRefLinkBtn = document.getElementById('add-ref-link');
+    const refLinksList = document.getElementById('ref-links-list');
+    const refsCounter = document.getElementById('refs-counter');
+
+    const attachedRefFiles = [];
+    const attachedRefLinks = [];
+
+    function updateRefsCounter() {
+      const total = attachedRefFiles.length + attachedRefLinks.length;
+      refsCounter.textContent = `Прикреплено: ${total}`;
+      manualBriefEdited = false;
+      updateBriefPreview();
+    }
+
+    function renderRefFiles() {
+      refUploadedGrid.innerHTML = attachedRefFiles.map((item) => `
+        <div class="ref-upload-card">
+          <button type="button" class="ref-remove-btn" data-remove-file="${item.id}" aria-label="Удалить">×</button>
+          <div class="ref-upload-thumb"><img src="${item.url}" alt="${escapeAttr(item.name)}" /></div>
+          <div style="font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.name)}</div>
+          <input type="text" class="field-input ref-note-input" data-note-id="${item.id}" value="${escapeAttr(item.note)}" placeholder="Что нравится? (шапка, цвета, сетка)" />
+        </div>
+      `).join('');
+
+      refUploadedGrid.querySelectorAll('[data-remove-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = attachedRefFiles.findIndex((f) => f.id === btn.dataset.removeFile);
+          if (idx !== -1) { attachedRefFiles.splice(idx, 1); renderRefFiles(); updateRefsCounter(); }
+        });
+      });
+
+      refUploadedGrid.querySelectorAll('.ref-note-input').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          const item = attachedRefFiles.find((f) => f.id === e.target.dataset.noteId);
+          if (item) { item.note = e.target.value; manualBriefEdited = false; updateBriefPreview(); }
+        });
+      });
+    }
+
+    function addRefFiles(fileList) {
+      Array.from(fileList || []).filter((f) => f.type.startsWith('image/')).forEach((file) => {
+        attachedRefFiles.push({
+          id: 'ref_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: file.name,
+          url: URL.createObjectURL(file),
+          note: ''
+        });
+      });
+      renderRefFiles();
+      updateRefsCounter();
+    }
+
+    refDropzone.addEventListener('click', () => refFileInput.click());
+    refFileInput.addEventListener('change', (e) => { addRefFiles(e.target.files); refFileInput.value = ''; });
+    ['dragenter', 'dragover'].forEach((ev) => refDropzone.addEventListener(ev, (e) => { e.preventDefault(); refDropzone.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach((ev) => refDropzone.addEventListener(ev, (e) => { e.preventDefault(); refDropzone.classList.remove('dragover'); }));
+    refDropzone.addEventListener('drop', (e) => addRefFiles(e.dataTransfer.files));
+
+    function renderRefLinks() {
+      refLinksList.innerHTML = attachedRefLinks.map((url, idx) => `
+        <span class="ref-link-chip">
+          <span>${escapeHtml(url)}</span>
+          <button type="button" data-remove-link="${idx}" aria-label="Удалить">×</button>
+        </span>
+      `).join('');
+      refLinksList.querySelectorAll('[data-remove-link]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          attachedRefLinks.splice(Number(btn.dataset.removeLink), 1);
+          renderRefLinks();
+          updateRefsCounter();
+        });
+      });
+    }
+
+    function pushRefLink() {
+      const val = refLinkInput.value.trim();
+      if (!val) return;
+      attachedRefLinks.push(val);
+      refLinkInput.value = '';
+      renderRefLinks();
+      updateRefsCounter();
+    }
+    addRefLinkBtn.addEventListener('click', pushRefLink);
+    refLinkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pushRefLink(); } });
+    currentSiteInput.addEventListener('input', () => { manualBriefEdited = false; updateBriefPreview(); });
+
+    /* =================================================
+       5. 6 ПАРАМЕТРОВ ПРОЕКТА, КАЛЬКУЛЯТОР И КОНСТРУКТОР БЛОКОВ
+       ================================================= */
+    const projectParams = [
+      { id: 'niche', title: '1. Ниша и задача', hint: 'Что продаёте?', placeholder: 'Например: автосервис в Липецке, нужны заявки на ремонт' },
+      { id: 'goal', title: '2. Главная цель', hint: 'Действие клиента', placeholder: 'Заявка в Telegram, звонок, запись или просмотр прайса' },
+      { id: 'palette', title: '3. Цветовая гамма', hint: 'Светлый / тёмный', placeholder: 'Например: светлый минимализм + зелёный и синий акценты' },
+      { id: 'style', title: '4. Настроение и шрифты', hint: 'Характер сайта', placeholder: 'Строгий деловой / современный с плавными анимациями' },
+      { id: 'materials', title: '5. Материалы (фото/текст)', hint: 'Что уже есть?', placeholder: 'Есть фото и цены, тексты нужно помочь сформулировать' },
+      { id: 'wishes', title: '6. Особые пожелания', hint: 'Сроки или фишки', placeholder: 'Например: нужен калькулятор цены или карта проезда' }
+    ];
+    const paramValues = { niche: '', goal: '', palette: '', style: '', materials: '', wishes: '' };
+
+    const defaultBlocks = {
+      1: { role: 'Первый экран (Hero)', goal: 'Зацепить за 3 секунды', extra: 'Главный заголовок с выгодой, краткое пояснение, кнопка заявки и сильный визуал.' },
+      2: { role: 'Услуги / Каталог / Цены', goal: 'Показать предложение', extra: 'Понятные карточки услуг или товаров с ценами «от ... ₽» и сроками.' },
+      3: { role: 'Кейсы, отзывы и доверие', goal: 'Снять сомнения', extra: 'Реальные примеры работ, «Было / Стало», цифры и отзывы клиентов.' },
+      4: { role: 'Форма заявки и контакты', goal: 'Собрать обращение', extra: 'Удобная форма/квиз с отправкой в Telegram, телефон, график и карта.' }
+    };
+    const blocksState = {};
+
+    function getBlockData(idx) {
+      if (!blocksState[idx]) {
+        if (defaultBlocks[idx]) {
+          blocksState[idx] = { ...defaultBlocks[idx], isTemplate: true, collapsed: idx > 2 };
+        } else {
+          blocksState[idx] = { role: `Дополнительный блок №${idx}`, goal: '', extra: '', isTemplate: false, collapsed: true };
+        }
+      }
+      return blocksState[idx];
+    }
+
+    let basePrice = 5000;
+    let perBlockPrice = 700;
+    let formatName = 'Редизайн текущего сайта';
+    let currentMode = 'redesign';
+    let blockCount = 6;
+    let manualBriefEdited = false;
+
+    const styleGrid = document.getElementById('style-6-grid');
+    const blocksRange = document.getElementById('blocks-range');
+    const blocksCountEl = document.getElementById('blocks-count');
+    const totalPriceEl = document.getElementById('total-price');
+    const deadlineTextEl = document.getElementById('deadline-text');
+    const blocksBuilderList = document.getElementById('blocks-builder-list');
+    const briefPreview = document.getElementById('brief-preview');
+    const briefStatus = document.getElementById('brief-status');
+
+    function renderParams() {
+      styleGrid.innerHTML = projectParams.map((p) => `
+        <div class="dept-card">
+          <div class="dept-head">
+            <span class="dept-title">${p.title}</span>
+            <span class="dept-hint">${p.hint}</span>
+          </div>
+          <input type="text" class="field-input param-input" data-param="${p.id}" value="${escapeAttr(paramValues[p.id])}" placeholder="${p.placeholder}" />
+        </div>
+      `).join('');
+
+      styleGrid.querySelectorAll('.param-input').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          paramValues[e.target.dataset.param] = e.target.value;
+          manualBriefEdited = false;
+          updateBriefPreview();
+        });
+      });
+    }
+
+    function renderBlocksBuilder() {
+      let html = '';
+      for (let i = 1; i <= blockCount; i++) {
+        const b = getBlockData(i);
+        html += `
+          <div class="slide-builder-card ${b.isTemplate ? 'is-template' : ''} ${b.collapsed ? 'collapsed' : ''}" data-block="${i}">
+            <div class="slide-card-head">
+              <div class="slide-card-title">
+                <span>Блок №${i}</span>
+                <span class="slide-tag ${b.isTemplate ? '' : 'custom-tag'}">
+                  ${b.isTemplate ? 'Базовый • ' + b.role : 'По желанию'}
+                </span>
+              </div>
+              <span class="slide-chevron">▼</span>
+            </div>
+            <div class="slide-card-body">
+              <div class="slide-meta-grid">
+                <div class="mini-field">
+                  <label>Название блока</label>
+                  <input type="text" class="field-input block-field" data-block="${i}" data-key="role" value="${escapeAttr(b.role)}" placeholder="Например: FAQ / О компании / Прайс" />
+                </div>
+                <div class="mini-field">
+                  <label>Цель блока</label>
+                  <input type="text" class="field-input block-field" data-block="${i}" data-key="goal" value="${escapeAttr(b.goal)}" placeholder="Что должен понять или сделать посетитель" />
+                </div>
+              </div>
+              <div class="slide-extra-box">
+                <label>Наполнение и пожелания для блока №${i}</label>
+                <textarea class="field-textarea block-field" data-block="${i}" data-key="extra" placeholder="Опишите тексты, кнопки, фото или фишки этого блока...">${escapeHtml(b.extra)}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      blocksBuilderList.innerHTML = html;
+
+      blocksBuilderList.querySelectorAll('.slide-card-head').forEach((head) => {
+        head.addEventListener('click', () => {
+          const card = head.closest('.slide-builder-card');
+          const idx = Number(card.dataset.block);
+          card.classList.toggle('collapsed');
+          blocksState[idx].collapsed = card.classList.contains('collapsed');
+        });
+      });
+
+      blocksBuilderList.querySelectorAll('.block-field').forEach((field) => {
+        field.addEventListener('input', (e) => {
+          const idx = Number(e.target.dataset.block);
+          blocksState[idx][e.target.dataset.key] = e.target.value;
+          manualBriefEdited = false;
+          updateBriefPreview();
+        });
+      });
+    }
+
+    function getSelectedAddons() {
+      const list = [];
+      let sum = 0;
+      document.querySelectorAll('.addon-cb').forEach((cb) => {
+        const tile = cb.closest('.addon-tile');
+        tile.classList.toggle('active', cb.checked);
+        if (cb.checked) {
+          list.push(`${cb.dataset.name} (+${Number(cb.dataset.price).toLocaleString('ru-RU')} ₽)`);
+          sum += Number(cb.dataset.price);
+        }
+      });
+      return { list, sum };
+    }
+
+    function buildStructuredBrief() {
+      const addons = getSelectedAddons();
+      const lines = [
+        'ЗАЯВКА НА САЙТ / РЕДИЗАЙН (DeadLine)',
+        '--------------------------------',
+        `Формат: ${formatName}`,
+        `Количество блоков / экранов: ${blockCount} шт.`,
+        `Ориентировочный бюджет: ${totalPriceEl.textContent}`,
+        `Ориентировочный срок: ${deadlineTextEl.textContent}`
+      ];
+
+      if (currentSiteInput.value.trim()) {
+        lines.push(`Текущий сайт: ${currentSiteInput.value.trim()}`);
+      }
+
+      if (addons.list.length) {
+        lines.push('', 'ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ:');
+        addons.list.forEach((a) => lines.push(`• ${a}`));
+      }
+
+      lines.push('', 'ВВОДНЫЕ ПО ПРОЕКТУ (6 ПАРАМЕТРОВ):');
+      projectParams.forEach((p) => {
+        const v = paramValues[p.id].trim() || 'Обсудим / на усмотрение студии';
+        lines.push(`${p.title}: ${v}`);
+      });
+
+      if (attachedRefLinks.length || attachedRefFiles.length) {
+        lines.push('', 'РЕФЕРЕНСЫ И ПРИМЕРЫ:');
+        attachedRefLinks.forEach((l, i) => lines.push(`• Ссылка №${i + 1}: ${l}`));
+        attachedRefFiles.forEach((f, i) => lines.push(`• Скриншот №${i + 1}: ${f.name}${f.note.trim() ? ' — ' + f.note.trim() : ''}`));
+        if (attachedRefFiles.length) lines.push('  (Скриншоты прикреплю следующим сообщением в Telegram)');
+      }
+
+      lines.push('', 'СТРУКТУРА БЛОКОВ:');
+      for (let i = 1; i <= blockCount; i++) {
+        const b = getBlockData(i);
+        lines.push(`• Блок №${i} — ${b.role || 'Раздел'}${b.goal.trim() ? ` (${b.goal.trim()})` : ''}`);
+        if (b.extra.trim()) lines.push(`  Детали: ${b.extra.trim()}`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function updateBriefPreview() {
+      if (!manualBriefEdited) {
+        briefPreview.value = buildStructuredBrief();
+        briefStatus.textContent = 'Автообновление';
+      }
+    }
+
+    function updateCalc(rebuildBlocks = true) {
+      blocksRange.value = blockCount;
+      blocksCountEl.textContent = blockCount;
+
+      const ratio = (blockCount - 3) / 9;
+      blocksRange.style.setProperty('--fill', `calc(14px + (100% - 28px) * ${ratio.toFixed(6)})`);
+      rangeScale.querySelectorAll('.scale-tick').forEach((t) => t.classList.toggle('active', Number(t.dataset.val) === blockCount));
+      document.querySelectorAll('.preset-chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.val) === blockCount));
+
+      const addons = getSelectedAddons();
+      const total = basePrice + blockCount * perBlockPrice + addons.sum;
+      totalPriceEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
+
+      if (currentMode === 'redesign') deadlineTextEl.textContent = blockCount <= 6 ? '2–4 рабочих дня' : '4–6 рабочих дней';
+      else if (currentMode === 'landing') deadlineTextEl.textContent = blockCount <= 7 ? '4–6 рабочих дней' : '6–8 рабочих дней';
+      else deadlineTextEl.textContent = '7–12 рабочих дней';
+
+      if (rebuildBlocks) renderBlocksBuilder();
+      manualBriefEdited = false;
+      updateBriefPreview();
+    }
+
+    function setBlockCount(val) {
+      blockCount = Math.max(3, Math.min(12, Number(val) || 6));
+      updateCalc(true);
+    }
+
+    function selectFormatByMode(mode) {
+      document.querySelectorAll('.format-card').forEach((card) => {
+        const match = card.dataset.mode === mode;
+        card.classList.toggle('active', match);
+        if (match) {
+          currentMode = mode;
+          basePrice = Number(card.dataset.base);
+          perBlockPrice = Number(card.dataset.perblock);
+          formatName = card.dataset.name;
+        }
+      });
+      updateCalc(false);
+    }
+
+    document.querySelectorAll('.format-card').forEach((card) => {
+      card.addEventListener('click', () => selectFormatByMode(card.dataset.mode));
+    });
+
+    document.querySelectorAll('.select-tariff').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectFormatByMode(btn.dataset.mode);
+        document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    blocksRange.addEventListener('input', () => setBlockCount(blocksRange.value));
+    document.getElementById('qty-minus').addEventListener('click', () => setBlockCount(blockCount - 1));
+    document.getElementById('qty-plus').addEventListener('click', () => setBlockCount(blockCount + 1));
+    document.getElementById('add-block-btn').addEventListener('click', () => setBlockCount(blockCount + 1));
+    document.querySelectorAll('.preset-chip').forEach((c) => c.addEventListener('click', () => setBlockCount(c.dataset.val)));
+    document.querySelectorAll('.addon-cb').forEach((cb) => cb.addEventListener('change', () => updateCalc(false)));
+
+    briefPreview.addEventListener('input', () => {
+      manualBriefEdited = true;
+      briefStatus.textContent = 'Изменено вручную';
+    });
+
+    const copyBtn = document.getElementById('copy-brief');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(briefPreview.value).then(() => {
+        const old = copyBtn.textContent;
+        copyBtn.textContent = 'Бриф скопирован! Вставьте в Telegram';
+        setTimeout(() => { copyBtn.textContent = old; }, 2400);
+      });
+    });
+
+    function escapeAttr(str) { return String(str || '').replace(/&/g, '&').replace(/"/g, '"').replace(/</g, '<'); }
+    function escapeHtml(str) { return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>'); }
+
+    renderParams();
+    updateCalc(true);
+  </script>
+</body>
+</html>
