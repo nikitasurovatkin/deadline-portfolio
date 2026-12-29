@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DeadLine • Карточки для Ozon и Wildberries</title>
+  <meta name="description" content="Дизайн карточек и инфографика для Ozon и Wildberries от DeadLine. Крупный шрифт, табличный стиль, адаптация палитры под товар, срок 1–3 дня." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -70,7 +71,6 @@
       font-family: 'Unbounded', 'Inter', sans-serif;
     }
 
-    /* Более широкий контейнер для комфортного вида на 21:9 и больших мониторах */
     .container {
       width: min(1480px, 92%);
       margin: 0 auto;
@@ -88,7 +88,7 @@
       transition: width 0.08s linear;
     }
 
-    /* Боковые направляющие для широкоформатных мониторов (убирают ощущение пустых полей) */
+    /* Боковые направляющие для широкоформатных экранов */
     .side-rail-left,
     .side-rail-right {
       display: none;
@@ -107,13 +107,8 @@
         gap: 14px;
       }
 
-      .side-rail-left {
-        left: 24px;
-      }
-
-      .side-rail-right {
-        right: 24px;
-      }
+      .side-rail-left { left: 24px; }
+      .side-rail-right { right: 24px; }
 
       .rail-line {
         width: 1.5px;
@@ -139,9 +134,9 @@
         gap: 10px;
         padding: 10px 7px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.68);
         backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.82);
         box-shadow: var(--shadow-sm);
       }
 
@@ -193,13 +188,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 14px;
       padding: 7px 9px 7px 18px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.74);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.84);
       box-shadow: var(--shadow-glass);
     }
 
@@ -235,7 +230,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .nav-links a {
@@ -243,7 +238,7 @@
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
       white-space: nowrap;
       transition: background 0.25s var(--ease), color 0.25s var(--ease);
@@ -251,8 +246,18 @@
 
     .nav-links a:hover,
     .nav-links a.active {
-      background: rgba(15, 23, 42, 0.06);
+      background: rgba(15, 23, 42, 0.07);
       color: var(--text);
+    }
+
+    .nav-links a.switch-link {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .nav-links a.switch-link:hover {
+      background: #bfdbfe;
+      color: var(--blue);
     }
 
     .capsule-actions {
@@ -282,7 +287,7 @@
       left: 14px;
       right: 14px;
       z-index: 190;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -548,7 +553,7 @@
       color: #14532d;
     }
 
-    /* Правый блок Hero с Кубокотом (без обрезания!) */
+    /* Правый блок Hero с Кубокотом целиком */
     .hero-preview {
       background: var(--surface);
       border: 2px solid rgba(22, 163, 74, 0.26);
@@ -717,6 +722,7 @@
       object-fit: contain;
       display: block;
       border-radius: 8px;
+      cursor: zoom-in;
     }
 
     .local-item span {
@@ -729,9 +735,7 @@
       text-overflow: ellipsis;
     }
 
-    /* =================================================
-       КРУПНЫЕ КЕЙСЫ С STICKY-СТЕКОМ И БЕЗ ОБРЕЗАНИЯ ФОТО
-       ================================================= */
+    /* Крупные кейсы со sticky-стеком без обрезания фото */
     .cases-stack {
       display: flex;
       flex-direction: column;
@@ -752,7 +756,7 @@
       grid-template-columns: minmax(300px, 430px) 1fr;
       gap: 32px;
       align-items: center;
-      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+      transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
       will-change: transform;
     }
 
@@ -891,9 +895,7 @@
       padding-top: 4px;
     }
 
-    /* =================================================
-       КАЛЬКУЛЯТОР, РЕФЕРЕНСЫ И КОНСТРУКТОР БРИФА
-       ================================================= */
+    /* Калькулятор, референсы и конструктор брифа */
     .calc-layout {
       display: grid;
       grid-template-columns: 1.42fr 0.58fr;
@@ -960,7 +962,6 @@
       font-weight: 700;
     }
 
-    /* Формат и 6 отделов */
     .format-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1070,7 +1071,7 @@
       min-height: 76px;
     }
 
-    /* Ползунок с идеально выровненными отрезками 1..15 */
+    /* Ползунок 1..15 с точной линейкой */
     .slider-controls {
       display: flex;
       align-items: center;
@@ -1185,7 +1186,6 @@
       cursor: grab;
     }
 
-    /* Точная линейка отрезков 1..15 прямо под центром бегунка */
     .range-scale {
       position: relative;
       height: 30px;
@@ -1261,9 +1261,7 @@
       color: var(--green-dark);
     }
 
-    /* =================================================
-       НОВЫЙ РАЗДЕЛ: ПРИКРЕПЛЕНИЕ ПРИМЕРОВ / ШАБЛОНОВ
-       ================================================= */
+    /* Прикрепление примеров / шаблонов */
     .ref-dropzone {
       border: 2px dashed rgba(79, 70, 229, 0.45);
       background: linear-gradient(135deg, rgba(79, 70, 229, 0.04), rgba(22, 163, 74, 0.04));
@@ -1672,6 +1670,25 @@
       color: var(--muted);
     }
 
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--green-dark);
+    }
+
     @media (max-width: 1024px) {
       .hero-grid,
       .calc-layout,
@@ -1735,7 +1752,6 @@
         width: 100%;
       }
 
-      /* На узких экранах скрываем чётные цифры на линейке, чтобы не наезжали друг на друга */
       .scale-tick[data-even="true"] {
         display: none;
       }
@@ -1757,15 +1773,15 @@
     <nav class="rail-nav">
       <a href="#format" class="rail-dot active" data-section="format" title="Формат">01</a>
       <a href="#cases" class="rail-dot" data-section="cases" title="Работы и кейсы">02</a>
-      <a href="#refs" class="rail-dot" data-section="refs" title="Примеры и шаблоны">03</a>
-      <a href="#calc" class="rail-dot" data-section="calc" title="Расчёт и бриф">04</a>
+      <a href="#calc" class="rail-dot" data-section="calc" title="Расчёт и бриф">03</a>
+      <a href="#refs" class="rail-dot" data-section="refs" title="Примеры и шаблоны">04</a>
     </nav>
   </div>
 
   <!-- Компактная плавающая стеклянная капсула -->
   <div class="capsule-wrap" id="capsule-wrap">
     <header class="glass-capsule">
-      <a href="#format" class="brand-clean">
+      <a href="index.html" class="brand-clean">
         <span class="brand-pulse"></span>
         DeadLine
       </a>
@@ -1773,10 +1789,12 @@
       <span class="capsule-sep" aria-hidden="true"></span>
 
       <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="web.html" class="switch-link">Сайты</a>
         <a href="#format">Формат</a>
         <a href="#cases">Кейсы</a>
         <a href="#refs">Референсы</a>
-        <a href="#calc">Расчёт и бриф</a>
+        <a href="#calc">Бриф</a>
       </nav>
 
       <span class="capsule-sep" aria-hidden="true"></span>
@@ -1792,6 +1810,8 @@
 
   <!-- Мобильное меню -->
   <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html">← Вернуться на главную</a>
+    <a href="web.html" style="background: var(--blue-soft); color: var(--blue);">Перейти к сайтам и редизайну</a>
     <a href="#format" class="drawer-link">Формат работы</a>
     <a href="#cases" class="drawer-link">Работы и кейсы</a>
     <a href="#refs" class="drawer-link">Примеры желаемого результата</a>
@@ -1833,7 +1853,7 @@
           </div>
         </div>
 
-        <!-- Правый блок с Кубокотом целиком (без обрезания) -->
+        <!-- Правый блок с Кубокотом целиком -->
         <div class="hero-preview">
           <div class="preview-box" data-lightbox="Kubkot_Ser.jpeg">
             <img src="Kubkot_Ser.jpeg" alt="Глазастый кубокот 20 см — пример стиля DeadLine" />
@@ -2182,7 +2202,7 @@
             </div>
           </div>
 
-          <!-- ШАГ 3 (НОВЫЙ): Прикрепление шаблона / примеров желаемого результата -->
+          <!-- ШАГ 3: Прикрепление шаблона / примеров желаемого результата -->
           <div class="step-box accent-indigo reveal" id="refs">
             <div class="step-header">
               <div class="step-title-wrap">
@@ -2286,6 +2306,11 @@
 
   <footer>
     <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="web.html">Сайты и редизайн</a>
+        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener">Telegram @DeadlineNik</a>
+      </div>
       © 2026 DeadLine • Карточки для Ozon и Wildberries • @DeadlineNik
     </div>
   </footer>
@@ -2299,7 +2324,7 @@
     const burgerBtn = document.getElementById('burger-btn');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const railDots = document.querySelectorAll('.rail-dot');
-    const trackedSections = ['format', 'cases', 'refs', 'calc'];
+    const trackedSections = ['format', 'cases', 'calc', 'refs'];
     let lastScrollY = window.scrollY;
 
     window.addEventListener('scroll', () => {
@@ -2315,7 +2340,6 @@
       }
       lastScrollY = scrollTop;
 
-      // Подсветка активной секции на боковой направляющей
       let activeId = 'format';
       trackedSections.forEach((id) => {
         const sec = document.getElementById(id);
@@ -2327,7 +2351,6 @@
         dot.classList.toggle('active', dot.dataset.section === activeId);
       });
 
-      // Плавное сжатие предыдущих sticky-карточек на десктопе
       if (window.innerWidth > 1024) {
         const stackCards = document.querySelectorAll('.case-stack-item:not(.is-hidden)');
         stackCards.forEach((card, idx) => {
@@ -2369,11 +2392,11 @@
           entry.target.classList.remove('visible');
         }
       });
-    }, { threshold: 0.06 });
+    }, { threshold: 0.02 });
     revealEls.forEach((el) => revealObserver.observe(el));
 
     /* =================================================
-       3. ЛАЙТБОКС (РАБОТАЕТ И ДЛЯ ЗАГРУЖЕННЫХ РЕФЕРЕНСОВ)
+       3. ЛАЙТБОКС
        ================================================= */
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -2435,7 +2458,10 @@
     const uploadInput = document.getElementById('local-upload');
     const previewBar = document.getElementById('local-preview-bar');
     const previewGrid = document.getElementById('local-preview-grid');
+    const localUrls = [];
+
     document.getElementById('clear-local').addEventListener('click', () => {
+      while (localUrls.length) URL.revokeObjectURL(localUrls.pop());
       previewGrid.innerHTML = '';
       previewBar.classList.remove('has-items');
     });
@@ -2446,6 +2472,7 @@
       previewBar.classList.add('has-items');
       files.forEach((file) => {
         const url = URL.createObjectURL(file);
+        localUrls.push(url);
         const div = document.createElement('div');
         div.className = 'local-item';
         div.innerHTML = `<img src="${url}" alt="${escapeAttr(file.name)}" data-lightbox="${url}" /><span>${escapeHtml(file.name)}</span>`;
@@ -2471,7 +2498,7 @@
     }
 
     /* =================================================
-       6. ПРИКРЕПЛЕНИЕ ПРИМЕРОВ / ШАБЛОНОВ ЖЕЛАЕМОГО РЕЗУЛЬТАТА
+       6. ПРИКРЕПЛЕНИЕ ПРИМЕРОВ / ШАБЛОНОВ
        ================================================= */
     const refDropzone = document.getElementById('ref-dropzone');
     const refFileInput = document.getElementById('ref-file-input');
@@ -2482,8 +2509,8 @@
     const refsCounter = document.getElementById('refs-counter');
     const pickChips = document.querySelectorAll('.pick-chip');
 
-    const attachedRefFiles = []; // { id, name, url, note }
-    const attachedRefLinks = []; // string[]
+    const attachedRefFiles = [];
+    const attachedRefLinks = [];
     const selectedPortfolioRefs = new Set();
 
     function updateRefsCounter() {
@@ -2510,6 +2537,7 @@
           const id = btn.dataset.removeFile;
           const idx = attachedRefFiles.findIndex((f) => f.id === id);
           if (idx !== -1) {
+            URL.revokeObjectURL(attachedRefFiles[idx].url);
             attachedRefFiles.splice(idx, 1);
             renderRefFiles();
             updateRefsCounter();
@@ -2845,7 +2873,6 @@
         lines.push(`${dept.title}: ${val}`);
       });
 
-      // Блок прикреплённых примеров желаемого результата
       if (selectedPortfolioRefs.size || attachedRefLinks.length || attachedRefFiles.length) {
         lines.push('', 'ПРИМЕРЫ ЖЕЛАЕМОГО РЕЗУЛЬТАТА / ШАБЛОНЫ:');
         if (selectedPortfolioRefs.size) {
@@ -2956,7 +2983,6 @@
       briefStatus.textContent = 'Изменено вручную';
     });
 
-    // Кнопка "Хочу похожую" сразу добавляет кейс в блок Референсов и выставляет слайды
     document.querySelectorAll('.pick-reference').forEach((btn) => {
       btn.addEventListener('click', () => {
         const card = btn.closest('.case-stack-item');
@@ -2975,19 +3001,39 @@
 
     const copyBtn = document.getElementById('copy-brief');
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(briefPreview.value).then(() => {
+      const done = () => {
         const old = copyBtn.textContent;
         copyBtn.textContent = 'Бриф скопирован! Вставьте в Telegram';
         setTimeout(() => { copyBtn.textContent = old; }, 2400);
-      });
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(briefPreview.value).then(done).catch(() => {
+          briefPreview.select();
+          document.execCommand('copy');
+          done();
+        });
+      } else {
+        briefPreview.select();
+        document.execCommand('copy');
+        done();
+      }
     });
 
     function escapeAttr(str) {
-      return String(str || '').replace(/&/g, '&').replace(/"/g, '"').replace(/</g, '<');
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
     }
 
     renderStyle6();
