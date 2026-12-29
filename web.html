@@ -82,6 +82,7 @@
         writing-mode: vertical-rl; transform: rotate(180deg);
         font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 700;
         letter-spacing: 0.16em; color: rgba(15, 23, 42, 0.42); text-transform: uppercase;
+        user-select: none;
       }
       .rail-nav {
         display: flex; flex-direction: column; gap: 8px; padding: 10px 7px;
@@ -117,12 +118,13 @@
       display: inline-flex; align-items: center; gap: 9px;
       text-decoration: none; color: var(--text);
       font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -0.03em;
+      white-space: nowrap;
     }
     .brand-pulse {
       width: 9px; height: 9px; border-radius: 50%; background: var(--blue-bright);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.2);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.2); flex-shrink: 0;
     }
-    .capsule-sep { width: 1px; height: 18px; background: rgba(15, 23, 42, 0.14); }
+    .capsule-sep { width: 1px; height: 18px; background: rgba(15, 23, 42, 0.14); flex-shrink: 0; }
     .nav-links { display: flex; align-items: center; gap: 3px; }
     .nav-links a {
       text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
@@ -131,6 +133,7 @@
     }
     .nav-links a:hover, .nav-links a.active { background: rgba(15, 23, 42, 0.07); color: var(--text); }
     .nav-links a.switch-link { color: var(--green-dark); background: var(--green-soft); }
+    .nav-links a.switch-link:hover { background: #bbf7d0; color: var(--green-dark); }
 
     .burger-btn {
       display: none; width: 38px; height: 38px; border-radius: 50%;
@@ -141,6 +144,7 @@
     .mobile-drawer {
       position: fixed; top: 72px; left: 14px; right: 14px; z-index: 190;
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 24px; padding: 14px;
       box-shadow: var(--shadow-md); display: grid; gap: 8px;
       opacity: 0; transform: translateY(-12px); pointer-events: none;
@@ -171,14 +175,17 @@
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { border-color: var(--green); color: var(--green-dark); transform: translateY(-2px); }
 
-    /* Разделители */
+    /* Живые разделяющие линии */
     .section-divider { padding: 12px 0; display: flex; align-items: center; gap: 14px; }
     .divider-line {
       height: 2px; flex: 1; border-radius: 99px;
       background: linear-gradient(90deg, transparent, var(--blue-bright), var(--green), transparent);
-      transform: scaleX(0); transition: transform 0.9s var(--ease);
+      transform: scaleX(1); transform-origin: center;
+      transition: transform 0.9s var(--ease);
     }
-    .section-divider.visible .divider-line { transform: scaleX(1); }
+    html.js-anim .section-divider.will-reveal .divider-line { transform: scaleX(0); }
+    html.js-anim .section-divider.will-reveal.visible .divider-line { transform: scaleX(1); }
+
     .divider-badge {
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
       color: var(--blue); background: var(--blue-soft);
@@ -235,7 +242,7 @@
     .bar-green { background: var(--green); color: #fff; }
     .bar-lime { background: var(--lime); color: #14532d; }
 
-    /* Правая карточка Hero: техническая витрина */
+    /* Правая карточка Hero */
     .hero-panel {
       background: var(--surface); border: 2px solid rgba(29, 78, 216, 0.22);
       border-radius: var(--radius-xl); padding: 24px;
@@ -271,9 +278,7 @@
     .section-title { font-size: clamp(22px, 2.8vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
     .section-sub { color: var(--muted); max-width: 700px; font-size: 15px; }
 
-    /* =================================================
-       ИНТЕРАКТИВНОЕ «БЫЛО / СТАЛО»
-       ================================================= */
+    /* Интерактивное «Было / Стало» */
     .ba-wrapper {
       background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl);
       padding: 24px; box-shadow: var(--shadow-sm);
@@ -287,12 +292,10 @@
       position: absolute; inset: 0; width: 100%; height: 100%; padding: 28px 32px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    /* Нижний слой: ПОСЛЕ (редизайн DeadLine) */
     .ba-after {
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
       color: var(--text);
     }
-    /* Верхний слой: ДО (устаревший сайт) — обрезается по --pos */
     .ba-before {
       background: #e5e7eb;
       clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
@@ -308,7 +311,6 @@
     .ba-tag-before { left: 16px; background: #dc2626; color: #fff; }
     .ba-tag-after { right: 16px; background: var(--green); color: #fff; }
 
-    /* Старый перегруженный макет (ДО) */
     .old-site-box {
       margin-top: 38px; background: #fef9c3; border: 3px double #991b1b; padding: 18px;
       flex: 1; display: flex; flex-direction: column; justify-content: space-between;
@@ -323,7 +325,6 @@
       padding: 7px 14px; border: 2px outset #fca5a5; font-size: 12px; font-weight: 700;
     }
 
-    /* Современный редизайн (ПОСЛЕ) */
     .new-site-box {
       margin-top: 38px; background: #fff; border: 1.5px solid var(--border);
       border-radius: 20px; padding: 24px; flex: 1;
@@ -343,7 +344,6 @@
     .new-metric-card strong { display: block; font-size: 14px; color: var(--blue); }
     .new-metric-card span { font-size: 12px; color: var(--muted); }
 
-    /* Ручка-шторка */
     .ba-divider {
       position: absolute; top: 0; bottom: 0; left: var(--pos, 50%);
       width: 3px; background: var(--text); z-index: 20; transform: translateX(-50%);
@@ -367,9 +367,7 @@
     .ba-benefit strong { display: block; font-size: 14px; margin-bottom: 4px; }
     .ba-benefit span { font-size: 13px; color: var(--muted); }
 
-    /* =================================================
-       ТАРИФЫ И «ЗА ЧТО ВЫ ПЛАТИТЕ»
-       ================================================= */
+    /* Тарифы и «За что вы платите» */
     .tariffs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 22px; }
     .tariff-card {
       background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-xl);
@@ -394,7 +392,6 @@
     .tariff-list li { display: flex; gap: 9px; align-items: flex-start; }
     .tariff-list li::before { content: "✓"; color: var(--green); font-weight: 800; flex-shrink: 0; }
 
-    /* Расшифровка стоимости */
     .value-bar {
       background: var(--surface); border: 2px solid rgba(22, 163, 74, 0.35); border-radius: var(--radius-lg);
       padding: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
@@ -406,9 +403,7 @@
       color: var(--green-dark); margin-bottom: 6px; display: block;
     }
 
-    /* =================================================
-       ЧТО ТРЕБУЕТСЯ ОТ КЛИЕНТА
-       ================================================= */
+    /* Что требуется от клиента */
     .client-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .client-card {
       background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--blue-bright);
@@ -428,9 +423,7 @@
       background: var(--green-soft); padding: 7px 10px; border-radius: 10px; display: block;
     }
 
-    /* =================================================
-       ХОД РАБОТЫ: 6 ПРОЗРАЧНЫХ ЭТАПОВ
-       ================================================= */
+    /* Ход работы: 6 этапов */
     .stages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .stage-card {
       background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg);
@@ -455,9 +448,7 @@
     }
     .stage-result strong { color: var(--green-dark); }
 
-    /* =================================================
-       КАЛЬКУЛЯТОР И КОНСТРУКТОР БРИФА ПОД САЙТЫ
-       ================================================= */
+    /* Калькулятор и конструктор брифа под сайты */
     .calc-layout { display: grid; grid-template-columns: 1.42fr 0.58fr; gap: 24px; align-items: start; }
     .calc-steps-col { display: flex; flex-direction: column; gap: 20px; }
 
@@ -541,6 +532,7 @@
     .preset-chip {
       padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border);
       background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease;
     }
     .preset-chip.active, .preset-chip:hover { border-color: var(--blue-bright); background: var(--blue-soft); color: var(--blue); }
 
@@ -616,8 +608,9 @@
     .ref-links-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .ref-link-chip {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-      background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600;
+      background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600; max-width: 100%;
     }
+    .ref-link-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
     .ref-link-chip button { border: none; background: none; color: inherit; font-size: 15px; cursor: pointer; }
 
     /* Конструктор блоков сайта */
@@ -666,13 +659,30 @@
     }
     #brief-preview:focus { outline: none; border-color: var(--blue-bright); }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s var(--ease); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Безопасная анимация: всё видно по умолчанию, прячутся только блоки ниже экрана при активном JS */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s ease, transform 0.6s var(--ease);
+    }
+    html.js-anim .reveal.will-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    html.js-anim .reveal.will-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     footer {
       padding: 36px 0 54px; border-top: 1.5px solid var(--border);
       text-align: center; font-size: 13px; color: var(--muted);
     }
+    .footer-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 10px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
+    .footer-links a:hover { color: var(--blue-bright); }
 
     @media (max-width: 1100px) {
       .hero-grid, .tariffs-grid, .value-bar, .client-grid, .stages-grid, .calc-layout { grid-template-columns: 1fr; }
@@ -745,11 +755,13 @@
     <a href="#client" class="drawer-link">Что требуется от вас</a>
     <a href="#stages" class="drawer-link">Весь ход работы (6 этапов)</a>
     <a href="#calc" class="drawer-link">Калькулятор и бриф</a>
+    <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener" style="background: var(--blue-soft); color: var(--blue);">Telegram-канал @DeadLineFL →</a>
+    <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" style="background: var(--green-soft); color: var(--green-dark);">Написать в личку @DeadlineNik →</a>
   </div>
 
   <main class="container">
-    <!-- БЛОК 1: Hero -->
-    <section class="hero reveal" id="top">
+    <!-- БЛОК 1: Hero (всегда виден сразу, без задержки) -->
+    <section class="hero" id="top">
       <div class="hero-grid">
         <div class="hero-left">
           <div class="hero-card">
@@ -968,7 +980,6 @@
         </article>
       </div>
 
-      <!-- Прозрачная расшифровка, из чего складывается оплата -->
       <div class="value-bar reveal">
         <div class="value-item">
           <span class="value-pct">25% • Смыслы и прототип</span>
@@ -1141,7 +1152,7 @@
     <section id="calc">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">Расчёт проекта • @DeadlineNik</div>
+          <div class="section-kicker">Расчёт проекта • Личка @DeadlineNik</div>
           <h2 class="section-title">Расчёт и бриф на сайт</h2>
           <p class="section-sub">Выберите формат, количество экранов/блоков, нужные функции и прикрепите референсы — структурированный бриф и ориентировочная смета соберутся автоматически.</p>
         </div>
@@ -1335,13 +1346,19 @@
   </main>
 
   <footer>
-    <div class="container">© 2026 DeadLine • Дизайн, редизайн и разработка сайтов • @DeadlineNik</div>
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="cards.html">Карточки Ozon / WB</a>
+        <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener">Канал @DeadLineFL</a>
+        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener">Личка @DeadlineNik</a>
+      </div>
+      © 2026 DeadLine • Дизайн, редизайн и разработка сайтов • Канал @DeadLineFL
+    </div>
   </footer>
 
   <script>
-    /* =================================================
-       1. СКРОЛЛ, КАПСУЛА, БОКОВАЯ НАВИГАЦИЯ И МЕНЮ
-       ================================================= */
+    /* 1. Скролл, капсула, боковая навигация и мобильное меню */
     const progressBar = document.getElementById('scroll-progress');
     const capsuleWrap = document.getElementById('capsule-wrap');
     const burgerBtn = document.getElementById('burger-btn');
@@ -1381,17 +1398,27 @@
       });
     });
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-        else if (entry.boundingClientRect.top > window.innerHeight * 0.9) entry.target.classList.remove('visible');
-      });
-    }, { threshold: 0.06 });
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    /* 2. Безопасная анимация появления (только для блоков ниже экрана) */
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-anim');
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01 });
 
-    /* =================================================
-       2. ИНТЕРАКТИВНЫЙ СЛАЙДЕР «БЫЛО / СТАЛО»
-       ================================================= */
+      document.querySelectorAll('.reveal').forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
+          el.classList.add('will-reveal');
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    /* 3. Интерактивный слайдер «Было / Стало» */
     const baStage = document.getElementById('ba-stage');
     const baDivider = document.getElementById('ba-divider');
     let draggingBA = false;
@@ -1415,9 +1442,7 @@
       if (!draggingBA) updateBAPosition(e.clientX);
     });
 
-    /* =================================================
-       3. ТОЧНАЯ ЛИНЕЙКА ОТРЕЗКОВ 3..12
-       ================================================= */
+    /* 4. Точная линейка отрезков 3..12 */
     const rangeScale = document.getElementById('range-scale');
     for (let n = 3; n <= 12; n++) {
       const btn = document.createElement('button');
@@ -1430,9 +1455,7 @@
       rangeScale.appendChild(btn);
     }
 
-    /* =================================================
-       4. РЕФЕРЕНСЫ И ТЕКУЩИЙ САЙТ
-       ================================================= */
+    /* 5. Референсы и текущий сайт */
     const currentSiteInput = document.getElementById('current-site-url');
     const refDropzone = document.getElementById('ref-dropzone');
     const refFileInput = document.getElementById('ref-file-input');
@@ -1465,7 +1488,12 @@
       refUploadedGrid.querySelectorAll('[data-remove-file]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = attachedRefFiles.findIndex((f) => f.id === btn.dataset.removeFile);
-          if (idx !== -1) { attachedRefFiles.splice(idx, 1); renderRefFiles(); updateRefsCounter(); }
+          if (idx !== -1) {
+            URL.revokeObjectURL(attachedRefFiles[idx].url);
+            attachedRefFiles.splice(idx, 1);
+            renderRefFiles();
+            updateRefsCounter();
+          }
         });
       });
 
@@ -1499,7 +1527,7 @@
     function renderRefLinks() {
       refLinksList.innerHTML = attachedRefLinks.map((url, idx) => `
         <span class="ref-link-chip">
-          <span>${escapeHtml(url)}</span>
+          <span title="${escapeAttr(url)}">${escapeHtml(url)}</span>
           <button type="button" data-remove-link="${idx}" aria-label="Удалить">×</button>
         </span>
       `).join('');
@@ -1524,9 +1552,7 @@
     refLinkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pushRefLink(); } });
     currentSiteInput.addEventListener('input', () => { manualBriefEdited = false; updateBriefPreview(); });
 
-    /* =================================================
-       5. 6 ПАРАМЕТРОВ ПРОЕКТА, КАЛЬКУЛЯТОР И КОНСТРУКТОР БЛОКОВ
-       ================================================= */
+    /* 6. 6 параметров проекта, калькулятор и конструктор блоков */
     const projectParams = [
       { id: 'niche', title: '1. Ниша и задача', hint: 'Что продаёте?', placeholder: 'Например: автосервис в Липецке, нужны заявки на ремонт' },
       { id: 'goal', title: '2. Главная цель', hint: 'Действие клиента', placeholder: 'Заявка в Telegram, звонок, запись или просмотр прайса' },
@@ -1777,15 +1803,37 @@
 
     const copyBtn = document.getElementById('copy-brief');
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(briefPreview.value).then(() => {
+      const done = () => {
         const old = copyBtn.textContent;
         copyBtn.textContent = 'Бриф скопирован! Вставьте в Telegram';
         setTimeout(() => { copyBtn.textContent = old; }, 2400);
-      });
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(briefPreview.value).then(done).catch(() => {
+          briefPreview.select();
+          document.execCommand('copy');
+          done();
+        });
+      } else {
+        briefPreview.select();
+        document.execCommand('copy');
+        done();
+      }
     });
 
-    function escapeAttr(str) { return String(str || '').replace(/&/g, '&').replace(/"/g, '"').replace(/</g, '<'); }
-    function escapeHtml(str) { return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>'); }
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+    }
 
     renderParams();
     updateCalc(true);
