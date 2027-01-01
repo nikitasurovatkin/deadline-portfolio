@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DeadLine • Карточки Ozon/WB и разработка сайтов</title>
-  <meta name="description" content="DeadLine — студия упаковки для маркетплейсов и веб-разработки. Карточки Ozon/WB, редизайн и создание сайтов с нуля." />
+  <title>DeadLine • Карточки Ozon/WB, сайты и Telegram-боты для заявок</title>
+  <meta name="description" content="DeadLine — студия упаковки и автоматизации: карточки Ozon/WB, сайты и редизайн под ключ, Telegram-боты для заявок и их интеграция с сайтом." />
   <meta name="theme-color" content="#16a34a" />
 
   <!-- Open Graph для превью в мессенджерах -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DeadLine • Карточки Ozon/WB и разработка сайтов" />
-  <meta property="og:description" content="Студия упаковки для маркетплейсов и веб-разработки. Карточки Ozon/WB от 425 ₽, сайты и редизайн под ключ на чистом коде без подписок." />
-  <meta property="og:image" content="Kubkot_Ser.jpeg" />
+  <meta property="og:title" content="DeadLine • Карточки Ozon/WB, сайты и Telegram-боты" />
+  <meta property="og:description" content="Студия упаковки и автоматизации для бизнеса. Карточки Ozon/WB от 425 ₽, сайты под ключ от 6 000 ₽ и Telegram-боты для приёма заявок от 3 500 ₽." />
+  <meta property="og:image" content="https://nikitasurovatkin.github.io/deadline-portfolio/Kubkot_Ser.jpeg" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2314368a'/%3E%3Ccircle cx='48' cy='16' r='8' fill='%2316a34a'/%3E%3Ctext x='12' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EDL%3C/text%3E%3C/svg%3E" />
@@ -36,7 +36,10 @@
       --blue: #14368a;
       --blue-bright: #1d4ed8;
       --blue-soft: #dbeafe;
+
       --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
 
       --radius-xl: 30px;
       --radius-lg: 24px;
@@ -56,9 +59,10 @@
       background-image:
         radial-gradient(circle at 8% 12%, rgba(22, 163, 74, 0.11), transparent 34%),
         radial-gradient(circle at 92% 16%, rgba(29, 78, 216, 0.10), transparent 36%),
+        radial-gradient(circle at 52% 48%, rgba(13, 148, 136, 0.07), transparent 40%),
         linear-gradient(rgba(15, 23, 42, 0.028) 1px, transparent 1px),
         linear-gradient(90deg, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 52px 52px, 52px 52px;
       color: var(--text);
       line-height: 1.55;
       overflow-x: clip;
@@ -75,7 +79,7 @@
 
     .scroll-progress {
       position: fixed; top: 0; left: 0; width: 0%; height: 3px;
-      background: linear-gradient(90deg, var(--blue-bright), var(--green), #84cc16);
+      background: linear-gradient(90deg, var(--blue-bright), var(--teal), var(--green), #84cc16);
       z-index: 300; transition: width 0.08s linear;
     }
 
@@ -169,6 +173,8 @@
     .btn-green:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28); }
     .btn-blue { background: var(--blue-bright); color: #fff; }
     .btn-blue:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(13, 148, 136, 0.30); }
     .btn-dark { background: var(--text); color: #fff; }
     .btn-dark:hover { background: #1e293b; transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
@@ -233,7 +239,7 @@
     .section-divider { padding: 18px 0; display: flex; align-items: center; gap: 14px; }
     .divider-line {
       height: 2px; flex: 1; border-radius: 99px;
-      background: linear-gradient(90deg, transparent, var(--green), var(--blue-bright), transparent);
+      background: linear-gradient(90deg, transparent, var(--green), var(--teal), var(--blue-bright), transparent);
       transform: scaleX(1); transform-origin: center;
       transition: transform 0.9s var(--ease);
     }
@@ -246,28 +252,29 @@
       border: 1px solid rgba(22, 163, 74, 0.25); padding: 5px 14px; border-radius: 999px; white-space: nowrap;
     }
 
-    /* ДВЕ ГЛАВНЫЕ КАРТОЧКИ ВЫБОРА НАПРАВЛЕНИЯ */
+    /* ТРИ ГЛАВНЫЕ КАРТОЧКИ ВЫБОРА НАПРАВЛЕНИЯ */
     .directions-section { padding: 14px 0 42px; }
-    .directions-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    .directions-head { text-align: center; max-width: 740px; margin: 0 auto 28px; }
     .directions-head h2 { font-size: clamp(22px, 2.6vw, 32px); margin-bottom: 8px; }
     .directions-head p { color: var(--muted); font-size: 15px; }
 
     .directions-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch;
     }
 
     .dir-card {
       background: var(--surface);
       border-radius: var(--radius-xl);
-      padding: 28px;
+      padding: 26px;
       border: 2px solid var(--border);
       box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
       transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
     }
 
     .dir-card.cards-dir:hover { border-color: var(--green); transform: translateY(-6px); box-shadow: var(--shadow-md); }
     .dir-card.web-dir:hover { border-color: var(--blue-bright); transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .dir-card.bots-dir:hover { border-color: var(--teal); transform: translateY(-6px); box-shadow: var(--shadow-md); }
 
     .dir-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .dir-pill-green {
@@ -278,9 +285,13 @@
       padding: 6px 13px; border-radius: 999px; background: var(--blue-soft); color: var(--blue);
       font-size: 12px; font-weight: 700;
     }
-    .dir-price { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
+    .dir-pill-teal {
+      padding: 6px 13px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark);
+      font-size: 12px; font-weight: 700;
+    }
+    .dir-price { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); }
 
-    .dir-title { font-size: clamp(20px, 2vw, 26px); font-weight: 800; line-height: 1.2; margin: 12px 0 8px; }
+    .dir-title { font-size: clamp(18px, 1.65vw, 23px); font-weight: 800; line-height: 1.22; margin: 12px 0 8px; }
     .dir-desc { font-size: 14px; color: var(--muted); }
 
     /* Превью для карточек */
@@ -288,9 +299,9 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      height: 270px;
+      padding: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      height: 235px;
     }
     .dir-visual-cards .mini-img {
       background: #fff; border-radius: 14px; padding: 6px;
@@ -307,57 +318,114 @@
     .dir-visual-web {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      height: 270px;
-      display: flex; flex-direction: column; gap: 12px;
+      padding: 14px;
+      height: 235px;
+      display: flex; flex-direction: column; gap: 10px;
       position: relative; overflow: hidden;
       border: 1px solid rgba(29, 78, 216, 0.3);
     }
     .mock-browser-bar {
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .mock-dots { display: flex; gap: 6px; }
-    .mock-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); display: block; }
+    .mock-dots { display: flex; gap: 5px; }
+    .mock-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); display: block; }
     .mock-dots i:first-child { background: #ef4444; }
     .mock-dots i:nth-child(2) { background: #f59e0b; }
     .mock-dots i:nth-child(3) { background: #22c55e; }
     .mock-url {
-      font-size: 11px; color: rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.08); padding: 3px 12px; border-radius: 999px;
+      font-size: 10px; color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.08); padding: 3px 10px; border-radius: 999px;
     }
-    .mock-body { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px; flex: 1; }
+    .mock-body { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; flex: 1; }
     .mock-hero {
       background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
-      border-radius: 14px; padding: 14px; color: #fff;
+      border-radius: 14px; padding: 12px; color: #fff;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .mock-hero strong { font-family: 'Unbounded', sans-serif; font-size: 13px; line-height: 1.25; }
-    .mock-hero span { font-size: 11px; color: var(--lime); font-weight: 600; }
+    .mock-hero strong { font-family: 'Unbounded', sans-serif; font-size: 12px; line-height: 1.25; }
+    .mock-hero span { font-size: 10px; color: var(--lime); font-weight: 600; }
     .mock-cta-row { display: flex; gap: 6px; }
     .mock-pill-btn {
-      font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
       background: var(--green); color: #fff;
     }
     .mock-side { display: flex; flex-direction: column; gap: 8px; }
     .mock-widget {
       flex: 1; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px; padding: 10px; color: #fff;
+      border-radius: 12px; padding: 9px; color: #fff;
       display: flex; flex-direction: column; justify-content: center;
     }
-    .mock-widget strong { font-size: 12px; color: var(--lime); }
+    .mock-widget strong { font-size: 11px; color: var(--lime); }
     .mock-widget span { font-size: 10px; color: rgba(255, 255, 255, 0.75); }
+
+    /* Превью для Telegram-ботов и интеграции с сайтом */
+    .dir-visual-bots {
+      background: linear-gradient(135deg, #0b192c 0%, #0f2e3a 100%);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      height: 235px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(13, 148, 136, 0.38);
+      color: #fff;
+    }
+    .bot-mock-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .bot-mock-id {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; color: #fff;
+    }
+    .bot-mock-ava {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal) 0%, #38bdf8 100%);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #fff;
+    }
+    .bot-mock-badge {
+      font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(20, 184, 166, 0.22); color: #99f6e4;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    .bot-mock-msg {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px 14px 14px 4px;
+      padding: 10px 12px;
+      font-size: 11px; line-height: 1.4;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .bot-mock-msg strong { color: #5eead4; display: block; margin-bottom: 3px; font-size: 11px; }
+    .bot-mock-btns {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .bot-mock-btn {
+      background: rgba(13, 148, 136, 0.24);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 10px; padding: 6px 8px;
+      text-align: center; font-size: 10px; font-weight: 700; color: #ccfbf1;
+    }
+    .bot-mock-sync {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 10px; color: rgba(255, 255, 255, 0.72);
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 10px; padding: 6px 10px;
+    }
+    .bot-mock-sync b { color: var(--lime); }
 
     .dir-list {
       list-style: none; display: grid; gap: 9px;
       padding: 16px 0; border-top: 1.5px dashed var(--border); border-bottom: 1.5px dashed var(--border);
-      font-size: 14px;
+      font-size: 13.5px;
     }
-    .dir-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--text); }
+    .dir-list li { display: flex; align-items: flex-start; gap: 9px; color: var(--text); }
     .dir-list li::before {
       content: "✓"; color: var(--green); font-weight: 800; flex-shrink: 0;
     }
     .web-dir .dir-list li::before { color: var(--blue-bright); }
+    .bots-dir .dir-list li::before { color: var(--teal); }
 
     .dir-actions { display: grid; gap: 10px; }
 
@@ -411,7 +479,7 @@
     .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
     .footer-links a:hover { color: var(--green-dark); }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1120px) {
       .profile-banner, .directions-grid, .trust-grid { grid-template-columns: 1fr; }
       .nav-links, .capsule-sep { display: none; }
       .burger-btn { display: inline-flex; }
@@ -435,7 +503,7 @@
 
   <div class="side-rail-left" aria-hidden="true">
     <div class="rail-line"></div>
-    <span class="rail-text">DeadLine • Дизайн и Веб</span>
+    <span class="rail-text">DeadLine • Дизайн, Веб и Боты</span>
     <div class="rail-line"></div>
   </div>
   <div class="side-rail-right" aria-hidden="true">
@@ -456,6 +524,7 @@
         <a href="index.html" class="current-page" aria-current="page">Главная</a>
         <a href="cards.html">Карточки Ozon / WB</a>
         <a href="web.html">Сайты и редизайн</a>
+        <a href="bots.html">Telegram-боты</a>
       </nav>
       <span class="capsule-sep" aria-hidden="true"></span>
       <div style="display:flex; align-items:center; gap:8px;">
@@ -476,6 +545,7 @@
     <a href="index.html" aria-current="page">Главная — выбор направления</a>
     <a href="cards.html" style="background: var(--green-soft); color: var(--green-dark);">Карточки Ozon / Wildberries</a>
     <a href="web.html" style="background: var(--blue-soft); color: var(--blue);">Сайты и редизайн под ключ</a>
+    <a href="bots.html" style="background: var(--teal-soft); color: var(--teal-dark);">Telegram-боты для заявок и сайта</a>
     <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener" style="background: var(--blue-soft); color: var(--blue);">Telegram-канал @DeadLineFL →</a>
     <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" style="background: var(--green-soft); color: var(--green-dark);">Написать в личку @DeadlineNik →</a>
   </nav>
@@ -491,17 +561,17 @@
             <span class="tag-pill">Без воды и лишних переплат</span>
           </div>
           <h1 class="hub-title">
-            Упаковка, которая <span>продаёт</span>: карточки маркетплейсов и сайты под ключ
+            Упаковка и автоматизация, которые <span>продают</span>: карточки, сайты и Telegram-боты
           </h1>
           <p class="hub-desc">
-            Привет! Я Никита, основатель <strong>DeadLine</strong>. Лично делаю инфографику и карточки товаров для Ozon и Wildberries, а вместе с напарником мы разрабатываем и обновляем сайты для бизнеса — быстро, понятно и с прозрачными этапами работы.
+            Привет! Я Никита, основатель <strong>DeadLine</strong>. Лично делаю инфографику и карточки товаров для Ozon и Wildberries, а вместе с напарником мы разрабатываем сайты и Telegram-ботов для приёма заявок — с интеграцией прямо в ваш сайт, быстро и с прозрачными этапами работы.
           </p>
         </div>
 
         <div class="profile-stats">
           <div class="stat-tile">
-            <strong>2 ветки</strong>
-            <span>Отдельный подход для селлеров и для веб-клиентов</span>
+            <strong>3 ветки</strong>
+            <span>Карточки маркетплейсов, сайты и Telegram-боты под заявки</span>
           </div>
           <div class="stat-tile">
             <strong>1–7 дней</strong>
@@ -509,7 +579,7 @@
           </div>
           <div class="stat-tile">
             <strong>0 ₽/мес</strong>
-            <span>Сайты на чистом коде без подписок на конструкторы</span>
+            <span>Чистый код без обязательных подписок на конструкторы</span>
           </div>
           <div class="stat-tile">
             <strong>Чек НПД</strong>
@@ -529,7 +599,7 @@
     <section class="directions-section">
       <div class="directions-head reveal">
         <h2>С чего начнём?</h2>
-        <p>У каждого направления — своё портфолио, понятный разбор процесса и интерактивный калькулятор брифа.</p>
+        <p>У каждого направления — свой живой пример, понятный разбор процесса и интерактивный калькулятор брифа.</p>
       </div>
 
       <div class="directions-grid">
@@ -613,6 +683,51 @@
             <a href="web.html" class="btn btn-blue" style="width: 100%;">Перейти к сайтам и редизайну →</a>
           </div>
         </article>
+
+        <!-- Направление 3: Telegram-боты для заявок и интеграция с сайтом -->
+        <article class="dir-card bots-dir reveal">
+          <div>
+            <div class="dir-top">
+              <span class="dir-pill-teal">Заявки 24/7 • Сайт + TG</span>
+              <span class="dir-price">от 3 500 ₽</span>
+            </div>
+            <h3 class="dir-title">Telegram-боты для заявок и заказов</h3>
+            <p class="dir-desc">Боты, которые сами собирают заказ по шагам кнопками, и прямая привязка к вашему сайту — чтобы заявки прилетали в Telegram за секунду.</p>
+          </div>
+
+          <div class="dir-visual-bots" aria-hidden="true">
+            <div class="bot-mock-top">
+              <span class="bot-mock-id">
+                <span class="bot-mock-ava">TG</span>
+                @OrderHelper_Bot
+              </span>
+              <span class="bot-mock-badge">Сайт ↔ Бот</span>
+            </div>
+            <div class="bot-mock-msg">
+              <strong>Новая заявка №104 (с сайта)</strong>
+              Услуга: Расчёт под ключ • Срок: 2–3 дня<br />
+              Контакт: @client_name • Готов обсудить
+            </div>
+            <div class="bot-mock-btns">
+              <span class="bot-mock-btn">✓ Взять в работу</span>
+              <span class="bot-mock-btn">Открыть в таблице</span>
+            </div>
+            <div class="bot-mock-sync">
+              <span>Приём заказов без потерь</span>
+              <b>24/7 • 0.5 сек</b>
+            </div>
+          </div>
+
+          <ul class="dir-list">
+            <li>Живой симулятор бота и связки «Сайт → Telegram» прямо на странице</li>
+            <li>Интеграция с формами сайта, квизы, мини-каталоги и Google Таблицы</li>
+            <li>Калькулятор сценария + конструктор шагов бота и готовый бриф</li>
+          </ul>
+
+          <div class="dir-actions">
+            <a href="bots.html" class="btn btn-teal" style="width: 100%;">Перейти к Telegram-ботам →</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -632,19 +747,19 @@
         <div class="trust-card">
           <span class="trust-num">02 • Скорость и связь</span>
           <h3>Показываем промежуточные этапы</h3>
-          <p>Не пропадаем на неделю: показываем прототип и тестовую ссылку на каждом шаге, чтобы правки вносились быстро и без боли.</p>
+          <p>Не пропадаем на неделю: показываем прототип, тестового бота и рабочую ссылку на каждом шаге, чтобы правки вносились быстро и без боли.</p>
         </div>
         <div class="trust-card">
           <span class="trust-num">03 • Под ключ</span>
           <h3>Доводим проект до реального запуска</h3>
-          <p>Готовые карточки сразу проходят требования Ozon/WB, а сайты передаём с подключённым доменом, HTTPS и приёмом заявок.</p>
+          <p>Карточки проходят требования Ozon/WB, сайты запускаем с доменом и HTTPS, а Telegram-ботов связываем с сайтом и передаём с понятной инструкцией.</p>
         </div>
       </div>
 
       <div class="tg-banner reveal">
         <div>
           <h3>Следите за разборами «Было / Стало» в Telegram</h3>
-          <p>В канале <strong>@DeadLineFL</strong> выкладываем свежие карточки, редизайны сайтов и полезные советы по упаковке. А если хотите сразу обсудить задачу — пишите в личку <strong>@DeadlineNik</strong>.</p>
+          <p>В канале <strong>@DeadLineFL</strong> выкладываем свежие карточки, редизайны сайтов, сценарии Telegram-ботов и полезные советы по упаковке. А если хотите сразу обсудить задачу — пишите в личку <strong>@DeadlineNik</strong>.</p>
         </div>
         <div class="tg-actions">
           <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener" class="btn btn-dark">Канал @DeadLineFL →</a>
@@ -659,10 +774,11 @@
       <div class="footer-links">
         <a href="cards.html">Карточки Ozon / WB</a>
         <a href="web.html">Сайты и редизайн</a>
+        <a href="bots.html">Telegram-боты</a>
         <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener">Канал @DeadLineFL</a>
         <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener">Личка @DeadlineNik</a>
       </div>
-      © 2026 DeadLine • Карточки Ozon/WB и разработка сайтов • Канал @DeadLineFL
+      © 2026 DeadLine • Карточки Ozon/WB, сайты и Telegram-боты • Канал @DeadLineFL
     </div>
   </footer>
 
@@ -695,7 +811,7 @@
     }, { passive: true });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1024 && mobileDrawer.classList.contains('open')) {
+      if (window.innerWidth > 1120 && mobileDrawer.classList.contains('open')) {
         setMobileDrawerOpen(false);
       }
     }, { passive: true });
