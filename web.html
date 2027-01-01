@@ -37,6 +37,8 @@
       --blue-soft: #dbeafe;
 
       --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
       --amber: #d97706;
       --indigo: #4f46e5;
 
@@ -151,6 +153,9 @@
     .nav-links a.current-page { color: var(--blue); background: var(--blue-soft); }
     .nav-links a.switch-link { color: var(--green-dark); background: var(--green-soft); }
     .nav-links a.switch-link:hover { background: #bbf7d0; color: var(--green-dark); }
+
+    .nav-links a.switch-teal { color: var(--teal-dark); background: var(--teal-soft); }
+    .nav-links a.switch-teal:hover { background: #99f6e4; color: var(--teal-dark); }
 
     .burger-btn {
       display: none; width: 38px; height: 38px; border-radius: 50%;
@@ -780,15 +785,16 @@
       <nav class="nav-links" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <a href="web.html" class="current-page" aria-current="page">Сайты</a>
-        <a href="cards.html" class="switch-link">Карточки Ozon/WB</a>
+        <a href="cards.html" class="switch-link">Карточки</a>
+        <a href="bots.html" class="switch-teal">Telegram-боты</a>
         <a href="#compare" data-nav-section="compare">Было / Стало</a>
         <a href="#tariffs" data-nav-section="tariffs">Тарифы</a>
         <a href="#stages" data-nav-section="stages">Этапы</a>
-        <a href="#calc" data-nav-section="calc">Расчёт и бриф</a>
+        <a href="#calc" data-nav-section="calc">Бриф</a>
       </nav>
       <span class="capsule-sep" aria-hidden="true"></span>
       <div style="display:flex; align-items:center; gap:8px;">
-        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-green btn-sm">Написать DeadLine</a>
+        <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener" class="btn btn-blue btn-sm">Написать DeadLine</a>
         <button
           type="button"
           class="burger-btn"
@@ -804,6 +810,7 @@
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Мобильное меню">
     <a href="index.html">← Вернуться на главную</a>
     <a href="cards.html" style="background: var(--green-soft); color: var(--green-dark);">Перейти к карточкам Ozon / WB</a>
+    <a href="bots.html" style="background: var(--teal-soft); color: var(--teal-dark);">Перейти к Telegram-ботам</a>
     <a href="#compare">Пример «Было / Стало»</a>
     <a href="#tariffs">Тарифы и что входит</a>
     <a href="#client">Что требуется от вас</a>
@@ -1416,6 +1423,7 @@
       <div class="footer-links">
         <a href="index.html">Главная</a>
         <a href="cards.html">Карточки Ozon / WB</a>
+        <a href="bots.html">Telegram-боты</a>
         <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener">Канал @DeadLineFL</a>
         <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener">Личка @DeadlineNik</a>
       </div>

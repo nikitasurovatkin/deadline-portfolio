@@ -14,7 +14,7 @@
   <meta property="og:image" content="Kubkot_Ser.jpeg" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2314368a'/%3E%3Ccircle cx='48' cy='16' r='8' fill='%2316a34a'/%3E%3Ctext x='12' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EDL%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2316a34a'/%3E%3Ccircle cx='48' cy='16' r='8' fill='%23d9f99d'/%3E%3Ctext x='12' y='44' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EDL%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,6 +38,8 @@
       --blue-soft: #dbeafe;
 
       --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
       --amber: #d97706;
       --indigo: #4f46e5;
 
@@ -285,6 +287,9 @@
       align-items: center;
       gap: 8px;
     }
+
+    .nav-links a.switch-teal { color: var(--teal-dark); background: var(--teal-soft); }
+    .nav-links a.switch-teal:hover { background: #99f6e4; color: var(--teal-dark); }
 
     .burger-btn {
       display: none;
@@ -1468,6 +1473,7 @@
         <a href="index.html">Главная</a>
         <a href="cards.html" class="current-page" aria-current="page">Карточки</a>
         <a href="web.html" class="switch-link">Сайты</a>
+        <a href="bots.html" class="switch-teal">Telegram-боты</a>
         <a href="#format" data-nav-section="format" class="active">Формат</a>
         <a href="#cases" data-nav-section="cases">Кейсы</a>
         <a href="#calc" data-nav-section="calc">Бриф</a>
@@ -1496,6 +1502,7 @@
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Мобильное меню">
     <a href="index.html">← Вернуться на главную</a>
     <a href="web.html" style="background: var(--blue-soft); color: var(--blue);">Перейти к сайтам и редизайну</a>
+    <a href="bots.html" style="background: var(--teal-soft); color: var(--teal-dark);">Перейти к Telegram-ботам</a>
     <a href="#format">Формат работы</a>
     <a href="#cases">Работы и кейсы</a>
     <a href="#calc">Расчёт и бриф</a>
@@ -1998,6 +2005,7 @@
       <div class="footer-links">
         <a href="index.html">Главная</a>
         <a href="web.html">Сайты и редизайн</a>
+        <a href="bots.html">Telegram-боты</a>
         <a href="https://t.me/DeadLineFL" target="_blank" rel="noopener">Канал @DeadLineFL</a>
         <a href="https://t.me/DeadlineNik" target="_blank" rel="noopener">Личка @DeadlineNik</a>
       </div>

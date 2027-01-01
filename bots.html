@@ -103,15 +103,15 @@
       }
       .rail-nav {
         display: flex; flex-direction: column; gap: 8px; padding: 10px 7px;
-        border-radius: 999px; background: rgba(255, 255, 255, 0.72);
-        backdrop-filter: blur(12px); border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 999px; background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.82); box-shadow: var(--shadow-sm);
       }
       .rail-dot {
-        width: 9px; height: 9px; border-radius: 50%;
-        background: rgba(15, 23, 42, 0.2); display: block;
-        transition: transform 0.25s ease, background 0.25s ease;
+        width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+        text-decoration: none; font-family: 'Unbounded', sans-serif; font-size: 10px;
+        font-weight: 700; color: var(--muted); transition: all 0.25s var(--ease);
       }
-      .rail-dot.active { background: var(--teal); transform: scale(1.35); }
+      .rail-dot:hover, .rail-dot.active { background: var(--teal); color: #fff; transform: scale(1.08); }
     }
 
     /* Стеклянная капсула навигации */
@@ -765,15 +765,15 @@
     <span class="rail-text">DeadLine • Telegram-боты</span>
     <div class="rail-line"></div>
   </div>
-  <div class="side-rail-right" aria-hidden="true">
-    <div class="rail-nav">
-      <a href="#top" class="rail-dot active" data-section="top" title="Наверх"></a>
-      <a href="#demo" class="rail-dot" data-section="demo" title="Живой симулятор"></a>
-      <a href="#integration" class="rail-dot" data-section="integration" title="Интеграция с сайтом"></a>
-      <a href="#scenarios" class="rail-dot" data-section="scenarios" title="Сценарии"></a>
-      <a href="#tariffs" class="rail-dot" data-section="tariffs" title="Тарифы"></a>
-      <a href="#calc" class="rail-dot" data-section="calc" title="Калькулятор и бриф"></a>
-    </div>
+  <div class="side-rail-right" aria-label="Навигация по разделам">
+    <nav class="rail-nav">
+      <a href="#top" class="rail-dot active" data-section="top" title="Главное">01</a>
+      <a href="#demo" class="rail-dot" data-section="demo" title="Живой симулятор">02</a>
+      <a href="#integration" class="rail-dot" data-section="integration" title="Интеграция с сайтом">03</a>
+      <a href="#scenarios" class="rail-dot" data-section="scenarios" title="Сценарии">04</a>
+      <a href="#tariffs" class="rail-dot" data-section="tariffs" title="Тарифы">05</a>
+      <a href="#calc" class="rail-dot" data-section="calc" title="Калькулятор и бриф">06</a>
+    </nav>
   </div>
 
   <!-- Стеклянная капсула навигации -->
